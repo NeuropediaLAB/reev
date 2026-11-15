@@ -28,6 +28,127 @@
   </body>
 </html>
 
+<!--
+  REEV (neuropedia): collapsible central-column cards.
+  Every v-card in the detail views' central column (v-col.col-10) gets a collapse
+  toggle in its header. Per-card default state lives in DEFAULT_COLLAPSED (key =
+  id of the wrapping <div> section); the user's own toggle is persisted per section
+  in sessionStorage and overrides the default. Tolerates dynamically mounted
+  (defineAsyncComponent) cards via MutationObserver.
+-->
+<script>
+  (function () {
+    // Sections whose cards start COLLAPSED (id of the wrapping <div>).
+    var DEFAULT_COLLAPSED = { 'gene-literature': true }
+    var STORE_KEY = 'reev.collapsedSections'
+
+    /* ---- inline styles (scoped by our own classes, Vuetify-agnostic) ---- */
+    var style = document.createElement('style')
+    style.textContent =
+      '.reev-card-title-keep{display:flex !important;align-items:center;gap:8px;width:100%}' +
+      '.reev-collapsed{min-height:40px !important}' +
+      '.reev-collapsed>*{display:none !important}' +
+      '.reev-collapsed>.reev-card-title-keep{display:flex !important}' +
+      '.reev-collapse-btn{margin-left:auto;border:none;background:none;cursor:pointer;' +
+      'width:28px;height:28px;padding:0;border-radius:50%;display:inline-flex;' +
+      'align-items:center;justify-content:center;color:inherit;opacity:.55;' +
+      'transition:opacity .15s ease}' +
+      '.reev-collapse-btn:hover{opacity:1;background:rgba(127,127,127,.16)}' +
+      '.reev-collapse-btn .reev-caret{display:inline-block;font-size:14px;line-height:1;' +
+      'transition:transform .2s ease}' +
+      '.reev-collapsed .reev-caret{transform:rotate(-90deg)}'
+    document.head.appendChild(style)
+
+    function loadState() {
+      try {
+        return JSON.parse(sessionStorage.getItem(STORE_KEY)) || {}
+      } catch (e) {
+        return {}
+      }
+    }
+    function saveState(s) {
+      try {
+        sessionStorage.setItem(STORE_KEY, JSON.stringify(s))
+      } catch (e) {}
+    }
+    function sectionId(card) {
+      var d = card.closest('div[id]')
+      return d ? d.id : ''
+    }
+    function findTitle(card) {
+      var q = function (sel) {
+        return card.querySelector(sel)
+      }
+      var t = q(':scope > .v-card-title') || q(':scope > .v-card__title')
+      if (t) return t
+      // Fallback: a non-body first child (covers future/misnamed headers).
+      var fc = card.firstElementChild
+      if (
+        fc &&
+        !fc.matches(
+          '.v-card-text,.v-card__text,.v-card-actions,.v-card__actions,.v-card-subtitle,.v-card__subtitle'
+        )
+      )
+        return fc
+      return null
+    }
+
+    function applyToggle(card) {
+      if (card.getAttribute('data-reev-collapse')) return
+      card.setAttribute('data-reev-collapse', '1')
+
+      var title = findTitle(card)
+      if (!title) return // placeholder / body-only card: nothing to hang a toggle on
+
+      title.classList.add('reev-card-title-keep')
+      var key = sectionId(card)
+      var state = loadState()
+      var collapsed = state[key] !== undefined ? state[key] : !!DEFAULT_COLLAPSED[key]
+
+      var btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'reev-collapse-btn'
+      btn.innerHTML = '<span class="reev-caret">▾</span>'
+      title.appendChild(btn)
+
+      function render() {
+        card.classList.toggle('reev-collapsed', collapsed)
+        btn.setAttribute('aria-expanded', String(!collapsed))
+        btn.setAttribute('aria-label', collapsed ? 'Expand section' : 'Collapse section')
+      }
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault()
+        ev.stopPropagation()
+        collapsed = !collapsed
+        var s = loadState()
+        s[key] = collapsed
+        saveState(s)
+        render()
+      })
+      render()
+    }
+
+    var timer = null
+    function process() {
+      if (timer) return
+      timer = setTimeout(function () {
+        timer = null
+        document.querySelectorAll('.col-10 .v-card, .col-lg-10 .v-card').forEach(applyToggle)
+      }, 60)
+    }
+
+    function boot() {
+      process()
+      new MutationObserver(process).observe(document.body, { childList: true, subtree: true })
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot)
+    } else {
+      boot()
+    }
+  })()
+</script>
+
 <style>
   #app {
     margin: 0;
