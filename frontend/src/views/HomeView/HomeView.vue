@@ -49,12 +49,12 @@ const mainBackgroundColor = computed(() => {
           <v-col cols="12" md="12" lg="10" xl="6" class="py-2">
             <v-sheet class="px-4 py-3 mx-auto">
               <p>
-                <span class="font-weight-bold"> REEV evaluates and explains variants. </span>
+                <span class="font-weight-bold"> neuropediaLAB-REEV evaluates and explains variants. </span>
               </p>
               <p>
-                REEV is a tool to help you interpret genomic variants. You can enter your query for
+                neuropediaLAB-REEV is a tool to help you interpret genomic variants. You can enter your query for
                 genes, small, and structural variants into the search bar below. If you are new to
-                REEV, consider looking at our
+                neuropediaLAB-REEV, consider looking at our
                 <a href="https://reev.readthedocs.io/en/latest/doc_quickstart.html" target="_blank">
                   quickstart instructions
                   <small><v-icon>mdi-launch</v-icon></small>
@@ -63,7 +63,7 @@ const mainBackgroundColor = computed(() => {
                 <a href="https://reev.readthedocs.io/en/latest/doc_tutorial.html" target="_blank">
                   tutorial
                   <small><v-icon>mdi-launch</v-icon></small> </a
-                >. This website uses no cookies beyond session cookies for logged in users. REEV is
+                >. This website uses no cookies beyond session cookies for logged in users. neuropediaLAB-REEV is
                 free to use for all users (see
                 <router-link to="/info#terms-of-use">
                   terms of use

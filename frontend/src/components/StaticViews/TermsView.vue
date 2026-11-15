@@ -4,7 +4,7 @@
     <v-divider />
     <v-card-text>
       <div class="text-h6">Intended Use</div>
-      <p>REEV is for research use only software</p>
+      <p>neuropediaLAB-REEV is for research use only software</p>
 
       <div class="text-h6">Disclaimer</div>
       <p>
@@ -47,7 +47,7 @@
 
       <div class="text-h6">Posted Content License</div>
       <p>
-        Most information that you enter into REEV is private and will not be shared to any third
+        Most information that you enter into neuropediaLAB-REEV is private and will not be shared to any third
         party.
       </p>
       <p>

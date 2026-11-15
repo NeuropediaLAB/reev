@@ -15,14 +15,14 @@ import 'vuetify/styles'
 const customLightTheme: ThemeDefinition = {
   dark: false,
   colors: {
-    primary: '#757ce8',
-    secondary: '#3f50b5',
-    tertiary: '#002884',
-    background: '#eeeeee',
+    primary: '#0073AA',
+    secondary: '#007CBA',
+    tertiary: '#005177',
+    background: '#f4f8fb',
     success: '#4caf50',
-    warning: '#ff9800',
+    warning: '#ffb300',
     error: '#f44336',
-    info: '#f0f2f5'
+    info: '#e3f2fd'
   }
 }
 

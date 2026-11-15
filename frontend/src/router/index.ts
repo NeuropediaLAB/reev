@@ -94,7 +94,7 @@ const router = createRouter({
 })
 
 /** The default page title */
-const DEFAULT_TITLE = 'REEV Explains and Evaluates Variants'
+const DEFAULT_TITLE = 'neuropediaLAB-REEV Explains and Evaluates Variants'
 
 router.afterEach((to) => {
   // Use next tick to handle router history correctly

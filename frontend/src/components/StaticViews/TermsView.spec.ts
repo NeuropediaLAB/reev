@@ -20,7 +20,7 @@ describe.concurrent('TermsView', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('REEV is for research use only software')
+    expect(wrapper.text()).toContain('neuropediaLAB-REEV is for research use only software')
     expect(wrapper.text()).toContain(
       'The software is provided "as is," without warranty of any kind'
     )

@@ -65,7 +65,7 @@ function toggleTheme() {
           alt="logo"
           width="50"
         />
-        <span class="text-h6 d-none d-sm-inline"> REEV </span>
+        <span class="text-h6 d-none d-sm-inline"> neuropediaLAB-REEV </span>
       </router-link>
 
       <v-spacer></v-spacer>
