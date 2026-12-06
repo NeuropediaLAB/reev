@@ -30,7 +30,7 @@ const applicableCriteria = computed((): string[] => {
 
 <template>
   <div class="d-flex flex-wrap align-center gap-1 mt-1">
-    <span class="text-caption font-weight-bold mr-1">Auto-ACMG (SV): </span>
+    <span class="text-caption font-weight-bold mr-1">{{ $t('strucvarAutoAcmgChips.title') }}</span>
     <template v-if="applicableCriteria.length > 0">
       <span
         v-for="criterion in applicableCriteria"
@@ -40,6 +40,6 @@ const applicableCriteria = computed((): string[] => {
         {{ criterion }}
       </span>
     </template>
-    <span v-else class="text-caption text-grey">Ningún criterio aplicable</span>
+    <span v-else class="text-caption text-grey">{{ $t('strucvarAutoAcmgChips.none') }}</span>
   </div>
 </template>

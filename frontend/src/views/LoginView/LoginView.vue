@@ -2,12 +2,14 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import { AuthClient, type OAuth2Provider } from '@/api/auth'
 import { useUserStore } from '@/stores/user'
 
 /** The global theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 const userStore = useUserStore()
 userStore.initialize()
@@ -28,7 +30,7 @@ const handleProviderLogin = async (provider: OAuth2Provider) => {
 
   const authClient = new AuthClient()
   const redirectUrl = await authClient.fetchOAuth2LoginUrl(provider, redirectTo)
-  message.value = 'Redirecting to external provider....'
+  message.value = t('loginView.redirecting')
   failure.value = false
   window.location.href = redirectUrl
 }
@@ -37,11 +39,11 @@ const handlePasswordLogin = async () => {
   const authClient = new AuthClient()
   const success = await authClient.login(username.value, password.value)
   if (success) {
-    message.value = 'Login successful, redirecting....'
+    message.value = t('loginView.loginSuccess')
     userStore.loadCurrentUser()
     router.push('/')
   } else {
-    message.value = 'Login failed, please try again.'
+    message.value = t('loginView.loginFailed')
   }
   failure.value = !success
 }
@@ -85,7 +87,7 @@ onMounted(async () => {
               alt="logo"
               width="70"
             />
-            REEV Explains and Evaluates Variants
+            {{ $t('loginView.tagline') }}
           </div>
 
           <v-card
@@ -100,15 +102,15 @@ onMounted(async () => {
           </v-card>
 
           <v-sheet class="mb-5 mt-5 pa-3 bg-grey-lighten-2">
-            By logging in, you agree to our
+            {{ $t('loginView.agree') }}
             <router-link to="/info#terms-of-use">
-              terms of use
+              {{ $t('loginView.termsOfUse') }}
               <small> <v-icon>mdi-arrow-right-circle-outline</v-icon> </small> </router-link
             >.
           </v-sheet>
 
           <v-card v-if="userStore.oauth2Providers.length > 0" class="mb-5 mt-5" variant="tonal">
-            <v-card-title> Login with... </v-card-title>
+            <v-card-title> {{ $t('loginView.loginWith') }} </v-card-title>
             <v-card-text class="text-medium-emphasis text-caption mt-3">
               <template v-for="provider in userStore.oauth2Providers" :key="provider.name">
                 <v-hover
@@ -125,11 +127,10 @@ onMounted(async () => {
                     v-bind="props"
                     @click="handleProviderLogin(provider)"
                   >
-                    <v-card-title class="mt-3"> LifeSciene Research Infrastructure </v-card-title>
+                    <v-card-title class="mt-3"> {{ $t('loginView.lifescience') }} </v-card-title>
                     <v-card-text>
                       <div class="mb-3">
-                        Members of European Union Academia can login with their organizational
-                        account...
+                        {{ $t('loginView.lifescienceText') }}
                       </div>
                       <div>
                         <img
@@ -154,9 +155,9 @@ onMounted(async () => {
                     v-bind="props"
                     @click="handleProviderLogin(provider)"
                   >
-                    <v-card-title class="mt-3"> OrcID </v-card-title>
+                    <v-card-title class="mt-3"> {{ $t('loginView.orcid') }} </v-card-title>
                     <v-card-text>
-                      <div class="mb-3">Sign in with your OrcID account...</div>
+                      <div class="mb-3">{{ $t('loginView.orcidText') }}</div>
                       <div>
                         <img style="vertical-align: middle; width: 50px" src="@/assets/orcid.svg" />
                       </div>
@@ -172,7 +173,7 @@ onMounted(async () => {
                   class="mb-3"
                   @click="handleProviderLogin(provider)"
                 >
-                  Login With {{ provider.label }}
+                  {{ $t('loginView.loginWithGeneric', { provider: provider.label }) }}
                 </v-btn>
               </template>
               <v-btn
@@ -183,19 +184,19 @@ onMounted(async () => {
                 color="gray"
                 to="/"
               >
-                Back
+                {{ $t('loginView.back') }}
               </v-btn>
             </v-card-text>
           </v-card>
 
           <div v-if="showLoginForm">
-            <div class="text-subtitle-1 text-medium-emphasis">Account</div>
+            <div class="text-subtitle-1 text-medium-emphasis">{{ $t('loginView.account') }}</div>
 
             <v-text-field
               id="email"
               v-model="username"
               density="compact"
-              placeholder="Email address"
+              :placeholder="$t('loginView.emailPlaceholder')"
               prepend-inner-icon="mdi-email-outline"
               variant="outlined"
             />
@@ -203,7 +204,7 @@ onMounted(async () => {
             <div
               class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between"
             >
-              Password
+              {{ $t('loginView.password') }}
             </div>
 
             <v-text-field
@@ -212,7 +213,7 @@ onMounted(async () => {
               :append-inner-icon="visible ? 'mdi-eye-off' : 'mdi-eye'"
               :type="visible ? 'text' : 'password'"
               density="compact"
-              placeholder="Enter your password"
+              :placeholder="$t('loginView.passwordPlaceholder')"
               prepend-inner-icon="mdi-lock-outline"
               variant="outlined"
               @click:append-inner="visible = !visible"
@@ -220,8 +221,7 @@ onMounted(async () => {
 
             <v-card class="mb-12" color="surface-variant" variant="tonal">
               <v-card-text class="text-medium-emphasis text-caption">
-                We only create local accounts for in special cases. Most likely, you will need to
-                login using OrcID above.
+                {{ $t('loginView.localAccountOnly') }}
               </v-card-text>
             </v-card>
 
@@ -235,7 +235,7 @@ onMounted(async () => {
                   color="gray"
                   to="/"
                 >
-                  Back
+                  {{ $t('loginView.back') }}
                 </v-btn>
               </v-col>
               <v-col cols="7">
@@ -246,7 +246,7 @@ onMounted(async () => {
                   variant="tonal"
                   @click="handlePasswordLogin()"
                 >
-                  Log In
+                  {{ $t('loginView.logIn') }}
                 </v-btn>
               </v-col>
             </v-row>

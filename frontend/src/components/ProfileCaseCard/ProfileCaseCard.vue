@@ -4,6 +4,7 @@ import { StoreState } from '@bihealth/reev-frontend-lib/stores'
 import { useCadaPrioStore } from '@bihealth/reev-frontend-lib/stores/cadaPrio'
 import _ from 'lodash'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   Ethnicity,
@@ -19,6 +20,7 @@ import {
 import { useTermsStore } from '@/stores/terms'
 
 const caseStore = useCaseInfoStore()
+const { t } = useI18n()
 const termsStore = useTermsStore()
 const cadaPrioStore = useCadaPrioStore()
 const cadaPrioRankingFields = ref([
@@ -88,7 +90,7 @@ const deleteCaseInformation = () => {
 
 const validateAgeOfOnset = (value: string) => {
   const pattern = /^[0-9]*$/
-  return pattern.test(value) || 'Age of onset must be a number'
+  return pattern.test(value) || t('caseInfo.ageOfOnsetMustBeNumber')
 }
 
 const hpoIsLoading = ref(false)
@@ -137,13 +139,13 @@ watch(
     <v-card class="pb-0 mt-3">
       <v-row no-gutters>
         <v-col>
-          <v-card-title>Case Information</v-card-title>
+          <v-card-title>{{ $t('caseInfo.title') }}</v-card-title>
           <v-card-text>
             <v-form ref="form">
               <v-text-field
                 v-model="caseStore.caseInfo.pseudonym"
                 variant="outlined"
-                label="Pseudonym"
+                :label="$t('caseInfo.pseudonym')"
               />
 
               <!-- Diseases -->
@@ -152,7 +154,7 @@ watch(
                 v-model:search="omimSearchQuery"
                 :items="termsStore.omimTerms"
                 :loading="omimIsLoading"
-                label="Disease"
+                :label="$t('caseInfo.disease')"
                 item-title="name"
                 :item-value="(item) => item"
                 multiple
@@ -161,7 +163,7 @@ watch(
                 deletable-chips
                 variant="outlined"
                 prepend-icon="mdi-database-search"
-                hint="Select one or more diseases"
+                :hint="$t('profileCase.selectDiseases')"
                 @update:search="debouncedOmimFetchTerms"
               />
 
@@ -171,7 +173,7 @@ watch(
                 v-model:search="hpoSearchQuery"
                 :items="termsStore.hpoTerms"
                 :loading="hpoIsLoading"
-                label="HPO Terms"
+                :label="$t('caseInfo.hpoTerms')"
                 item-title="name"
                 :item-value="(item) => item"
                 multiple
@@ -180,7 +182,7 @@ watch(
                 deletable-chips
                 variant="outlined"
                 prepend-icon="mdi-database-search"
-                hint="Select one or more HPO terms"
+                :hint="$t('profileCase.selectHpo')"
                 @update:search="debouncedHpoFetchTerms"
               />
 
@@ -188,7 +190,7 @@ watch(
               <v-select
                 v-model="caseStore.caseInfo.inheritance"
                 variant="outlined"
-                label="Inheritance"
+                :label="$t('caseInfo.inheritance')"
                 :items="inheritanceOptions"
                 item-title="text"
                 item-value="value"
@@ -198,7 +200,7 @@ watch(
               <v-switch
                 v-model="caseStore.caseInfo.affectedFamilyMembers"
                 variant="outlined"
-                label="Affected Family Members"
+                :label="$t('caseInfo.affectedFamilyMembers')"
                 color="primary"
               />
 
@@ -206,7 +208,7 @@ watch(
               <v-select
                 v-model="caseStore.caseInfo.sex"
                 variant="outlined"
-                label="Sex"
+                :label="$t('caseInfo.sex')"
                 :items="sexOptions"
                 item-title="text"
                 item-value="value"
@@ -216,7 +218,7 @@ watch(
               <v-text-field
                 v-model.number="caseStore.caseInfo.ageOfOnsetMonths"
                 variant="outlined"
-                label="Age of Onset"
+                :label="$t('caseInfo.ageOfOnset')"
                 :rules="[validateAgeOfOnset]"
               />
 
@@ -224,7 +226,7 @@ watch(
               <v-select
                 v-model="caseStore.caseInfo.ethnicity"
                 variant="outlined"
-                label="Ethnicity"
+                :label="$t('caseInfo.ethnicity')"
                 :items="ethnicityOptions"
                 item-title="text"
                 item-value="value"
@@ -234,7 +236,7 @@ watch(
               <v-select
                 v-model="caseStore.caseInfo.zygosity"
                 variant="outlined"
-                label="Zygosity"
+                :label="$t('caseInfo.zygosity')"
                 :items="zygosityOptions"
                 item-title="text"
                 item-value="value"
@@ -243,21 +245,21 @@ watch(
               <!-- Family Segregation -->
               <v-switch
                 v-model="caseStore.caseInfo.familySegregation"
-                label="Family Segregation"
+                :label="$t('caseInfo.familySegregation')"
                 color="primary"
               />
 
               <!-- Buttons -->
-              <v-btn class="ml-2" @click="saveChanges"> Save Changes </v-btn>
+              <v-btn class="ml-2" @click="saveChanges"> {{ $t('caseInfo.saveChanges') }} </v-btn>
               <v-btn class="ml-2" color="secondary" @click="deleteCaseInformation">
-                Delete Case info
+                {{ $t('caseInfo.deleteCase') }}
               </v-btn>
             </v-form>
           </v-card-text>
         </v-col>
 
         <v-col v-if="cadaPrioStore.geneRanking">
-          <v-card-title>Cada-prio gene ranking for current HPO:</v-card-title>
+          <v-card-title>{{ $t('caseInfo.cadaRankingTitle') }}</v-card-title>
           <v-card-text>
             <v-data-table
               :headers="cadaPrioRankingFields as any"
@@ -295,13 +297,13 @@ watch(
   </div>
   <div v-else-if="caseStore.storeState === StoreState.Error">
     <v-card>
-      <v-alert type="error"> Error loading data. </v-alert>
+      <v-alert type="error"> {{ $t('profileCase.errorLoading') }} </v-alert>
     </v-card>
   </div>
   <div v-else>
     <v-card>
       <v-card-text>
-        <v-card-title>Initial State</v-card-title>
+        <v-card-title>{{ $t('profileCase.initialState') }}</v-card-title>
       </v-card-text>
     </v-card>
   </div>

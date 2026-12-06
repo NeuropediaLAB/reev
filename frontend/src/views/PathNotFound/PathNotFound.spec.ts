@@ -13,6 +13,6 @@ describe.concurrent('PathNotFound', async () => {
     // assert:
     const mainContent = wrapper.find('.not-found')
     expect(mainContent.exists()).toBe(true)
-    expect(mainContent.html()).toMatch('404 - Page Not Found')
+    expect(mainContent.html()).toMatch('404 - Página no encontrada')
   })
 })

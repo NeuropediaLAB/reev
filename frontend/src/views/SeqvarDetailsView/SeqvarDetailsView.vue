@@ -22,6 +22,7 @@ import { useSeqvarInfoStore } from '@bihealth/reev-frontend-lib/stores/seqvarInf
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
@@ -110,6 +111,7 @@ const route = useRoute()
 
 /** The global theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 /** Information about the sequence variant, used to fetch information on load. */
 const seqvarInfoStore = useSeqvarInfoStore()
@@ -176,7 +178,7 @@ const loadDataToStore = async () => {
   try {
     seqvar.value = await resolveSeqvar(props.seqvarDesc, genomeBuild)
   } catch (err) {
-    errorMessage.value = `Invalid sequence variant description "${props.seqvarDesc}": ${err}`
+    errorMessage.value = t('seqvarDetails.invalidSeqvar', { desc: props.seqvarDesc, err: String(err) })
     return
   }
 
@@ -186,7 +188,7 @@ const loadDataToStore = async () => {
     try {
       await resolveSeqvar(orig.value, genomeBuild)
     } catch (err) {
-      errorMessage.value = `Invalid original input "${orig.value}".`
+      errorMessage.value = t('seqvarDetails.invalidOrig', { orig: String(orig.value) })
       return
     }
   }
@@ -222,7 +224,7 @@ const jumpToLocus = async () => {
       (seqvarInfoStore.seqvar?.pos ?? 0) + (seqvarInfoStore.seqvar?.del?.length ?? 0)
     }`
   ).catch((e) => {
-    const msg = "Couldn't connect to IGV. Please make sure IGV is running and try again."
+    const msg = t('seqvarDetails.igvError')
     alert(msg)
     console.error(msg, e)
   })
@@ -246,27 +248,27 @@ interface Section {
   title: string
 }
 /** Sections in the navigation. */
-const SECTIONS: { [key: string]: Section[] } = {
+const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
   GENE: [
-    { id: 'gene-overview', title: 'Overview' },
-    { id: 'gene-pathogenicity', title: 'Pathogenicity' },
-    { id: 'gene-conditions', title: 'Conditions' },
-    { id: 'gene-expression', title: 'Expression' },
-    { id: 'gene-clinvar', title: 'ClinVar' },
-    { id: 'gene-literature', title: 'Literature' }
+    { id: 'gene-overview', title: t('geneDetail.overview') },
+    { id: 'gene-pathogenicity', title: t('geneDetail.pathogenicity') },
+    { id: 'gene-conditions', title: t('geneDetail.conditions') },
+    { id: 'gene-expression', title: t('geneDetail.expression') },
+    { id: 'gene-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'gene-literature', title: t('geneDetail.literature') }
   ],
   SEQVAR: [
-    { id: 'seqvar-clinsig', title: 'Clinical Significance' },
-    { id: 'seqvar-csq', title: 'Consequences' },
-    { id: 'seqvar-clinvar', title: 'ClinVar' },
-    { id: 'seqvar-scores', title: 'Scores' },
-    { id: 'seqvar-freqs', title: 'Frequencies' },
-    { id: 'seqvar-tools', title: 'Tools' },
-    { id: 'seqvar-ga4ghbeacon', title: 'Beacon Network' },
-    { id: 'seqvar-variantvalidator', title: 'VariantValidator' },
-    { id: 'seqvar-clinvarsub', title: 'ClinVar Submission' }
+    { id: 'seqvar-clinsig', title: t('seqvarClinsig.title') },
+    { id: 'seqvar-csq', title: t('seqvarDetails.consequences') },
+    { id: 'seqvar-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'seqvar-scores', title: t('seqvarDetails.scores') },
+    { id: 'seqvar-freqs', title: t('seqvarDetails.frequencies') },
+    { id: 'seqvar-tools', title: t('seqvarDetails.tools') },
+    { id: 'seqvar-ga4ghbeacon', title: t('seqvarDetails.beaconNetwork') },
+    { id: 'seqvar-variantvalidator', title: t('seqvarDetails.variantValidator') },
+    { id: 'seqvar-clinvarsub', title: t('clinvarSub.title') }
   ]
-}
+}))
 </script>
 
 <template>
@@ -291,7 +293,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                   prepend-icon="mdi-launch"
                   @click.prevent="jumpToLocus()"
                 >
-                  Jump in Local IGV
+                  {{ $t('seqvarDetails.jumpIgv') }}
                 </v-btn>
 
                 <template v-if="geneInfoStore.hgncId?.length">
@@ -303,7 +305,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                         v-bind="vProps"
                         class="text-no-break"
                       >
-                        Gene
+                        {{ $t('geneDetail.gene') }}
                         <span class="font-italic">
                           {{
                             seqvarInfoStore?.geneInfo?.hgnc?.symbol ||
@@ -328,7 +330,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                 </template>
                 <template v-else>
                   <v-list-item prepend-icon="mdi-dna" class="font-italic text-grey-darken-2">
-                    No Gene
+                    {{ $t('seqvarDetails.noGene') }}
                   </v-list-item>
                 </template>
 
@@ -340,7 +342,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                       prepend-icon="mdi-magnify-expand"
                       class="text-no-wrap"
                     >
-                      Variant
+                      {{ $t('seqvarDetails.variant') }}
                     </v-list-item>
                   </template>
 
@@ -372,7 +374,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                 variant="outlined"
                 color="white"
               >
-                Back to home
+                {{ $t('common.goHome') }}
               </v-btn>
             </v-alert>
 
@@ -417,7 +419,7 @@ const SECTIONS: { [key: string]: Section[] } = {
             </template>
             <div>
               <div class="text-h4 mt-6 mb-3 ml-1">
-                Variant Details
+                {{ $t('seqvarDetails.variantDetails') }}
                 <template v-if="orig">
                   <small class="font-italic">
                     {{ orig }}
@@ -471,7 +473,7 @@ const SECTIONS: { [key: string]: Section[] } = {
         {{ errSnackbarMsg }}
 
         <template #actions>
-          <v-btn color="red" variant="text" @click="errSnackbarShow = false"> Close </v-btn>
+          <v-btn color="red" variant="text" @click="errSnackbarShow = false"> {{ $t('common.close') }} </v-btn>
         </template>
       </v-snackbar>
     </v-main>

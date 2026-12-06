@@ -53,7 +53,7 @@ const fontColor = computed(() => {
   <div class="d-flex d-flex-row flex-grow-0" style="min-width: 300px">
     <v-text-field
       class="my-3 search-term"
-      :label="props.density != 'compact' ? 'Search for variant or gene' : undefined"
+      :label="props.density != 'compact' ? $t('searchBar.placeholder') : undefined"
       prepend-inner-icon="mdi-magnify"
       rounded="xl"
       variant="solo-filled"
@@ -92,7 +92,9 @@ const fontColor = computed(() => {
             </v-list-item>
           </v-list>
         </v-menu>
-        <v-btn variant="text" class="start-search" @click.prevent="() => runSearch()"> Go </v-btn>
+        <v-btn variant="text" class="start-search" @click.prevent="() => runSearch()">
+          {{ $t('searchBar.go') }}
+        </v-btn>
       </template>
     </v-text-field>
   </div>

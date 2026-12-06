@@ -93,14 +93,21 @@ const router = createRouter({
   routes
 })
 
-/** The default page title */
-const DEFAULT_TITLE = 'neuropediaLAB-REEV Explains and Evaluates Variants'
+import i18n from '../i18n'
+
+/** The default page title (localized). */
+const DEFAULT_TITLE_KEY = 'app.title'
+
+function resolveTitle(metaTitle?: string): string {
+  if (metaTitle) return metaTitle
+  return i18n.global.t(DEFAULT_TITLE_KEY) as string
+}
 
 router.afterEach((to) => {
   // Use next tick to handle router history correctly
   // see: https://github.com/vuejs/vue-router/issues/914#issuecomment-384477609
   nextTick(() => {
-    document.title = (to.meta.title as string) ?? DEFAULT_TITLE
+    document.title = resolveTitle(to.meta.title as string)
   })
 })
 

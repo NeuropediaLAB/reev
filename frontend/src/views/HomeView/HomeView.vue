@@ -49,28 +49,25 @@ const mainBackgroundColor = computed(() => {
           <v-col cols="12" md="12" lg="10" xl="6" class="py-2">
             <v-sheet class="px-4 py-3 mx-auto">
               <p>
-                <span class="font-weight-bold"> neuropediaLAB-REEV evaluates and explains variants. </span>
+                <span class="font-weight-bold"> {{ $t('home.tagline') }} </span>
               </p>
               <p>
-                neuropediaLAB-REEV is a tool to help you interpret genomic variants. You can enter your query for
-                genes, small, and structural variants into the search bar below. If you are new to
-                neuropediaLAB-REEV, consider looking at our
+                {{ $t('home.intro') }}
                 <a href="https://reev.readthedocs.io/en/latest/doc_quickstart.html" target="_blank">
-                  quickstart instructions
+                  {{ $t('home.quickstart') }}
                   <small><v-icon>mdi-launch</v-icon></small>
                 </a>
-                or our
+                {{ $t('home.orOur') }}
                 <a href="https://reev.readthedocs.io/en/latest/doc_tutorial.html" target="_blank">
-                  tutorial
+                  {{ $t('home.tutorial') }}
                   <small><v-icon>mdi-launch</v-icon></small> </a
-                >. This website uses no cookies beyond session cookies for logged in users. neuropediaLAB-REEV is
-                free to use for all users (see
+                >{{ $t('home.noCookies') }}
                 <router-link to="/info#terms-of-use">
-                  terms of use
+                  {{ $t('home.termsOfUse') }}
                   <small> <v-icon>mdi-arrow-right-circle-outline</v-icon> </small> </router-link
-                >). The software itself open source and can be found at
+                >{{ $t('home.github') }}
                 <a href="https://github.com/bihealth/reev" target="_blank">
-                  GitHub <small><v-icon>mdi-launch</v-icon></small> </a
+                  {{ $t('home.githubLabel') }} <small><v-icon>mdi-launch</v-icon></small> </a
                 >.
               </p>
             </v-sheet>
@@ -80,7 +77,7 @@ const mainBackgroundColor = computed(() => {
         <v-row class="justify-center align-center">
           <v-col cols="12" md="12" lg="10" xl="6" class="py-2">
             <v-sheet class="px-4 py-3 mx-auto">
-              <div class="text-h6">Enter variant/gene to query for</div>
+              <div class="text-h6">{{ $t('home.queryTitle') }}</div>
 
               <SearchBar
                 v-model:search-term="searchTerm"
@@ -94,7 +91,7 @@ const mainBackgroundColor = computed(() => {
         <v-row class="justify-center align-center">
           <v-col cols="12" lg="10" xl="6" class="py-2">
             <v-sheet id="examples" class="px-3 py-3 mx-auto">
-              <v-card-title class="px-1 pb-0"> Need some inspiration? </v-card-title>
+              <v-card-title class="px-1 pb-0"> {{ $t('home.examplesTitle') }} </v-card-title>
               <v-card-text class="px-1">
                 <div v-for="(section, idx) in EXAMPLES" :key="section.title">
                   <div class="text-overline" :class="{ 'mt-0': idx === 0, 'mt-3': idx !== 0 }">

@@ -23,17 +23,17 @@ onMounted(() => acmgRatingStore.listAcmgRatings())
 
 <template>
   <v-card class="mt-2">
-    <v-card-title>ACMG Sequence Variant Interpretation</v-card-title>
+    <v-card-title>{{ $t('profileSeqvarAcmg.title') }}</v-card-title>
 
     <v-card-text>
-      <div v-if="acmgRatingStore.acmgRatings.length === 0">No ACMG ratings available.</div>
+      <div v-if="acmgRatingStore.acmgRatings.length === 0">{{ $t('profileSeqvarAcmg.noRatings') }}</div>
 
       <div v-else>
         <v-table density="compact">
           <thead>
             <tr>
-              <th style="width: 20%">Variant Name</th>
-              <th style="width: 80%">Active Criteria</th>
+              <th style="width: 20%">{{ $t('profileSeqvarAcmg.variantName') }}</th>
+              <th style="width: 80%">{{ $t('profileSeqvarAcmg.activeCriteria') }}</th>
             </tr>
           </thead>
           <tbody>

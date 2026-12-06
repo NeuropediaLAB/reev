@@ -32,10 +32,10 @@ enum StaticPages {
 }
 
 const PAGES = [
-  { id: StaticPages.About, title: 'About' },
-  { id: StaticPages.Contact, title: 'Contact' },
-  { id: StaticPages.PrivacyPolicy, title: 'Privacy Policy' },
-  { id: StaticPages.TermsOfUse, title: 'Terms of Use' }
+  { id: StaticPages.About, titleKey: 'nav.about' },
+  { id: StaticPages.Contact, titleKey: 'nav.contact' },
+  { id: StaticPages.PrivacyPolicy, titleKey: 'nav.privacy' },
+  { id: StaticPages.TermsOfUse, titleKey: 'nav.terms' }
 ]
 
 const currentStaticPage = ref(StaticPages.About)
@@ -71,10 +71,10 @@ watch(
             <v-list rounded="lg">
               <v-list-item
                 v-for="page in PAGES"
-                :key="page.title"
+                :key="page.titleKey"
                 @click="updateCurrentStaticPage(page.id)"
               >
-                <v-list-item-title>{{ page.title }}</v-list-item-title>
+                <v-list-item-title>{{ $t(page.titleKey) }}</v-list-item-title>
               </v-list-item>
             </v-list>
           </v-col>

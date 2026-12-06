@@ -8,10 +8,10 @@ defineComponent({
 
 <template>
   <v-card class="not-found">
-    <v-card-title>404 - Page Not Found</v-card-title>
+    <v-card-title>{{ $t('notFound.title') }}</v-card-title>
     <v-card-text>
-      <p>Oops! The page you are looking for does not exist.</p>
-      <router-link to="/"> Go back to the home page </router-link>
+      <p>{{ $t('notFound.text') }}</p>
+      <router-link to="/"> {{ $t('notFound.goHome') }} </router-link>
     </v-card-text>
   </v-card>
 </template>

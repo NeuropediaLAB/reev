@@ -3,6 +3,7 @@ import { roundIt } from '@bihealth/reev-frontend-lib/lib/utils'
 import { useCadaPrioStore } from '@bihealth/reev-frontend-lib/stores/cadaPrio'
 import _ from 'lodash'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   Ethnicity,
@@ -26,6 +27,7 @@ const emit = defineEmits<{
 const caseStore = useCaseInfoStore()
 const termsStore = useTermsStore()
 const cadaPrioStore = useCadaPrioStore()
+const { t } = useI18n()
 const cadaPrioRankingFields = ref([
   { title: '#', key: 'rank' },
   { title: 'Gene Symbol', key: 'geneSymbol' },
@@ -93,7 +95,7 @@ const deleteCaseInformation = () => {
 
 const validateAgeOfOnset = (value: string) => {
   const pattern = /^[0-9]*$/
-  return pattern.test(value) || 'Age of onset must be a number'
+  return pattern.test(value) || t('caseInfo.ageOfOnsetMustBeNumber')
 }
 
 const hpoIsLoading = ref(false)
@@ -143,23 +145,19 @@ watch(
       <v-col>
         <v-card>
           <v-responsive min-width="300">
-            <v-card-title>Case Information</v-card-title>
+            <v-card-title>{{ $t('caseInfo.title') }}</v-card-title>
             <v-card-text>
               <p class="text-body-2 pb-3">
-                You can store information about your current case here. The HPO terms will be used
-                to prioritize genes using the CADA algorithm. On the right, you will see all known
-                disease genes ranked by their CADA score. Also, you will see the rank in the details
-                section of each gene.
+                {{ $t('caseInfo.intro') }}
               </p>
               <p v-if="caseStore.storageMode === StorageMode.Local" class="text-body-2 pb-3">
-                As you are not logged in, we will store the case information in the local browser
-                storage.
+                {{ $t('caseInfo.localStorageHint') }}
               </p>
               <v-form ref="form">
                 <v-text-field
                   v-model="caseStore.caseInfo.pseudonym"
                   class="pb-3"
-                  label="Pseudonym"
+                  :label="$t('caseInfo.pseudonym')"
                   density="default"
                   hide-details
                 />
@@ -172,14 +170,14 @@ watch(
                   class="pb-3"
                   :items="termsStore.omimTerms"
                   :loading="omimIsLoading"
-                  label="Disease"
+                  :label="$t('caseInfo.disease')"
                   :item-title="(item) => item.name"
                   :item-value="(item) => item"
                   multiple
                   chips
                   closable-chips
                   deletable-chips
-                  hint="Start typing to search for OMIM diseases"
+                  :hint="$t('caseInfo.diseaseHint')"
                   persistent-hint
                   @update:search="debouncedOmimFetchTerms"
                 />
@@ -191,7 +189,7 @@ watch(
                   class="pb-3"
                   :items="termsStore.hpoTerms"
                   :loading="hpoIsLoading"
-                  label="HPO Terms"
+                  :label="$t('caseInfo.hpoTerms')"
                   :item-title="(item) => `${item.name} (${item.termId})`"
                   :item-value="(item) => item"
                   :item-props="
@@ -204,7 +202,7 @@ watch(
                   chips
                   closable-chips
                   deletable-chips
-                  hint="Start typing to search for OMIM diseases"
+                  :hint="$t('caseInfo.diseaseHint')"
                   persistent-hint
                   @update:search="debouncedHpoFetchTerms"
                 />
@@ -213,7 +211,7 @@ watch(
                 <v-select
                   v-show="false"
                   v-model="caseStore.caseInfo.inheritance"
-                  label="Inheritance"
+                  :label="$t('caseInfo.inheritance')"
                   :items="inheritanceOptions"
                   item-title="text"
                   item-value="value"
@@ -225,7 +223,7 @@ watch(
                     <v-switch
                       v-model="caseStore.caseInfo.affectedFamilyMembers"
                       class="pl-3"
-                      label="Affected Family Members"
+                      :label="$t('caseInfo.affectedFamilyMembers')"
                       color="primary"
                       density="compact"
                     />
@@ -234,7 +232,7 @@ watch(
                     <!-- Family Segregation -->
                     <v-switch
                       v-model="caseStore.caseInfo.familySegregation"
-                      label="Family Segregation"
+                      :label="$t('caseInfo.familySegregation')"
                       color="primary"
                       density="compact"
                     />
@@ -246,7 +244,7 @@ watch(
                   v-show="false"
                   v-model="caseStore.caseInfo.sex"
                   class="pb-3"
-                  label="Sex"
+                  :label="$t('caseInfo.sex')"
                   :items="sexOptions"
                   item-title="text"
                   item-value="value"
@@ -258,7 +256,7 @@ watch(
                   v-show="false"
                   v-model.number="caseStore.caseInfo.ageOfOnsetMonths"
                   class="pb-3"
-                  label="Age of Onset (Months)"
+                  :label="$t('caseInfo.ageOfOnset')"
                   :rules="[validateAgeOfOnset]"
                 />
 
@@ -266,7 +264,7 @@ watch(
                 <v-select
                   v-show="false"
                   v-model="caseStore.caseInfo.ethnicity"
-                  label="Ethnicity"
+                  :label="$t('caseInfo.ethnicity')"
                   :items="ethnicityOptions"
                   item-title="text"
                   item-value="value"
@@ -276,16 +274,18 @@ watch(
                 <v-select
                   v-show="false"
                   v-model="caseStore.caseInfo.zygosity"
-                  label="Zygosity"
+                  :label="$t('caseInfo.zygosity')"
                   :items="zygosityOptions"
                   item-title="text"
                   item-value="value"
                 />
 
                 <!-- Buttons -->
-                <v-btn class="ml-2" color="primary" @click="saveChanges"> Save Changes </v-btn>
+                <v-btn class="ml-2" color="primary" @click="saveChanges">
+                  {{ $t('caseInfo.saveChanges') }}
+                </v-btn>
                 <v-btn class="ml-2" color="primary" @click="emit('clickClose')">
-                  Close Window
+                  {{ $t('caseInfo.closeWindow') }}
                 </v-btn>
                 <v-btn
                   class="ml-2"
@@ -293,7 +293,7 @@ watch(
                   variant="outlined"
                   @click="deleteCaseInformation"
                 >
-                  Delete Case info
+                  {{ $t('caseInfo.deleteCase') }}
                 </v-btn>
               </v-form>
             </v-card-text>
@@ -304,10 +304,10 @@ watch(
       <v-col>
         <v-card>
           <v-responsive min-width="300">
-            <v-card-title>Cada-prio gene ranking for current HPO:</v-card-title>
+            <v-card-title>{{ $t('caseInfo.cadaRankingTitle') }}</v-card-title>
             <v-card-text>
               <p v-if="!cadaPrioStore.geneRanking?.length" class="text-body-1 pb-3">
-                Gene ranking results will appear once you have selected at least one HPO term.
+                {{ $t('caseInfo.cadaRankingHint') }}
               </p>
               <v-data-table
                 :headers="cadaPrioRankingFields as any"

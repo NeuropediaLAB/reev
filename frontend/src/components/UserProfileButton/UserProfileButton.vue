@@ -16,7 +16,7 @@ onMounted(() => {
 <template>
   <template v-if="!userStore.isAuthenticated">
     <v-btn id="login" prepend-icon="mdi-key-variant" to="/login">
-      <span class="d-none d-sm-inline"> Login </span>
+      <span class="d-none d-sm-inline"> {{ $t('nav.login') }} </span>
     </v-btn>
   </template>
   <template v-else>
@@ -27,7 +27,7 @@ onMounted(() => {
       variant="flat"
       :color="userStore.currentUser?.is_superuser ? 'red-darken-4' : ''"
     >
-      <span class="d-none d-sm-inline"> Profile </span>
+      <span class="d-none d-sm-inline"> {{ $t('nav.profile') }} </span>
     </v-btn>
   </template>
 </template>

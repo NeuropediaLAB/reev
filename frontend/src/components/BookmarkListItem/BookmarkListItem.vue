@@ -70,14 +70,14 @@ const toggleBookmark = async () => {
     <v-skeleton-loader type="list-item"></v-skeleton-loader>
   </template>
   <template v-else-if="bookmarksStore.storeState === StoreState.Error">
-    <v-list-item class="text-caption"> Bookmarks available after login </v-list-item>
+    <v-list-item class="text-caption"> {{ $t('bookmarkListItem.loginHint') }} </v-list-item>
   </template>
   <template v-else>
     <v-list-item
       :prepend-icon="isBookmarked ? 'mdi-bookmark' : 'mdi-bookmark-outline'"
       @click="toggleBookmark()"
     >
-      Bookmark
+      {{ $t('bookmarkListItem.bookmark') }}
     </v-list-item>
   </template>
 </template>

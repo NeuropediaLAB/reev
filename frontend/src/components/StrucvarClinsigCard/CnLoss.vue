@@ -30,10 +30,10 @@ const acmgRatingStore = useStrucvarAcmgRatingStore()
   <v-table>
     <thead>
       <tr>
-        <th width="20%">Evidence</th>
-        <th width="74%">Description</th>
-        <th width="3%">Suggested points</th>
-        <th width="3%">Max score</th>
+        <th width="20%">{{ $t('cnvCriteria.evidence') }}</th>
+        <th width="74%">{{ $t('cnvCriteria.description') }}</th>
+        <th width="3%">{{ $t('cnvCriteria.suggestedPoints') }}</th>
+        <th width="3%">{{ $t('cnvCriteria.maxScore') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -79,7 +79,7 @@ const acmgRatingStore = useStrucvarAcmgRatingStore()
             {{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.description ?? '' }}
           </div>
           <div v-if="showConflictingSections">
-            Conflicting evidence:
+            {{ $t('cnvCriteria.conflicting') }}
             {{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.conflictingEvidence }}
           </div>
         </td>

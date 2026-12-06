@@ -43,18 +43,20 @@ watch(
 
 <template>
   <v-sheet color="blue-grey-lighten-2" class="px-3 pt-1 pb-3 rounded h-100 text-center">
-    <div class="text-overline mb-1" style="font-size: 120% !important">Gene-to-Phenotype Rank</div>
+    <div class="text-overline mb-1" style="font-size: 120% !important">
+      {{ $t('cadaRanking.title') }}
+    </div>
 
-    <div v-if="caseInfoStore.caseInfo.hpoTerms.length === 0">No Case HPO terms</div>
-    <div v-else-if="!geneRank">No Rank Computed</div>
+    <div v-if="caseInfoStore.caseInfo.hpoTerms.length === 0">{{ $t('cadaRanking.noHpo') }}</div>
+    <div v-else-if="!geneRank">{{ $t('cadaRanking.noRank') }}</div>
     <div v-else>
       <div class="text-h2 mb-6 mt-6">#{{ separateIt(geneRank?.rank) }}</div>
       <div class="text-caption" style="font-size: 120% !important">
-        out of {{ separateIt(cadaPrioStore?.geneRanking?.length ?? 0) }} genes
+        {{ $t('cadaRanking.outOf', { count: separateIt(cadaPrioStore?.geneRanking?.length ?? 0) }) }}
       </div>
       <div class="text-caption font-weight-bold mt-3" style="font-size: 120% !important">
         <!-- eslint-disable vue/no-v-html -->
-        CADA score: <span v-html="roundIt(geneRank?.score)" />
+        {{ $t('cadaRanking.cadaScore') }} <span v-html="roundIt(geneRank?.score)" />
         <!-- eslint-enable -->
       </div>
     </div>

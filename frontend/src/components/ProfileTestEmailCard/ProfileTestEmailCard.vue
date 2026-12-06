@@ -19,13 +19,13 @@ const sendTestEmail = async () => {
 
 <template>
   <v-card>
-    <v-card-title>Send test Email</v-card-title>
+    <v-card-title>{{ $t('profileTestEmail.title') }}</v-card-title>
 
     <v-card-text class="mt-3">
-      <v-text-field v-model="testEmailTo" label="Email Recipient" />
+      <v-text-field v-model="testEmailTo" :label="$t('profileTestEmail.emailRecipient')" />
 
       <v-btn block prepend-icon="mdi-send" class="mt-2" @click="sendTestEmail">
-        Send Test Email
+        {{ $t('profileTestEmail.send') }}
       </v-btn>
     </v-card-text>
   </v-card>

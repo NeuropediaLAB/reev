@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { useUserStore } from '@/stores/user'
@@ -48,6 +49,7 @@ const route = useRoute()
 
 /** The global theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 enum ProfileSection {
   GeneralInfo = 'general-info',
@@ -58,30 +60,30 @@ enum ProfileSection {
   AcmgStrucvar = 'acmg-strucvar'
 }
 
-const PROFILE_PAGES = [
-  { id: ProfileSection.GeneralInfo, title: 'Overview' },
-  { id: ProfileSection.Bookmarks, title: 'Bookmarks' },
-  { id: ProfileSection.CaseInformation, title: 'Case information' },
-  { id: ProfileSection.CaseArchive, title: 'Case archive' },
-  { id: ProfileSection.AcmgSeqvar, title: 'ACMG Sequence Variant' },
-  { id: ProfileSection.AcmgStrucvar, title: 'ACMG Structure Variant' }
-]
+const PROFILE_PAGES = computed(() => [
+  { id: ProfileSection.GeneralInfo, title: t('profileView.overview') },
+  { id: ProfileSection.Bookmarks, title: t('profileView.bookmarks') },
+  { id: ProfileSection.CaseInformation, title: t('caseInfo.title') },
+  { id: ProfileSection.CaseArchive, title: t('profileView.caseArchive') },
+  { id: ProfileSection.AcmgSeqvar, title: t('profileView.acmgSeqvar') },
+  { id: ProfileSection.AcmgStrucvar, title: t('profileView.acmgStrucvar') }
+])
 
 enum ClinvarsubSection {
   SubmittingOrgs = 'clinvar-submittingorgs',
   SubmissionThread = 'clinvar-submissionthreads'
 }
 
-const CLINVARSUB_PAGES = [
-  { id: ClinvarsubSection.SubmittingOrgs, title: 'Orgs / Keys' },
-  { id: ClinvarsubSection.SubmissionThread, title: 'Submission Activity' }
-]
+const CLINVARSUB_PAGES = computed(() => [
+  { id: ClinvarsubSection.SubmittingOrgs, title: t('profileView.orgsKeys') },
+  { id: ClinvarsubSection.SubmissionThread, title: t('profileView.submissionActivity') }
+])
 
 enum AdminSection {
   SendTestEmail = 'admin-email-test'
 }
 
-const ADMIN_PAGES = [{ id: AdminSection.SendTestEmail, title: 'Test Email' }]
+const ADMIN_PAGES = computed(() => [{ id: AdminSection.SendTestEmail, title: t('profileView.testEmail') }])
 
 const currentSection = ref<ProfileSection | ClinvarsubSection | AdminSection>(
   ProfileSection.GeneralInfo
@@ -122,7 +124,7 @@ const mainBackgroundColor = computed(() => {
           <v-row>
             <v-col cols="2">
               <v-list rounded="lg">
-                <v-list-subheader>PROFILE</v-list-subheader>
+                <v-list-subheader>{{ $t('profileView.subheaderProfile') }}</v-list-subheader>
                 <v-list-item
                   v-for="section in PROFILE_PAGES"
                   :id="`${section.id}-nav`"
@@ -132,7 +134,7 @@ const mainBackgroundColor = computed(() => {
                 >
                   <v-list-item-title>{{ section.title }}</v-list-item-title>
                 </v-list-item>
-                <v-list-subheader> CLINVAR SUBMISSIONS </v-list-subheader>
+                <v-list-subheader> {{ $t('profileView.subheaderClinvar') }} </v-list-subheader>
                 <v-list-item
                   v-for="section in CLINVARSUB_PAGES"
                   :id="`${section.id}-nav`"
@@ -143,7 +145,7 @@ const mainBackgroundColor = computed(() => {
                   <v-list-item-title>{{ section.title }}</v-list-item-title>
                 </v-list-item>
                 <template v-if="userStore.currentUser?.is_superuser">
-                  <v-list-subheader>ADMIN OPTIONS</v-list-subheader>
+                  <v-list-subheader>{{ $t('profileView.subheaderAdmin') }}</v-list-subheader>
                   <v-list-item
                     v-for="section in ADMIN_PAGES"
                     :id="`${section.id}-nav`"
@@ -221,15 +223,15 @@ const mainBackgroundColor = computed(() => {
             <v-col cols="9">
               <v-card class="mx-auto pa-4 pb-8 mt-12" min-width="400" max-width="448">
                 <v-card-item>
-                  <v-card-title>User Profile</v-card-title>
+                  <v-card-title>{{ $t('profileInfo.userProfile') }}</v-card-title>
 
-                  <v-card-subtitle>You are not logged in</v-card-subtitle>
+                  <v-card-subtitle>{{ $t('profileView.notLoggedIn') }}</v-card-subtitle>
                 </v-card-item>
 
                 <v-card-text>
                   <v-row class="pt-6" justify="center">
                     <v-btn id="login" prepend-icon="mdi-key-variant" color="success" to="/login">
-                      Login
+                      {{ $t('nav.login') }}
                     </v-btn>
                   </v-row>
                 </v-card-text>

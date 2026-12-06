@@ -9,6 +9,7 @@ component via the `errorDisplay` event and are handled there.
 import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.vue'
 import type { Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { API_INTERNAL_BASE_PREFIX } from '@/api/common'
 import { useStrucvarAcmgRatingStore } from '@/stores/strucvarAcmgRating'
@@ -41,6 +42,7 @@ const emit = defineEmits<{
 
 /** Store to use for ACMG ratings of structural variants. */
 const acmgRatingStore = useStrucvarAcmgRatingStore()
+const { t } = useI18n()
 
 /** Component state: whether display of conflicting sections is enabled. */
 const showConflictingSections = ref<boolean>(false)
@@ -80,7 +82,7 @@ const tryCatchEmitErrorDisplay = async (fn: () => Promise<unknown>) => {
   try {
     await fn()
   } catch (err) {
-    emit('errorDisplay', `Ooops, there was an error: ${err}`)
+    emit('errorDisplay', t('strucvarClinsig.error', { err: String(err) }))
   }
 }
 
@@ -165,16 +167,16 @@ const switchCriteria = (
 <template>
   <v-card class="mt-3">
     <v-card-title class="pb-0 pr-2">
-      Clinical Significance
+      {{ $t('strucvarClinsig.title') }}
       <DocsLink anchor="doc-manual-strucvar-clinical-significance" />
     </v-card-title>
     <v-card-subtitle class="text-overline">
-      Semi-Automated Pathogenicity Prediction
+      {{ $t('strucvarClinsig.subtitle') }}
     </v-card-subtitle>
     <v-card-text>
-      Classification of CNVs is based on AutoCNV
+      {{ $t('strucvarClinsig.basedOnAutoCnv') }}
       <a href="https://europepmc.org/article/MED/34615484" target="_blank"> (Fan et al., 2021) </a>
-      which follows the ACMG 2020 criteria
+      {{ $t('strucvarClinsig.followsAcmg2020') }}
       <a href="https://europepmc.org/article/MED/31690835" target="_blank">(Riggs et al., 2020)</a>.
       <AutoAcmgChips :result="autoAcmgResult" />
     </v-card-text>
@@ -207,14 +209,14 @@ const switchCriteria = (
     </v-card-text>
     <v-card-actions>
       <v-btn href="https://phoenix.bgi.com/autocnv/" target="_blank" prepend-icon="mdi-launch">
-        wAutoCNV
+        {{ $t('strucvarClinsig.wAutoCnv') }}
       </v-btn>
       <v-switch
         v-model="showConflictingSections"
         color="primary"
         :value="true"
         :false-value="false"
-        label="conflicts documentation"
+        :label="$t('strucvarClinsig.conflictsDocumentation')"
         class="ml-3 d-inline-flex flex-grow-0"
         density="compact"
       />

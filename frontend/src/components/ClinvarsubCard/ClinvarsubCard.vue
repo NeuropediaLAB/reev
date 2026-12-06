@@ -9,6 +9,7 @@ import { useVuelidate } from '@vuelidate/core'
 import { helpers, integer, minValue, required } from '@vuelidate/validators'
 import _ from 'lodash'
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   AffectedStatus,
@@ -58,6 +59,8 @@ const primaryVariantDesc = computed<string | undefined>(() => {
 
 /** Store with the user information, for checking login information. */
 const userStore = useUserStore()
+
+const { t } = useI18n()
 
 // -- clinvarsub store ---------------------------------------------------------
 
@@ -130,14 +133,20 @@ const prepareModelStateDefaults: PrepareModel = {
 }
 /** Current state of preparation step. */
 const prepareModelState = ref<PrepareModel>(structuredClone(prepareModelStateDefaults))
+/** Localized labels for the stepper items. */
+const stepItems = computed(() => [
+  t('clinvarSub.stepPrepare'),
+  t('clinvarSub.stepDataEntry'),
+  t('clinvarSub.stepReview')
+])
 /** Rules for the prepare model state. */
 const prepareModelRules = {
   scv: {
     required: helpers.withMessage(
-      'Must be provided if you say you have a SCV',
+      t('clinvarSub.scvRequiredMsg'),
       (value: string | undefined): boolean => !prepareModelState.value.hasScv || !!value
     ),
-    mustBeValid: helpers.withMessage('Must be a valid SCV', (value: string): boolean => {
+    mustBeValid: helpers.withMessage(t('clinvarSub.invalidScvMsg'), (value: string): boolean => {
       if (!prepareModelState.value.hasScv) {
         return true
       } else {
@@ -228,7 +237,7 @@ const createUpdateModelRules = {
   dateLastEvaluated: {
     required,
     mustBeValid: helpers.withMessage(
-      'Must be a valid date',
+      t('clinvarSub.invalidDateMsg'),
       (value: string): boolean => !helpers.req(value) || !isNaN(Date.parse(value))
     )
   },
@@ -480,11 +489,10 @@ const onSubmitRequest = async () => {
       payload
     )
     messageType.value = 'success'
-    messageText.value =
-      'Your submission request has been saved on our server and will be processed shortly.'
+    messageText.value = t('clinvarSub.submitSaved')
   } catch (err) {
     messageType.value = 'error'
-    messageText.value = `Something went wrong: ${err}`
+    messageText.value = t('clinvarSub.somethingWentWrong', { err: String(err) })
   } finally {
     isSubmitting.value = false
   }
@@ -503,7 +511,7 @@ const onSubmitRequest = async () => {
     </v-card-text>
 
     <v-card-title class="pb-0 pr-2">
-      ClinVar Submission
+      {{ $t('clinvarSub.title') }}
       <DocsLink anchor="clinvar-submission" />
       <template v-if="display !== Display.List">
         <v-btn
@@ -513,7 +521,7 @@ const onSubmitRequest = async () => {
           prepend-icon="mdi-close-box-outline"
           @click="onClickCancel()"
         >
-          Cancel
+          {{ $t('clinvarSub.cancel') }}
         </v-btn>
       </template>
       <template
@@ -531,16 +539,15 @@ const onSubmitRequest = async () => {
           prepend-icon="mdi-plus-box-outline"
           @click="display = Display.Stepper"
         >
-          New
+          {{ $t('clinvarSub.new') }}
         </v-btn>
       </template>
     </v-card-title>
-    <v-card-subtitle class="text-overline"> Submit Your Variants To ClinVar </v-card-subtitle>
+    <v-card-subtitle class="text-overline"> {{ $t('clinvarSub.subtitle') }} </v-card-subtitle>
 
     <v-card-text v-if="!userStore.currentUser">
       <p class="text-center text-grey-darken-2">
-        ClinVar submission is only enabled for logged in users because you need to store your
-        ClinVar API key.
+        {{ $t('clinvarSub.loginRequired') }}
       </p>
     </v-card-text>
 
@@ -549,10 +556,9 @@ const onSubmitRequest = async () => {
     </v-card-text>
 
     <v-card-text v-else-if="Object.keys(clinvarsubStore.submittingOrgs).length === 0">
-      <p>You have not yet registered any submitting organizations.</p>
+      <p>{{ $t('clinvarSub.noOrgs') }}</p>
       <p>
-        Please register at least one submitting organization with the ClinVar API key in the profile
-        before submitting variants to ClinVar.
+        {{ $t('clinvarSub.noOrgsHint') }}
       </p>
     </v-card-text>
 
@@ -560,11 +566,11 @@ const onSubmitRequest = async () => {
       <template v-if="display === Display.List">
         <template v-if="Object.keys(clinvarsubStore.submissionThreads).length === 0">
           <div class="text-center font-italic text-grey-darken-2">
-            No submissions for this variant yet. Do you want to create one?
+            {{ $t('clinvarSub.noSubmissions') }}
           </div>
           <div class="text-center">
             <v-btn class="mt-3" color="primary" @click="display = Display.Stepper">
-              Create Submission
+              {{ $t('clinvarSub.createSubmission') }}
             </v-btn>
           </div>
         </template>
@@ -581,7 +587,7 @@ const onSubmitRequest = async () => {
         <v-stepper
           v-model="currentStep"
           alt-labels
-          :items="Object.values(Steps)"
+          :items="stepItems"
           :flat="true"
           :elevation="0"
         >
@@ -589,39 +595,37 @@ const onSubmitRequest = async () => {
             <template
               v-if="v$prepareModel.$errors.length > 0 || v$createUpdateModel.$errors.length > 0"
             >
-              <v-btn color="error" @click="() => onClickNext()"> Fix Errors </v-btn>
+              <v-btn color="error" @click="() => onClickNext()"> {{ $t('clinvarSub.fixErrors') }} </v-btn>
             </template>
             <template v-else>
-              <v-btn color="primary" @click="() => onClickPrevious()"> Previous </v-btn>
+              <v-btn color="primary" @click="() => onClickPrevious()"> {{ $t('clinvarSub.previous') }} </v-btn>
             </template>
           </template>
           <template #[`next`]>
             <template v-if="currentStep === Object.values(Steps).indexOf(Steps.Review) + 1">
-              <v-btn color="primary" disabled> Next </v-btn>
+              <v-btn color="primary" disabled> {{ $t('clinvarSub.next') }} </v-btn>
             </template>
             <template
               v-else-if="
                 v$prepareModel.$errors.length > 0 || v$createUpdateModel.$errors.length > 0
               "
             >
-              <v-btn color="error" @click="() => onClickNext()"> Fix Errors </v-btn>
+              <v-btn color="error" @click="() => onClickNext()"> {{ $t('clinvarSub.fixErrors') }} </v-btn>
             </template>
             <template v-else>
-              <v-btn color="primary" @click="() => onClickNext()"> Next </v-btn>
+              <v-btn color="primary" @click="() => onClickNext()"> {{ $t('clinvarSub.next') }} </v-btn>
             </template>
           </template>
 
           <template #[`item.1`]>
             <v-sheet>
               <p class="pb-6 text-body-1">
-                Below, select the submitting organisation (and corresponding ClinVar API key) that
-                you want to use. Also, you can configure whether you want to create a new submission
-                or update/delete an existing one.
+                {{ $t('clinvarSub.prepareIntro') }}
               </p>
               <form>
                 <v-select
                   v-model="prepareModelState.submittingorgId"
-                  label="Submitting Organisation"
+                  :label="$t('clinvarSub.submittingOrganisation')"
                   item-title="label"
                   item-value="id"
                   :items="Object.values(clinvarsubStore.submittingOrgs)"
@@ -633,14 +637,14 @@ const onSubmitRequest = async () => {
                   class="pt-6"
                   inset
                   :hide-details="true"
-                  label="I want to update/delete an existing submission and I have an SCV"
+                  :label="$t('clinvarSub.hasScvLabel')"
                 >
                 </v-switch>
 
                 <v-text-field
                   v-model="prepareModelState.scv"
                   :error-messages="v$prepareModel.scv.$errors.map((e: any) => e.$message)"
-                  label="SCV of existing submission"
+                  :label="$t('clinvarSub.scvLabel')"
                   class="pt-6"
                   :disabled="!prepareModelState.hasScv"
                   @input="v$prepareModel.scv.$touch"
@@ -658,8 +662,8 @@ const onSubmitRequest = async () => {
                   :false-value="VariantPresence.Absent"
                   :label="
                     prepareModelState.desiredPresence === VariantPresence.Present
-                      ? 'Update Variant'
-                      : 'Delete Variant'
+                      ? $t('clinvarSub.updateVariant')
+                      : $t('clinvarSub.deleteVariant')
                   "
                   :hide-details="true"
                 ></v-switch>
@@ -669,40 +673,35 @@ const onSubmitRequest = async () => {
           <template #[`item.2`]>
             <template v-if="prepareModelState.desiredPresence == VariantPresence.Absent">
               <p class="pb-6 text-body-1">
-                Below, you may provide an optional free-text reason for removing the variant.
+                {{ $t('clinvarSub.deleteReasonIntro') }}
               </p>
               <v-form>
                 <v-textarea
                   v-model="deleteModel.reason"
-                  label="Free-text reason"
+                  :label="$t('clinvarSub.reasonLabel')"
                   :hide-details="true"
                 ></v-textarea>
               </v-form>
             </template>
             <template v-else>
               <p class="pb-6 text-body-1">
-                Below, you may enter the details of the submission. The fields marked with an
-                asterisk are required.
+                {{ $t('clinvarSub.createIntro') }}
               </p>
               <form>
-                <div class="text-overline pb-3">Case Conditions</div>
+                <div class="text-overline pb-3">{{ $t('clinvarSub.caseConditions') }}</div>
                 <p class="pb-3 text-body-2">
-                  Together with the variant, the <strong>Condition</strong> will identity your
-                  submission. For example, you could submit a variant as pathogenic for disease A
-                  while it may be benign for disease B. In addition, you can specify a number of
-                  fine-grained Human Phenotype Ontology (HPO) terms that describe the patient's
-                  condition.
+                  {{ $t('clinvarSub.conditionParagraph') }}
                 </p>
                 <v-autocomplete
                   v-model="createUpdateModelState.caseCondition"
                   v-model:search="omimSearchQuery"
                   :items="termsStore.omimTerms"
                   :loading="omimIsLoading"
-                  label="Condition"
+                  :label="$t('clinvarSub.conditionLabel')"
                   item-title="name"
                   :item-value="(item) => item"
                   clearable
-                  hint="You may specify an OMIM disease. Otherwise, we will submit with 'not provided'."
+                  :hint="$t('clinvarSub.conditionHint')"
                   persistent-hint
                   class="pb-6"
                   @update:search="debouncedOmimFetchTerms"
@@ -714,23 +713,23 @@ const onSubmitRequest = async () => {
                   v-model:search="hpoSearchQuery"
                   :items="termsStore.hpoTerms"
                   :loading="hpoIsLoading"
-                  label="HPO Terms"
+                  :label="$t('clinvarSub.hpoTermsLabel')"
                   item-title="name"
                   :item-value="(item) => item"
                   multiple
                   chips
                   closable-chips
                   deletable-chips
-                  hint="You can specify zero or multiple HPO terms. Submitting good clinical features will make your submission more useful for others."
+                  :hint="$t('clinvarSub.hpoHint')"
                   @update:search="debouncedHpoFetchTerms"
                 />
 
-                <div class="text-overline pb-3">Clinical Significance</div>
+                <div class="text-overline pb-3">{{ $t('clinvarSub.clinicalSignificance') }}</div>
                 <v-row>
                   <v-col cols="9">
                     <v-select
                       v-model="createUpdateModelState.clinicalSignificanceDescription"
-                      label="Clinical Significance*"
+                      :label="$t('clinvarSub.clinicalSignificanceRequired')"
                       :items="Object.values(ClinicalSignificanceDescription)"
                       :hide-details="true"
                     ></v-select>
@@ -741,7 +740,7 @@ const onSubmitRequest = async () => {
                       :error-messages="
                         v$createUpdateModel.dateLastEvaluated.$errors.map((e: any) => e.$message)
                       "
-                      label="Last Evaluated*"
+                      :label="$t('clinvarSub.lastEvaluated')"
                       @input="v$createUpdateModel.dateLastEvaluated.$touch"
                       @blur="v$createUpdateModel.dateLastEvaluated.$touch"
                     ></v-text-field>
@@ -749,16 +748,16 @@ const onSubmitRequest = async () => {
                 </v-row>
                 <v-textarea
                   v-model="createUpdateModelState.comment"
-                  label="Optional Comment"
+                  :label="$t('clinvarSub.optionalComment')"
                   :hide-details="true"
                   class="pb-6"
                 ></v-textarea>
-                <div class="text-overline pb-3">Allele Information</div>
+                <div class="text-overline pb-3">{{ $t('clinvarSub.alleleInformation') }}</div>
                 <v-row>
                   <v-col cols="4">
                     <v-select
                       v-model="createUpdateModelState.caseAlleleOrigin"
-                      label="Allele Origin*"
+                      :label="$t('clinvarSub.alleleOrigin')"
                       :items="Object.values(AlleleOrigin)"
                       :hide-details="true"
                       class="pb-6"
@@ -767,7 +766,7 @@ const onSubmitRequest = async () => {
                   <v-col cols="4">
                     <v-select
                       v-model="createUpdateModelState.modeOfInheritance"
-                      label="Mode of Inheritance*"
+                      :label="$t('clinvarSub.modeOfInheritance')"
                       :items="Object.values(ModeOfInheritance)"
                       :hide-details="true"
                       class="pb-6"
@@ -776,7 +775,7 @@ const onSubmitRequest = async () => {
                   <v-col cols="4">
                     <v-select
                       v-model="createUpdateModelState.caseCollectionMethod"
-                      label="Collection Method**"
+                      :label="$t('clinvarSub.collectionMethod')"
                       :items="Object.values(CollectionMethod)"
                       :hide-details="true"
                     ></v-select>
@@ -789,7 +788,7 @@ const onSubmitRequest = async () => {
                       :error-messages="
                         v$createUpdateModel.referenceCopyNumber.$errors.map((e: any) => e.$message)
                       "
-                      label="Reference Copy Number"
+                      :label="$t('clinvarSub.referenceCopyNumber')"
                       @input="v$createUpdateModel.referenceCopyNumber.$touch"
                       @blur="v$createUpdateModel.referenceCopyNumber.$touch"
                     ></v-text-field>
@@ -800,7 +799,7 @@ const onSubmitRequest = async () => {
                       :error-messages="
                         v$createUpdateModel.copyNumber.$errors.map((e: any) => e.$message)
                       "
-                      label="Observed Copy Number"
+                      :label="$t('clinvarSub.observedCopyNumber')"
                       @input="v$createUpdateModel.copyNumber.$touch"
                       @blur="v$createUpdateModel.copyNumber.$touch"
                     ></v-text-field>
@@ -808,7 +807,7 @@ const onSubmitRequest = async () => {
                   <v-col cols="6">
                     <v-select
                       v-model="createUpdateModelState.structVarMethod"
-                      label="Method for Structural Variant Calling"
+                      :label="$t('clinvarSub.structVarMethod')"
                       :items="Object.values(StructVarMethodType)"
                       hide-details
                       clearable
@@ -826,25 +825,23 @@ const onSubmitRequest = async () => {
               "
             >
               <p class="pb-3 text-body-1">
-                Please confirm to request ClinVar to delete your submission given the folllowing
-                information. Note that the selected submitting organisation and associated ClinVar
-                API key must be the submitter of the original submission.
+                {{ $t('clinvarSub.deleteConfirmIntro') }}
               </p>
 
-              <div class="pt-3 text-caption">Submitting Organisation</div>
+              <div class="pt-3 text-caption">{{ $t('clinvarSub.submittingOrganisation') }}</div>
               <div class="text-body-1">
                 {{ currSubmittingOrg?.label }}
               </div>
-              <div class="pt-3 text-caption">SCV</div>
+              <div class="pt-3 text-caption">{{ $t('clinvarSub.scv') }}</div>
               <div class="text-body-1">
                 {{ prepareModelState.scv }}
               </div>
-              <div class="pt-3 text-caption">Reason</div>
+              <div class="pt-3 text-caption">{{ $t('clinvarSub.reason') }}</div>
               <div
                 class="text-body-1"
                 :class="{ 'text-grey-darken-1': !deleteModel.reason?.length }"
               >
-                {{ deleteModel.reason || 'N/A' }}
+                {{ deleteModel.reason || $t('clinvarSub.na') }}
               </div>
 
               <div class="text-center pt-9">
@@ -854,47 +851,46 @@ const onSubmitRequest = async () => {
                   :loading="isSubmitting"
                   @click="onSubmitRequest()"
                 >
-                  Submit Deletion Request
+                  {{ $t('clinvarSub.submitDeletion') }}
                 </v-btn>
               </div>
             </v-sheet>
             <v-sheet v-else>
               <p class="pb-3 text-body-1">
-                Please confirm to request ClinVar to
-                <template v-if="prepareModelState.hasScv"> update </template>
-                <template v-else> create </template> your submission with the following data.
+                {{ $t('clinvarSub.createUpdateIntro') }}
+                <template v-if="prepareModelState.hasScv"> {{ $t('clinvarSub.update') }} </template>
+                <template v-else> {{ $t('clinvarSub.creation') }} </template> {{ $t('clinvarSub.createOrUpdate') }}
                 <template v-if="prepareModelState.hasScv">
-                  Note that the selected submitting organisation and associated ClinVar API key must
-                  be the submitter of the original submission.
+                  {{ $t('clinvarSub.originalSubmitterNote') }}
                 </template>
               </p>
 
               <v-row>
                 <v-col cols="4">
-                  <div class="text-overline">Meta Information</div>
-                  <div class="text-caption">Submitting Organisation</div>
+                  <div class="text-overline">{{ $t('clinvarSub.metaInformation') }}</div>
+                  <div class="text-caption">{{ $t('clinvarSub.submittingOrganisation') }}</div>
                   <div class="text-body-1">
                     {{ currSubmittingOrg?.label }}
                   </div>
-                  <div class="pt-3 text-caption">Operation</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.operation') }}</div>
                   <div class="text-body-1">
                     <template v-if="prepareModelState.hasScv"> update </template>
                     <span v-else> create </span>
                   </div>
-                  <div class="pt-3 text-caption">SCV Submission Identifier</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.scvIdentifier') }}</div>
                   <div class="text-body-1">
                     <template v-if="prepareModelState.hasScv">
                       {{ prepareModelState.scv }}
                     </template>
-                    <span v-else class="text-grey-darken-2"> assigned after creation </span>
+                    <span v-else class="text-grey-darken-2"> {{ $t('clinvarSub.assignedAfterCreation') }} </span>
                   </div>
 
-                  <div class="text-overline pt-6">Case Conditions</div>
-                  <div class="text-caption">Condition</div>
+                  <div class="text-overline pt-6">{{ $t('clinvarSub.caseConditions') }}</div>
+                  <div class="text-caption">{{ $t('clinvarSub.conditionLabel') }}</div>
                   <div class="text-body-1">
-                    {{ createUpdateModelState.caseCondition?.name || 'not provided' }}
+                    {{ createUpdateModelState.caseCondition?.name || $t('clinvarSub.notProvided') }}
                   </div>
-                  <div class="pt-3 text-caption">HPO Terms</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.hpoTermsLabel') }}</div>
                   <div class="text-body-1">
                     <template v-if="createUpdateModelState.caseClinicalFeatures.length > 0">
                       {{
@@ -905,16 +901,16 @@ const onSubmitRequest = async () => {
                   </div>
                 </v-col>
                 <v-col cols="4">
-                  <div class="text-overline">Clinical Signficance</div>
-                  <div class="text-caption">Last Evaluated</div>
+                  <div class="text-overline">{{ $t('clinvarSub.clinicalSignificanceTitle') }}</div>
+                  <div class="text-caption">{{ $t('clinvarSub.lastEvaluated') }}</div>
                   <div class="text-body-1">
                     {{ createUpdateModelState.dateLastEvaluated }}
                   </div>
-                  <div class="pt-3 text-caption">Clinical Significance</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.clinicalSignificance') }}</div>
                   <div class="text-body-1">
                     {{ createUpdateModelState.clinicalSignificanceDescription }}
                   </div>
-                  <div class="pt-3 text-caption">Comment</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.comment') }}</div>
                   <div class="text-body-1">
                     <template v-if="createUpdateModelState.comment?.length">
                       {{ createUpdateModelState.comment }}
@@ -922,23 +918,23 @@ const onSubmitRequest = async () => {
                     <span v-else class="text-grey-darken-2"> not provided </span>
                   </div>
 
-                  <div class="text-overline">Allele Information</div>
-                  <div class="text-caption">Allele Origin</div>
+                  <div class="text-overline">{{ $t('clinvarSub.alleleInformation') }}</div>
+                  <div class="text-caption">{{ $t('clinvarSub.alleleOrigin') }}</div>
                   <div class="text-body-1">
                     {{ createUpdateModelState.caseAlleleOrigin }}
                   </div>
-                  <div class="pt-3 text-caption">Mode of Inheritance</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.modeOfInheritance') }}</div>
                   <div class="text-body-1">
                     {{ createUpdateModelState.modeOfInheritance }}
                   </div>
-                  <div class="pt-3 text-caption">Collection Method</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.collectionMethod') }}</div>
                   <div class="text-body-1">
                     {{ createUpdateModelState.caseCollectionMethod }}
                   </div>
                 </v-col>
                 <v-col v-if="strucvar" cols="4">
-                  <div class="text-overline">Structural Variant Information</div>
-                  <div class="text-caption">Reference Copy Number</div>
+                  <div class="text-overline">{{ $t('clinvarSub.structuralVariantInformation') }}</div>
+                  <div class="text-caption">{{ $t('clinvarSub.referenceCopyNumber') }}</div>
                   <div
                     class="text-body-1"
                     :class="{
@@ -948,9 +944,9 @@ const onSubmitRequest = async () => {
                     <template v-if="createUpdateModelState.referenceCopyNumber?.length">
                       {{ createUpdateModelState.referenceCopyNumber }}
                     </template>
-                    <template v-else>N/A</template>
+                    <template v-else>{{ $t('clinvarSub.na') }}</template>
                   </div>
-                  <div class="pt-3 text-caption">Observed Copy Number</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.observedCopyNumber') }}</div>
                   <div
                     class="text-body-1"
                     :class="{ 'text-grey-darken-1': !createUpdateModelState.copyNumber?.length }"
@@ -958,16 +954,16 @@ const onSubmitRequest = async () => {
                     <template v-if="createUpdateModelState.copyNumber?.length">
                       {{ createUpdateModelState.copyNumber }}
                     </template>
-                    <template v-else>N/A</template>
+                    <template v-else>{{ $t('clinvarSub.na') }}</template>
                   </div>
-                  <div class="pt-3 text-caption">Structural Variant Detection Method</div>
+                  <div class="pt-3 text-caption">{{ $t('clinvarSub.structVarDetectionMethod') }}</div>
                   <div
                     class="text-body-1"
                     :class="{
                       'text-grey-darken-1': createUpdateModelState.structVarMethod === null
                     }"
                   >
-                    {{ createUpdateModelState.structVarMethod ?? 'N/A' }}
+                    {{ createUpdateModelState.structVarMethod ?? $t('clinvarSub.na') }}
                   </div>
                 </v-col>
               </v-row>
@@ -982,10 +978,10 @@ const onSubmitRequest = async () => {
                   :loading="isSubmitting"
                   @click="onSubmitRequest()"
                 >
-                  Submit
-                  <template v-if="prepareModelState.hasScv"> Update </template>
-                  <template v-else> Creation </template>
-                  Request
+                  {{ $t('clinvarSub.submit') }}
+                  <template v-if="prepareModelState.hasScv"> {{ $t('clinvarSub.update') }} </template>
+                  <template v-else> {{ $t('clinvarSub.creation') }} </template>
+                  {{ $t('clinvarSub.request') }}
                 </v-btn>
               </div>
             </v-sheet>

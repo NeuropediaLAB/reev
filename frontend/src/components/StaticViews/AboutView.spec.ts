@@ -20,7 +20,7 @@ describe.concurrent('AboutView', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.html()).toMatch('REEV Explains and Evaluates Variants')
+    expect(wrapper.html()).toMatch('Acerca de neuropediaLAB-REEV')
     // Acknowledgements
     expect(wrapper.html()).toMatch('ClinVar is a freely accessible, public archive')
     expect(wrapper.html()).toMatch('Coral emoji from OpenMoji')

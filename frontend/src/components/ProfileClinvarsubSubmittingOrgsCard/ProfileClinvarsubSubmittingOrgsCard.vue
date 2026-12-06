@@ -13,13 +13,15 @@ in this component.
 import { useVuelidate } from '@vuelidate/core'
 import { maxLength, minLength, required, requiredIf } from '@vuelidate/validators'
 import { DateTime } from 'luxon'
-import { onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { ClinvarsubClient, type SubmittingOrgRead, type SubmittingOrgWrite } from '@/api/clinvarsub'
 import { useClinvarsubStore } from '@/stores/clinvarsub'
 
 /** Store with ClinVar submission related information. */
 const clinvarsubStore = useClinvarsubStore()
+const { t } = useI18n()
 
 // -- code supporting v-data-table-server --------------------------------------
 
@@ -31,28 +33,12 @@ interface Header {
 }
 
 /** The headers for the data table.*/
-const HEADERS: Header[] = [
-  {
-    title: 'Label',
-    value: 'label',
-    align: 'start'
-  },
-  {
-    title: 'Update',
-    value: 'updated',
-    align: 'start'
-  },
-  {
-    title: 'Token',
-    value: 'clinvar_api_token',
-    align: 'start'
-  },
-  {
-    title: 'Actions',
-    value: 'actions',
-    align: 'end'
-  }
-]
+const HEADERS = computed<Header[]>(() => [
+  { title: t('profileOrgs.label'), value: 'label', align: 'start' },
+  { title: t('clinvarThreadList.headerUpdate'), value: 'updated', align: 'start' },
+  { title: t('profileOrgs.token'), value: 'clinvar_api_token', align: 'start' },
+  { title: t('profileOrgs.actions'), value: 'actions', align: 'end' }
+])
 
 /** The client to use for retrieving information from clinvarsub API. */
 const clinvarsubClient = new ClinvarsubClient()
@@ -210,7 +196,7 @@ const editorCancel = () => {
 <template>
   <v-card>
     <v-card-title class="pb-0">
-      ClinVar Organisations
+      {{ $t('profileOrgs.title') }}
       <div class="float-right">
         <v-btn
           color="success"
@@ -219,11 +205,11 @@ const editorCancel = () => {
           prepend-icon="mdi-plus-box-outline"
           @click="editorOpenCreate()"
         >
-          New
+          {{ $t('clinvarSub.new') }}
         </v-btn>
       </div>
     </v-card-title>
-    <v-card-subtitle class="text-overline"> Register ClinVar API Keys Here </v-card-subtitle>
+    <v-card-subtitle class="text-overline"> {{ $t('profileOrgs.registerSubtitle') }} </v-card-subtitle>
 
     <v-card-text class="mt-3">
       <v-data-table-server
@@ -241,10 +227,10 @@ const editorCancel = () => {
         </template>
         <template #[`item.clinvar_api_token`]="{}"> *** </template>
         <template #[`item.actions`]="{ item }">
-          <v-btn variant="text" title="delete" @click="deleteOnClick(item.id)">
+          <v-btn variant="text" :title="$t('common.delete')" @click="deleteOnClick(item.id)">
             <v-icon>mdi-delete-forever-outline</v-icon>
           </v-btn>
-          <v-btn variant="text" title="delete" @click="editorOpenEdit(item)">
+          <v-btn variant="text" :title="$t('common.delete')" @click="editorOpenEdit(item)">
             <v-icon>mdi-lead-pencil</v-icon>
           </v-btn>
         </template>
@@ -257,24 +243,24 @@ const editorCancel = () => {
     <v-responsive min-width="400">
       <v-card>
         <v-card-title>
-          <span v-if="editorMode === EditorMode.Create"> Create </span>
-          <span v-else-if="editorMode === EditorMode.Edit"> Edit </span>
-          <span> Submitting Organisation </span>
+          <span v-if="editorMode === EditorMode.Create"> {{ $t('profileOrgs.create') }} </span>
+          <span v-else-if="editorMode === EditorMode.Edit"> {{ $t('profileOrgs.edit') }} </span>
+          <span> {{ $t('clinvarSub.submittingOrganisation') }} </span>
         </v-card-title>
         <v-card-text>
           <form>
             <v-text-field
               v-model="editorState.label"
               :error-messages="v$.label.$errors.map((e: any) => e.$message)"
-              label="Label"
+              :label="$t('profileOrgs.label')"
               @input="v$.label.$touch"
               @blur="v$.label.$touch"
             />
             <v-text-field
               v-model="editorState.clinvar_api_token"
               :error-messages="v$.clinvar_api_token.$errors.map((e: any) => e.$message)"
-              label="Token"
-              :hint="editorMode === EditorMode.Edit ? 'Leave empty to keep untouched' : undefined"
+              :label="$t('profileOrgs.token')"
+              :hint="editorMode === EditorMode.Edit ? $t('profileOrgs.tokenKeepHint') : undefined"
               @input="v$.clinvar_api_token.$touch"
               @blur="v$.clinvar_api_token.$touch"
             />
@@ -282,11 +268,11 @@ const editorCancel = () => {
         </v-card-text>
         <v-card-actions>
           <v-btn color="success" prepend-icon="mdi-plus-circle-outline" @click="editorSubmit()">
-            <span v-if="editorMode === EditorMode.Create"> Create </span>
-            <span v-else-if="editorMode === EditorMode.Edit"> Update </span>
+            <span v-if="editorMode === EditorMode.Create"> {{ $t('profileOrgs.create') }} </span>
+            <span v-else-if="editorMode === EditorMode.Edit"> {{ $t('clinvarSub.update') }} </span>
           </v-btn>
           <v-btn color="primary" prepend-icon="mdi-close-box-outline" @click="editorCancel()">
-            Cancel
+            {{ $t('common.cancel') }}
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -297,14 +283,14 @@ const editorCancel = () => {
   <v-dialog v-model="deleteDialogOpen" width="auto">
     <v-card>
       <v-alert type="warning" class="rounded-0">
-        <v-alert-title> Really delete? This action cannot be reverted! </v-alert-title>
+        <v-alert-title> {{ $t('profileOrgs.reallyDelete') }} </v-alert-title>
       </v-alert>
       <v-card-actions>
         <v-btn color="error" prepend-icon="mdi-delete-forever-outline" @click="deleteOnConfirmed()">
-          Yes, Delete
+          {{ $t('profileOrgs.yesDelete') }}
         </v-btn>
         <v-btn color="primary" prepend-icon="mdi-close-box-outline" @click="deleteCloseDialog()">
-          No, Cancel
+          {{ $t('profileOrgs.noCancel') }}
         </v-btn>
       </v-card-actions>
     </v-card>

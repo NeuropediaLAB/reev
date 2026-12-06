@@ -3,7 +3,8 @@ This component allows to list the ClinVar submission threads in a data table.
 -->
 <script setup lang="ts">
 import { DateTime } from 'luxon'
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   type SubmissionActivityPage,
@@ -12,6 +13,8 @@ import {
   VariantPresence
 } from '@/api/clinvarsub'
 import { ClinvarsubClient } from '@/api/clinvarsub'
+
+const { t } = useI18n()
 
 /** Interface for this component's props. */
 interface Props {
@@ -35,37 +38,22 @@ interface ListHeader {
 }
 
 /** The headers for the data table.*/
-const LIST_HEADERS: ListHeader[] = [
-  {
-    title: 'Variant',
-    value: 'primary_variant_desc'
-  },
-  {
-    title: 'Update',
-    value: 'updated'
-  },
-  {
-    title: 'SCV',
-    value: 'effective_scv'
-  },
-  {
-    title: 'Operation',
-    value: 'operation'
-  },
-  {
-    title: 'Status',
-    value: 'status'
-  }
-]
+const LIST_HEADERS = computed<ListHeader[]>(() => [
+  { title: t('clinvarThreadList.headerVariant'), value: 'primary_variant_desc' },
+  { title: t('clinvarThreadList.headerUpdate'), value: 'updated' },
+  { title: t('clinvarThreadList.headerScv'), value: 'effective_scv' },
+  { title: t('clinvarThreadList.headerOperation'), value: 'operation' },
+  { title: t('clinvarThreadList.headerStatus'), value: 'status' }
+])
 
 /** Label for different status values. */
-const THREAD_STATUS_LABELS: { [key in SubmissionThreadStatus]: string } = {
-  initial: 'Submission has been created but not submitted yet.',
-  waiting: 'Submission is waiting to be processed.',
-  in_progress: 'Work on submission is in progress.',
-  success: 'Submission has been processed successfully.',
-  failed: 'There was an error in processing the submission.'
-}
+const THREAD_STATUS_LABELS = computed<{ [key in SubmissionThreadStatus]: string }>(() => ({
+  initial: t('clinvarThreadList.statusInitial'),
+  waiting: t('clinvarThreadList.statusWaiting'),
+  in_progress: t('clinvarThreadList.statusInProgress'),
+  success: t('clinvarThreadList.statusSuccess'),
+  failed: t('clinvarThreadList.statusFailed')
+}))
 
 /** The client to use for retrieving information from clinvarsub API. */
 const clinvarsubClient = new ClinvarsubClient()
@@ -174,9 +162,9 @@ watch(
       {{ item.effective_scv ?? 'N/A' }}
     </template>
     <template #[`item.operation`]="{ item }">
-      <template v-if="item.desired_presence == VariantPresence.Absent"> delete </template>
-      <template v-else-if="item.desired_presence == VariantPresence.Present"> create </template>
-      <template v-else> update </template>
+      <template v-if="item.desired_presence == VariantPresence.Absent">{{ $t('clinvarThreadList.opDelete') }}</template>
+      <template v-else-if="item.desired_presence == VariantPresence.Present">{{ $t('clinvarThreadList.opCreate') }}</template>
+      <template v-else>{{ $t('clinvarThreadList.opUpdate') }}</template>
     </template>
     <template #[`item.status`]="{ item }">
       <abbr :title="THREAD_STATUS_LABELS[item.status]">
@@ -188,20 +176,20 @@ watch(
       <tr>
         <td :colspan="columns.length">
           <v-sheet flat color="background" class="pa-3 mt-3">
-            <div class="text-overline">Activities</div>
+            <div class="text-overline">{{ $t('clinvarThreadList.activities') }}</div>
             <div v-if="!listActivities[item.id]" class="text-center">
               <v-progress-circular indeterminate></v-progress-circular>
             </div>
             <v-table v-else class="bg-background">
               <thead>
                 <tr>
-                  <th>Kind</th>
-                  <th>Status</th>
-                  <th>Timestamp</th>
-                  <th>Request</th>
-                  <th>Payload</th>
-                  <th>Response</th>
-                  <th>Payload</th>
+                  <th>{{ $t('clinvarThreadList.kind') }}</th>
+                  <th>{{ $t('clinvarThreadList.status') }}</th>
+                  <th>{{ $t('clinvarThreadList.timestamp') }}</th>
+                  <th>{{ $t('clinvarThreadList.request') }}</th>
+                  <th>{{ $t('clinvarThreadList.payload') }}</th>
+                  <th>{{ $t('clinvarThreadList.response') }}</th>
+                  <th>{{ $t('clinvarThreadList.payload') }}</th>
                 </tr>
               </thead>
               <tbody>

@@ -61,8 +61,8 @@ describe.concurrent('AcmgStrucvarDocs', async () => {
     // assert:
     const mainContent = wrapper.find('.docs-view')
     expect(mainContent.exists()).toBe(true)
-    expect(mainContent.html()).toMatch('Copy-number loss')
-    expect(mainContent.html()).toMatch('Copy-number gain')
+    expect(mainContent.html()).toMatch('Pérdida de número de copia')
+    expect(mainContent.html()).toMatch('Ganancia de número de copia')
     expect(mainContent.html()).toMatch('Loss 1A')
   })
 })

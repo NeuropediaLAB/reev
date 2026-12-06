@@ -1,12 +1,12 @@
 <template>
   <v-card>
-    <v-card-title>Privacy Policy</v-card-title>
+    <v-card-title>{{ $t('privacy.title') }}</v-card-title>
     <v-divider />
     <v-card-text>
       <p>
-        See
+        {{ $t('privacy.see') }}
         <a href="https://www.bihealth.org/en/privacy" target="_blank">
-          privacy policy of the Berlin Institute of Health
+          {{ $t('privacy.bihPolicy') }}
         </a>
       </p>
     </v-card-text>

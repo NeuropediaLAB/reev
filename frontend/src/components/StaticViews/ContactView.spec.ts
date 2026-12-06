@@ -23,7 +23,7 @@ describe.concurrent('ContactView', async () => {
     const githubLink = wrapper.find('.mdi-github')
     const emailLink = wrapper.find('.mdi-email')
     expect(wrapper.html()).toMatch(
-      'Feel free to reach out to us through any of the following channels:'
+      'Puedes contactarnos a través de cualquiera de los siguientes canales:'
     )
     expect(githubLink.exists()).toBe(true)
     expect(emailLink.exists()).toBe(true)

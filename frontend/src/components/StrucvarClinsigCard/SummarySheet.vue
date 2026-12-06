@@ -17,13 +17,13 @@ const emit = defineEmits(['resetToAuto'])
 
 <template>
   <v-sheet rounded="lg" class="border pa-3">
-    <div class="text-overline mb-2">Semi-Automated ACMG Pathogenicity Prediction</div>
+    <div class="text-overline mb-2">{{ $t('strucvarClinsigSummary.predictionTitle') }}</div>
 
     <div class="text-center text-h4 mt-6 mb-8">
       <span density="compact" :class="`px-3 py-1 rounded-xl bg-${classColor(calculatedAcmgClass)}`">
         {{ calculatedAcmgClass }}
       </span>
-      with score: {{ calculatedAcmgScore }}
+      {{ $t('strucvarClinsigSummary.withScore', { score: calculatedAcmgScore }) }}
     </div>
 
     <div class="mt-3 d-flex flex-row">
@@ -34,7 +34,7 @@ const emit = defineEmits(['resetToAuto'])
         prepend-icon="mdi-file-restore-outline"
         @click="emit('resetToAuto')"
       >
-        Reset to Auto
+        {{ $t('strucvarClinsigSummary.resetAuto') }}
       </v-btn>
       <v-btn
         href="/docs/acmg-cnv"
@@ -43,7 +43,7 @@ const emit = defineEmits(['resetToAuto'])
         rounded="sm"
         prepend-icon="mdi-launch"
       >
-        Documentation
+        {{ $t('strucvarClinsigSummary.documentation') }}
       </v-btn>
     </div>
   </v-sheet>

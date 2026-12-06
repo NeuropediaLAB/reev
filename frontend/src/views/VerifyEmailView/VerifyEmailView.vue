@@ -45,7 +45,7 @@ onMounted(() => {
         <v-progress-circular indeterminate size="64" />
       </v-row>
       <v-row v-else>
-        <div>Waiting for page load...</div>
+        <div>{{ $t('verifyEmail.waiting') }}</div>
       </v-row>
     </v-container>
   </v-main>

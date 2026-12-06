@@ -27,7 +27,7 @@ const fontColor = computed(() => {
 
 <template>
   <v-sheet rounded="lg" class="border pa-3">
-    <div class="text-overline mb-2">Semi-Automated ACMG Pathogenicity Prediction</div>
+    <div class="text-overline mb-2">{{ $t('seqvarClinsigSummary.predictionTitle') }}</div>
 
     <div class="text-center text-h4 mt-6 mb-8">
       <span density="compact" :class="`px-3 py-1 rounded-xl bg-${classColor(calculatedAcmgClass)}`">
@@ -43,7 +43,7 @@ const fontColor = computed(() => {
         prepend-icon="mdi-file-outline"
         @click="emit('clearAll')"
       >
-        Clear
+        {{ $t('seqvarClinsigSummary.clear') }}
       </v-btn>
       <v-btn
         :color="fontColor"
@@ -53,7 +53,7 @@ const fontColor = computed(() => {
         :disabled="!interVarAvailable"
         @click="emit('resetToAuto')"
       >
-        Reset to InterVar
+        {{ $t('seqvarClinsigSummary.resetInterVar') }}
       </v-btn>
       <v-btn
         href="/docs/acmg-docs"
@@ -62,7 +62,7 @@ const fontColor = computed(() => {
         rounded="sm"
         prepend-icon="mdi-launch"
       >
-        Documentation
+        {{ $t('seqvarClinsigSummary.documentation') }}
       </v-btn>
     </div>
   </v-sheet>

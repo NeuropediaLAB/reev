@@ -22,6 +22,7 @@ import { useStrucvarInfoStore } from '@bihealth/reev-frontend-lib/stores/strucva
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
@@ -92,6 +93,7 @@ const route = useRoute()
 
 /** The global theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 /** Information about the strucvar, used to fetch information on load. */
 const strucvarInfoStore = useStrucvarInfoStore()
@@ -164,7 +166,7 @@ const loadDataToStore = async () => {
   try {
     strucvar.value = resolveStrucvar(props.strucvarDesc, genomeBuild)
   } catch (err) {
-    errorMessage.value = `Invalid structural variant description "${props.strucvarDesc}": ${err}`
+    errorMessage.value = t('strucvarDetails.invalidStrucvar', { desc: props.strucvarDesc, err: String(err) })
     return
   }
 
@@ -174,7 +176,7 @@ const loadDataToStore = async () => {
     try {
       resolveStrucvar(orig.value, genomeBuild)
     } catch (err) {
-      errorMessage.value = `Invalid original input "${orig.value}".`
+      errorMessage.value = t('seqvarDetails.invalidOrig', { orig: String(orig.value) })
       return
     }
   }
@@ -234,7 +236,7 @@ const jumpToLocus = async () => {
   await fetch(
     `http://127.0.0.1:60151/goto?locus=${chrPrefixed}:${strucvar.value?.start}-${strucvar.value?.stop}`
   ).catch((e) => {
-    const msg = "Couldn't connect to IGV. Please make sure IGV is running and try again."
+    const msg = t('seqvarDetails.igvError')
     alert(msg)
     console.error(msg, e)
   })
@@ -270,23 +272,23 @@ interface Section {
 }
 
 /** Sections in the navigation. */
-const SECTIONS: { [key: string]: Section[] } = {
-  TOP: [{ id: 'gene-list', title: 'List' }],
+const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
+  TOP: [{ id: 'gene-list', title: t('strucvarDetails.list') }],
   GENE: [
-    { id: 'gene-overview', title: 'Overview' },
-    { id: 'gene-pathogenicity', title: 'Pathogenicity' },
-    { id: 'gene-conditions', title: 'Conditions' },
-    { id: 'gene-expression', title: 'Expression' },
-    { id: 'gene-clinvar', title: 'ClinVar' },
-    { id: 'gene-literature', title: 'Literature' }
+    { id: 'gene-overview', title: t('geneDetail.overview') },
+    { id: 'gene-pathogenicity', title: t('geneDetail.pathogenicity') },
+    { id: 'gene-conditions', title: t('geneDetail.conditions') },
+    { id: 'gene-expression', title: t('geneDetail.expression') },
+    { id: 'gene-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'gene-literature', title: t('geneDetail.literature') }
   ],
   STRUCVAR: [
-    { id: 'strucvar-clinvar', title: 'ClinVar' },
-    { id: 'strucvar-tools', title: 'Tools' },
-    { id: 'strucvar-clinsig', title: 'Clinical Significance' },
-    { id: 'strucvar-genomebrowser', title: 'Genome Browser' }
+    { id: 'strucvar-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'strucvar-tools', title: t('seqvarDetails.tools') },
+    { id: 'strucvar-clinsig', title: t('strucvarClinsig.title') },
+    { id: 'strucvar-genomebrowser', title: t('strucvarDetails.genomeBrowser') }
   ]
-}
+}))
 </script>
 
 <template>
@@ -311,7 +313,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                   prepend-icon="mdi-launch"
                   @click.prevent="jumpToLocus()"
                 >
-                  Jump in Local IGV
+                  {{ $t('seqvarDetails.jumpIgv') }}
                 </v-btn>
 
                 <v-list-item
@@ -335,7 +337,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                       v-bind="vProps"
                       class="text-no-break"
                     >
-                      Gene
+                      {{ $t('geneDetail.gene') }}
                       <span class="font-italic">
                         {{ selectedGeneInfo?.hgnc?.symbol || selectedGeneInfo?.hgnc?.agr }}
                       </span>
@@ -358,7 +360,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                 <v-list-group value="strucvar">
                   <template #activator="{ props: vProps }">
                     <v-list-item :value="vProps" prepend-icon="mdi-magnify-expand" v-bind="vProps">
-                      <v-list-item-title class="text-no-break"> Variant Details </v-list-item-title>
+                      <v-list-item-title class="text-no-break"> {{ $t('seqvarDetails.variantDetails') }} </v-list-item-title>
                     </v-list-item>
                   </template>
 
@@ -390,7 +392,7 @@ const SECTIONS: { [key: string]: Section[] } = {
                 variant="outlined"
                 color="white"
               >
-                Back to home
+                {{ $t('common.goHome') }}
               </v-btn>
             </v-alert>
 
@@ -438,7 +440,7 @@ const SECTIONS: { [key: string]: Section[] } = {
             </template>
 
             <div>
-              <div class="text-h4 mt-6 mb-3 ml-1">Variant Details</div>
+              <div class="text-h4 mt-6 mb-3 ml-1">{{ $t('seqvarDetails.variantDetails') }}</div>
 
               <div id="strucvar-clinvar">
                 <StrucvarClinvarCard
@@ -472,7 +474,7 @@ const SECTIONS: { [key: string]: Section[] } = {
         {{ errSnackbarMsg }}
 
         <template #actions>
-          <v-btn color="red" variant="text" @click="errSnackbarShow = false"> Close </v-btn>
+          <v-btn color="red" variant="text" @click="errSnackbarShow = false"> {{ $t('common.close') }} </v-btn>
         </template>
       </v-snackbar>
     </v-main>

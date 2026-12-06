@@ -125,7 +125,7 @@ onMounted(async () => {
 <template>
   <v-card class="mx-auto pa-4 pb-8 mt-3">
     <v-card-title>
-      Case archive
+      {{ $t('profileView.caseArchive') }}
       <v-badge
         v-if="caseArchiveStore.nAlertsUnread > 0"
         :content="String(caseArchiveStore.nAlertsUnread)"
@@ -142,10 +142,14 @@ onMounted(async () => {
         <!-- Summary line -->
         <div class="d-flex flex-wrap ga-3 align-center mb-4">
           <v-chip variant="tonal" prepend-icon="mdi-dna">
-            {{ caseArchiveStore.summary?.n_variants ?? caseArchiveStore.variants.length }} variants
+            {{
+              $t('caseArchiveCard.summary.variants', {
+                count: caseArchiveStore.summary?.n_variants ?? caseArchiveStore.variants.length
+              })
+            }}
           </v-chip>
           <v-chip variant="tonal" prepend-icon="mdi-eye">
-            {{ caseArchiveStore.summary?.n_followed ?? '–' }} followed
+            {{ $t('caseArchiveCard.summary.followed', { count: caseArchiveStore.summary?.n_followed ?? '–' }) }}
           </v-chip>
           <v-chip
             v-for="(count, acmgClass) in caseArchiveStore.summary?.by_class ?? {}"
@@ -161,17 +165,19 @@ onMounted(async () => {
             color="warning"
             prepend-icon="mdi-bell"
           >
-            {{ caseArchiveStore.nAlertsUnread }} unread alerts
+            {{ $t('caseArchiveCard.summary.unreadAlerts', { count: caseArchiveStore.nAlertsUnread }) }}
           </v-chip>
           <v-chip
             v-if="caseArchiveStore.summary?.last_run"
             variant="tonal"
             prepend-icon="mdi-refresh"
           >
-            last run: {{ fmtDate(caseArchiveStore.summary.last_run.started_at) }} ({{
-              caseArchiveStore.summary.last_run.n_changed
+            {{
+              $t('caseArchiveCard.summary.lastRun', {
+                date: fmtDate(caseArchiveStore.summary.last_run.started_at),
+                changed: caseArchiveStore.summary.last_run.n_changed
+              })
             }}
-            changed)
           </v-chip>
           <v-spacer />
           <v-btn
@@ -180,7 +186,7 @@ onMounted(async () => {
             rounded="sm"
             @click="showImportDialog = true"
           >
-            Import bookmarks
+            {{ $t('caseArchiveCard.importBookmarks') }}
           </v-btn>
           <v-btn
             prepend-icon="mdi-refresh"
@@ -190,7 +196,7 @@ onMounted(async () => {
             :loading="busyCase"
             @click="reanalyzeAll"
           >
-            Re-analyse case
+            {{ $t('caseArchiveCard.reanalyzeCase') }}
           </v-btn>
           <v-btn
             prepend-icon="mdi-database"
@@ -198,7 +204,7 @@ onMounted(async () => {
             rounded="sm"
             @click="showDataVersionsDialog = true"
           >
-            Data versions
+            {{ $t('caseArchiveCard.dataVersions') }}
           </v-btn>
         </div>
 
@@ -207,7 +213,7 @@ onMounted(async () => {
           <v-col cols="12" md="6">
             <v-text-field
               v-model="hgvsInput"
-              label="Variante por HGVS (transcrito:c., p. opcional)"
+              :label="$t('caseArchiveCard.hgvs.label')"
               placeholder="NM_004992.4:c.397C>T p.(Arg133Cys)"
               prepend-inner-icon="mdi-dna"
               variant="outlined"
@@ -220,7 +226,7 @@ onMounted(async () => {
             <v-select
               v-model="hgvsBuild"
               :items="['grch38', 'grch37']"
-              label="Ensamblado"
+              :label="$t('caseArchiveCard.hgvs.build')"
               variant="outlined"
               density="compact"
               hide-details
@@ -229,7 +235,7 @@ onMounted(async () => {
           <v-col cols="6" md="2">
             <v-text-field
               v-model="hgvsGene"
-              label="Gen (opcional)"
+              :label="$t('caseArchiveCard.hgvs.gene')"
               variant="outlined"
               density="compact"
               hide-details
@@ -244,14 +250,14 @@ onMounted(async () => {
               :loading="busyHgvs"
               @click="addHgvs"
             >
-              Seguir
+              {{ $t('caseArchiveCard.hgvs.follow') }}
             </v-btn>
           </v-col>
         </v-row>
 
         <!-- Unread alerts -->
         <v-card v-if="unreadAlerts.length" variant="tonal" color="warning" class="mb-4">
-          <v-card-title class="text-subtitle-1">Classification changes</v-card-title>
+          <v-card-title class="text-subtitle-1">{{ $t('caseArchiveCard.alerts.title') }}</v-card-title>
           <v-list density="compact" bg-color="transparent">
             <v-list-item v-for="alert in unreadAlerts" :key="alert.id">
               <template #prepend>
@@ -271,7 +277,7 @@ onMounted(async () => {
                   prepend-icon="mdi-check"
                   @click="caseArchiveStore.markAlertRead(alert.id)"
                 >
-                  Mark read
+                  {{ $t('caseArchiveCard.alerts.markRead') }}
                 </v-btn>
               </template>
             </v-list-item>
@@ -282,13 +288,13 @@ onMounted(async () => {
         <v-table v-if="caseArchiveStore.variants.length" density="compact">
           <thead>
             <tr>
-              <th>Variant</th>
-              <th>Gene</th>
-              <th>Label</th>
-              <th>Latest ACMG</th>
-              <th>Last analysed</th>
-              <th>Followed</th>
-              <th>Actions</th>
+              <th>{{ $t('seqvarDetails.variant') }}</th>
+              <th>{{ $t('geneDetail.gene') }}</th>
+              <th>{{ $t('caseArchiveCard.table.label') }}</th>
+              <th>{{ $t('caseArchiveCard.table.latestAcmg') }}</th>
+              <th>{{ $t('caseArchiveCard.table.lastAnalysed') }}</th>
+              <th>{{ $t('caseArchiveCard.table.followed') }}</th>
+              <th>{{ $t('profileOrgs.actions') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -346,7 +352,7 @@ onMounted(async () => {
               </tr>
               <tr v-if="expandedHistory[variant.id]">
                 <td colspan="7" class="bg-grey-lighten-4">
-                  <div class="text-subtitle-2 mb-2">ACMG history</div>
+                  <div class="text-subtitle-2 mb-2">{{ $t('caseArchiveCard.history.title') }}</div>
                   <v-timeline v-if="caseArchiveStore.history[variant.id]?.length" density="compact">
                     <v-timeline-item
                       v-for="assessment in caseArchiveStore.history[variant.id]"
@@ -362,25 +368,24 @@ onMounted(async () => {
                           {{ fmtDate(assessment.created_at) }} · {{ assessment.source }} ·
                           {{ assessment.engine_version }}
                           <v-chip v-if="assessment.is_conflicting" size="x-small" color="orange">
-                            conflicting
+                            {{ $t('caseArchiveCard.history.conflicting') }}
                           </v-chip>
                         </span>
                       </div>
                     </v-timeline-item>
                   </v-timeline>
-                  <div v-else class="text-caption">No classification history yet.</div>
+                  <div v-else class="text-caption">{{ $t('caseArchiveCard.history.empty') }}</div>
                 </td>
               </tr>
             </template>
           </tbody>
         </v-table>
         <div v-else class="text-body-2 text-grey">
-          No variants followed yet. Use "Import bookmarks" to add the variants you bookmarked, or
-          follow a variant from its detail page.
+          {{ $t('caseArchiveCard.emptyState') }}
         </div>
       </template>
       <div v-else-if="caseArchiveStore.storeState === 'loading'" class="text-body-2 text-grey">
-        Loading case archive…
+        {{ $t('caseArchiveCard.loading') }}
       </div>
     </v-card-text>
   </v-card>
@@ -388,17 +393,15 @@ onMounted(async () => {
   <!-- Import bookmarks dialog -->
   <v-dialog v-model="showImportDialog" max-width="480">
     <v-card>
-      <v-card-title>Import bookmarks</v-card-title>
+      <v-card-title>{{ $t('caseArchiveCard.importBookmarks') }}</v-card-title>
       <v-card-text>
-        Import all bookmarked sequence variants of this user into the case archive. Existing
-        followed variants are never duplicated; with "overwrite", variants already followed but
-        currently unfollowed are re-enabled.
+        {{ $t('caseArchiveCard.importDialog.body') }}
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showImportDialog = false">Cancel</v-btn>
-        <v-btn color="primary" @click="doImport(false)">Import</v-btn>
-        <v-btn color="secondary" @click="doImport(true)">Import + overwrite</v-btn>
+        <v-btn @click="showImportDialog = false">{{ $t('common.cancel') }}</v-btn>
+        <v-btn color="primary" @click="doImport(false)">{{ $t('caseArchiveCard.importDialog.import') }}</v-btn>
+        <v-btn color="secondary" @click="doImport(true)">{{ $t('caseArchiveCard.importDialog.importOverwrite') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -406,14 +409,14 @@ onMounted(async () => {
   <!-- Data versions dialog -->
   <v-dialog v-model="showDataVersionsDialog" max-width="560">
     <v-card>
-      <v-card-title>Reference data versions</v-card-title>
+      <v-card-title>{{ $t('caseArchiveCard.dataVersionsDialog.title') }}</v-card-title>
       <v-card-text>
         <v-table v-if="caseArchiveStore.dataVersions.length" density="compact">
           <thead>
             <tr>
-              <th>Source</th>
-              <th>Version</th>
-              <th>First seen</th>
+              <th>{{ $t('caseArchiveCard.dataVersionsDialog.source') }}</th>
+              <th>{{ $t('caseArchiveCard.dataVersionsDialog.version') }}</th>
+              <th>{{ $t('caseArchiveCard.dataVersionsDialog.firstSeen') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -424,11 +427,11 @@ onMounted(async () => {
             </tr>
           </tbody>
         </v-table>
-        <div v-else class="text-caption">No data versions recorded yet.</div>
+        <div v-else class="text-caption">{{ $t('caseArchiveCard.dataVersionsDialog.empty') }}</div>
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showDataVersionsDialog = false">Close</v-btn>
+        <v-btn @click="showDataVersionsDialog = false">{{ $t('common.close') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

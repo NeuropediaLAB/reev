@@ -1,0 +1,654 @@
+>> building neuropedialab/reev:0.6.0-neuropedia13 from 0b139ab (neuropedia)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.86kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.3
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1.3@sha256:42399d4635eddd7a9b8a24be879d2f9a930d0ed040a61324cfdf59ef1357b3b2
+#3 resolve docker.io/docker/dockerfile:1.3@sha256:42399d4635eddd7a9b8a24be879d2f9a930d0ed040a61324cfdf59ef1357b3b2 0.0s done
+#3 CACHED
+
+#4 [internal] load .dockerignore
+#4 transferring context: 70B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:20-slim
+#5 DONE 0.7s
+
+#6 [internal] load metadata for docker.io/library/python:3.10-slim
+#6 DONE 0.7s
+
+#7 [backend-base 1/3] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#7 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.1s done
+#7 DONE 0.1s
+
+#8 [frontend-deps 1/4] FROM docker.io/library/node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+#8 resolve docker.io/library/node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 0.1s done
+#8 DONE 0.1s
+
+#9 [backend-base 2/3] RUN apt-get update && apt-get install -y curl
+#9 CACHED
+
+#10 [backend-base 3/3] RUN apt-get clean autoclean &&     apt-get autoremove --yes &&     rm -rf /var/lib/{apt,dpkg,cache,log}/
+#10 CACHED
+
+#11 [backend-deps 1/7] RUN pip install pipenv
+#11 CACHED
+
+#12 [internal] load build context
+#12 transferring context: 4.84MB 2.2s done
+#12 DONE 2.2s
+
+#13 [frontend-deps 2/4] COPY frontend/package.json .
+#13 CACHED
+
+#14 [frontend-deps 3/4] COPY frontend/package-lock.json .
+#14 CACHED
+
+#15 [frontend-deps 4/4] RUN npm install
+#15 ...
+
+#16 [backend-deps 2/7] RUN apt-get update && apt-get install -y --no-install-recommends gcc wget
+#16 0.583 Hit:1 http://deb.debian.org/debian trixie InRelease
+#16 0.587 Hit:2 http://deb.debian.org/debian trixie-updates InRelease
+#16 0.642 Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
+#16 0.654 Reading package lists...
+#16 1.531 Reading package lists...
+#16 2.442 Building dependency tree...
+#16 2.732 Reading state information...
+#16 2.991 The following additional packages will be installed:
+#16 2.991   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#16 2.991   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-14 gcc-14-x86-64-linux-gnu
+#16 2.991   gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libcc1-0 libctf-nobfd0
+#16 2.992   libctf0 libgcc-14-dev libgomp1 libgprofng0 libhwasan0 libisl23 libitm1
+#16 2.992   libjansson4 liblsan0 libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2
+#16 2.993   libubsan1
+#16 2.995 Suggested packages:
+#16 2.995   binutils-doc gprofng-gui binutils-gold cpp-doc gcc-14-locales cpp-14-doc
+#16 2.995   gcc-multilib make manpages-dev autoconf automake libtool flex bison gdb
+#16 2.995   gcc-doc gcc-14-multilib gcc-14-doc gdb-x86-64-linux-gnu
+#16 2.995 Recommended packages:
+#16 2.995   libc6-dev | libc-dev libc6-dev libc-dev
+#16 3.182 The following NEW packages will be installed:
+#16 3.182   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#16 3.182   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-14
+#16 3.182   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+#16 3.182   libcc1-0 libctf-nobfd0 libctf0 libgcc-14-dev libgomp1 libgprofng0 libhwasan0
+#16 3.183   libisl23 libitm1 libjansson4 liblsan0 libmpc3 libmpfr6 libquadmath0
+#16 3.184   libsframe1 libtsan2 libubsan1 wget
+#16 3.548 0 upgraded, 32 newly installed, 0 to remove and 3 not upgraded.
+#16 3.548 Need to get 52.9 MB of archives.
+#16 3.548 After this operation, 196 MB of additional disk space will be used.
+#16 3.548 Get:1 http://deb.debian.org/debian trixie/main amd64 wget amd64 1.25.0-2 [984 kB]
+#16 3.843 Get:2 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+#16 3.891 Get:3 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+#16 6.045 Get:4 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+#16 6.769 Get:5 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+#16 8.036 Get:6 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+#16 8.465 Get:7 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+#16 9.140 Get:8 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+#16 9.268 Get:9 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+#16 13.30 Get:10 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+#16 13.73 Get:11 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+#16 15.18 Get:12 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+#16 15.88 Get:13 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+#16 15.91 Get:14 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+#16 ...
+
+#15 [frontend-deps 4/4] RUN npm install
+#15 19.62 npm warn deprecated @npmcli/move-file@2.0.1: This functionality has been moved to @npmcli/fs
+#15 ...
+
+#16 [backend-deps 2/7] RUN apt-get update && apt-get install -y --no-install-recommends gcc wget
+#16 26.77 Get:15 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+#16 26.77 Get:16 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+#16 26.77 Get:17 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+#16 26.77 Get:18 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+#16 26.80 Get:19 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+#16 26.90 Get:20 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+#16 26.91 Get:21 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+#16 26.98 Get:22 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+#16 30.83 Get:23 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+#16 31.68 Get:24 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+#16 33.78 Get:25 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+#16 34.22 Get:26 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+#16 35.53 Get:27 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+#16 35.61 Get:28 http://deb.debian.org/debian trixie/main amd64 libgcc-14-dev amd64 14.2.0-19 [2672 kB]
+#16 37.16 Get:29 http://deb.debian.org/debian trixie/main amd64 gcc-14-x86-64-linux-gnu amd64 14.2.0-19 [21.4 MB]
+#16 55.88 Get:30 http://deb.debian.org/debian trixie/main amd64 gcc-14 amd64 14.2.0-19 [540 kB]
+#16 56.14 Get:31 http://deb.debian.org/debian trixie/main amd64 gcc-x86-64-linux-gnu amd64 4:14.2.0-1 [1436 B]
+#16 56.14 Get:32 http://deb.debian.org/debian trixie/main amd64 gcc amd64 4:14.2.0-1 [5136 B]
+#16 56.34 debconf: unable to initialize frontend: Dialog
+#16 56.34 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 56.34 debconf: falling back to frontend: Readline
+#16 56.34 debconf: unable to initialize frontend: Readline
+#16 56.34 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 32.)
+#16 56.34 debconf: falling back to frontend: Teletype
+#16 56.35 debconf: unable to initialize frontend: Teletype
+#16 56.35 debconf: (This frontend requires a controlling tty.)
+#16 56.35 debconf: falling back to frontend: Noninteractive
+#16 58.20 Fetched 52.9 MB in 53s (999 kB/s)
+#16 58.23 Selecting previously unselected package wget.
+#16 58.23 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7003 files and directories currently installed.)
+#16 58.25 Preparing to unpack .../00-wget_1.25.0-2_amd64.deb ...
+#16 58.26 Unpacking wget (1.25.0-2) ...
+#16 58.37 Selecting previously unselected package libsframe1:amd64.
+#16 58.37 Preparing to unpack .../01-libsframe1_2.44-3_amd64.deb ...
+#16 58.38 Unpacking libsframe1:amd64 (2.44-3) ...
+#16 58.42 Selecting previously unselected package binutils-common:amd64.
+#16 58.43 Preparing to unpack .../02-binutils-common_2.44-3_amd64.deb ...
+#16 58.43 Unpacking binutils-common:amd64 (2.44-3) ...
+#16 58.69 Selecting previously unselected package libbinutils:amd64.
+#16 58.69 Preparing to unpack .../03-libbinutils_2.44-3_amd64.deb ...
+#16 58.69 Unpacking libbinutils:amd64 (2.44-3) ...
+#16 58.79 Selecting previously unselected package libgprofng0:amd64.
+#16 58.79 Preparing to unpack .../04-libgprofng0_2.44-3_amd64.deb ...
+#16 58.80 Unpacking libgprofng0:amd64 (2.44-3) ...
+#16 58.92 Selecting previously unselected package libctf-nobfd0:amd64.
+#16 58.92 Preparing to unpack .../05-libctf-nobfd0_2.44-3_amd64.deb ...
+#16 58.93 Unpacking libctf-nobfd0:amd64 (2.44-3) ...
+#16 58.98 Selecting previously unselected package libctf0:amd64.
+#16 58.98 Preparing to unpack .../06-libctf0_2.44-3_amd64.deb ...
+#16 58.99 Unpacking libctf0:amd64 (2.44-3) ...
+#16 59.04 Selecting previously unselected package libjansson4:amd64.
+#16 59.04 Preparing to unpack .../07-libjansson4_2.14-2+b3_amd64.deb ...
+#16 59.05 Unpacking libjansson4:amd64 (2.14-2+b3) ...
+#16 59.09 Selecting previously unselected package binutils-x86-64-linux-gnu.
+#16 59.09 Preparing to unpack .../08-binutils-x86-64-linux-gnu_2.44-3_amd64.deb ...
+#16 59.10 Unpacking binutils-x86-64-linux-gnu (2.44-3) ...
+#16 59.25 Selecting previously unselected package binutils.
+#16 59.26 Preparing to unpack .../09-binutils_2.44-3_amd64.deb ...
+#16 59.26 Unpacking binutils (2.44-3) ...
+#16 59.32 Selecting previously unselected package libisl23:amd64.
+#16 59.32 Preparing to unpack .../10-libisl23_0.27-1_amd64.deb ...
+#16 59.33 Unpacking libisl23:amd64 (0.27-1) ...
+#16 59.42 Selecting previously unselected package libmpfr6:amd64.
+#16 59.43 Preparing to unpack .../11-libmpfr6_4.2.2-1_amd64.deb ...
+#16 59.43 Unpacking libmpfr6:amd64 (4.2.2-1) ...
+#16 59.50 Selecting previously unselected package libmpc3:amd64.
+#16 59.50 Preparing to unpack .../12-libmpc3_1.3.1-1+b3_amd64.deb ...
+#16 59.51 Unpacking libmpc3:amd64 (1.3.1-1+b3) ...
+#16 59.55 Selecting previously unselected package cpp-14-x86-64-linux-gnu.
+#16 59.55 Preparing to unpack .../13-cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+#16 59.56 Unpacking cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+#16 60.23 Selecting previously unselected package cpp-14.
+#16 60.23 Preparing to unpack .../14-cpp-14_14.2.0-19_amd64.deb ...
+#16 60.24 Unpacking cpp-14 (14.2.0-19) ...
+#16 60.27 Selecting previously unselected package cpp-x86-64-linux-gnu.
+#16 60.28 Preparing to unpack .../15-cpp-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+#16 60.28 Unpacking cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+#16 60.32 Selecting previously unselected package cpp.
+#16 60.33 Preparing to unpack .../16-cpp_4%3a14.2.0-1_amd64.deb ...
+#16 60.34 Unpacking cpp (4:14.2.0-1) ...
+#16 60.38 Selecting previously unselected package libcc1-0:amd64.
+#16 60.38 Preparing to unpack .../17-libcc1-0_14.2.0-19_amd64.deb ...
+#16 60.38 Unpacking libcc1-0:amd64 (14.2.0-19) ...
+#16 60.42 Selecting previously unselected package libgomp1:amd64.
+#16 60.42 Preparing to unpack .../18-libgomp1_14.2.0-19_amd64.deb ...
+#16 60.43 Unpacking libgomp1:amd64 (14.2.0-19) ...
+#16 60.48 Selecting previously unselected package libitm1:amd64.
+#16 60.48 Preparing to unpack .../19-libitm1_14.2.0-19_amd64.deb ...
+#16 60.48 Unpacking libitm1:amd64 (14.2.0-19) ...
+#16 60.52 Selecting previously unselected package libatomic1:amd64.
+#16 60.52 Preparing to unpack .../20-libatomic1_14.2.0-19_amd64.deb ...
+#16 60.52 Unpacking libatomic1:amd64 (14.2.0-19) ...
+#16 60.57 Selecting previously unselected package libasan8:amd64.
+#16 60.57 Preparing to unpack .../21-libasan8_14.2.0-19_amd64.deb ...
+#16 60.58 Unpacking libasan8:amd64 (14.2.0-19) ...
+#16 60.83 Selecting previously unselected package liblsan0:amd64.
+#16 60.83 Preparing to unpack .../22-liblsan0_14.2.0-19_amd64.deb ...
+#16 60.84 Unpacking liblsan0:amd64 (14.2.0-19) ...
+#16 60.94 Selecting previously unselected package libtsan2:amd64.
+#16 60.94 Preparing to unpack .../23-libtsan2_14.2.0-19_amd64.deb ...
+#16 60.95 Unpacking libtsan2:amd64 (14.2.0-19) ...
+#16 61.15 Selecting previously unselected package libubsan1:amd64.
+#16 61.16 Preparing to unpack .../24-libubsan1_14.2.0-19_amd64.deb ...
+#16 61.16 Unpacking libubsan1:amd64 (14.2.0-19) ...
+#16 61.27 Selecting previously unselected package libhwasan0:amd64.
+#16 61.27 Preparing to unpack .../25-libhwasan0_14.2.0-19_amd64.deb ...
+#16 61.27 Unpacking libhwasan0:amd64 (14.2.0-19) ...
+#16 61.41 Selecting previously unselected package libquadmath0:amd64.
+#16 61.41 Preparing to unpack .../26-libquadmath0_14.2.0-19_amd64.deb ...
+#16 61.42 Unpacking libquadmath0:amd64 (14.2.0-19) ...
+#16 61.46 Selecting previously unselected package libgcc-14-dev:amd64.
+#16 61.46 Preparing to unpack .../27-libgcc-14-dev_14.2.0-19_amd64.deb ...
+#16 61.46 Unpacking libgcc-14-dev:amd64 (14.2.0-19) ...
+#16 61.66 Selecting previously unselected package gcc-14-x86-64-linux-gnu.
+#16 61.66 Preparing to unpack .../28-gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+#16 61.66 Unpacking gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#16 62.54 Selecting previously unselected package gcc-14.
+#16 62.54 Preparing to unpack .../29-gcc-14_14.2.0-19_amd64.deb ...
+#16 62.54 Unpacking gcc-14 (14.2.0-19) ...
+#16 62.60 Selecting previously unselected package gcc-x86-64-linux-gnu.
+#16 62.60 Preparing to unpack .../30-gcc-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+#16 62.60 Unpacking gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#16 62.70 Selecting previously unselected package gcc.
+#16 62.70 Preparing to unpack .../31-gcc_4%3a14.2.0-1_amd64.deb ...
+#16 62.71 Unpacking gcc (4:14.2.0-1) ...
+#16 62.76 Setting up wget (1.25.0-2) ...
+#16 62.78 Setting up binutils-common:amd64 (2.44-3) ...
+#16 62.80 Setting up libctf-nobfd0:amd64 (2.44-3) ...
+#16 62.81 Setting up libgomp1:amd64 (14.2.0-19) ...
+#16 62.82 Setting up libsframe1:amd64 (2.44-3) ...
+#16 62.84 Setting up libjansson4:amd64 (2.14-2+b3) ...
+#16 62.86 Setting up libmpfr6:amd64 (4.2.2-1) ...
+#16 62.87 Setting up libquadmath0:amd64 (14.2.0-19) ...
+#16 62.88 Setting up libmpc3:amd64 (1.3.1-1+b3) ...
+#16 62.90 Setting up libatomic1:amd64 (14.2.0-19) ...
+#16 62.91 Setting up libubsan1:amd64 (14.2.0-19) ...
+#16 62.92 Setting up libhwasan0:amd64 (14.2.0-19) ...
+#16 62.94 Setting up libasan8:amd64 (14.2.0-19) ...
+#16 62.95 Setting up libtsan2:amd64 (14.2.0-19) ...
+#16 62.97 Setting up libbinutils:amd64 (2.44-3) ...
+#16 62.98 Setting up libisl23:amd64 (0.27-1) ...
+#16 63.00 Setting up libcc1-0:amd64 (14.2.0-19) ...
+#16 63.01 Setting up liblsan0:amd64 (14.2.0-19) ...
+#16 63.03 Setting up libitm1:amd64 (14.2.0-19) ...
+#16 63.04 Setting up libctf0:amd64 (2.44-3) ...
+#16 63.05 Setting up libgprofng0:amd64 (2.44-3) ...
+#16 63.06 Setting up cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+#16 63.08 Setting up cpp-14 (14.2.0-19) ...
+#16 63.09 Setting up libgcc-14-dev:amd64 (14.2.0-19) ...
+#16 63.11 Setting up binutils-x86-64-linux-gnu (2.44-3) ...
+#16 63.12 Setting up cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+#16 63.14 Setting up binutils (2.44-3) ...
+#16 63.16 Setting up cpp (4:14.2.0-1) ...
+#16 63.18 Setting up gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#16 63.20 Setting up gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#16 63.21 Setting up gcc-14 (14.2.0-19) ...
+#16 63.23 Setting up gcc (4:14.2.0-1) ...
+#16 63.25 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#16 DONE 63.3s
+
+#17 [backend-deps 3/7] COPY backend/Pipfile .
+#17 DONE 0.1s
+
+#15 [frontend-deps 4/4] RUN npm install
+#15 ...
+
+#18 [backend-deps 4/7] COPY backend/Pipfile.lock .
+#18 DONE 0.1s
+
+#19 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#19 1.310 Creating a virtualenv for this project
+#19 1.310 Pipfile: /Pipfile
+#19 1.349 Using /usr/local/bin/python 3.10.22 to create virtualenv...
+#19 3.587 created virtual environment CPython3.10.22.final.0-64-x86_64 in 1536ms
+#19 3.587   creator CPython3Posix(dest=/.venv, clear=False, no_vcs_ignore=False, 
+#19 3.587 venv_redirect=None, global=False)
+#19 3.587   seeder FromAppData(download=False, pip=bundle, setuptools=bundle, via=copy, 
+#19 3.587 app_data_dir=/root/.cache/virtualenv)
+#19 3.587     added seed packages: pip==26.2.2, setuptools==84.2.1
+#19 3.587   activators 
+#19 3.587 BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator
+#19 3.587 ,PythonActivator,XonshActivator
+#19 3.587 
+#19 3.587 ✔ Successfully created virtual environment!
+#19 3.707 Virtualenv location: /.venv
+#19 3.783 Installing dependencies from Pipfile.lock (ab6b6b)...
+#19 ...
+
+#15 [frontend-deps 4/4] RUN npm install
+#15 91.31 
+#15 91.31 added 1822 packages, and audited 1824 packages in 2m
+#15 91.31 
+#15 91.31 393 packages are looking for funding
+#15 91.31   run `npm fund` for details
+#15 91.78 
+#15 91.78 96 vulnerabilities (7 low, 35 moderate, 47 high, 7 critical)
+#15 91.78 
+#15 91.78 To address issues that do not require attention, run:
+#15 91.78   npm audit fix
+#15 91.78 
+#15 91.78 To address all issues (including breaking changes), run:
+#15 91.78   npm audit fix --force
+#15 91.78 
+#15 91.78 Run `npm audit` for details.
+#15 91.79 npm notice
+#15 91.79 npm notice New major version of npm available! 10.8.2 -> 12.2.1
+#15 91.79 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#15 91.79 npm notice To update run: npm install -g npm@12.2.1
+#15 91.79 npm notice
+#15 DONE 92.0s
+
+#19 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#19 ...
+
+#20 [frontend-build 1/3] COPY frontend/. .
+#20 DONE 5.3s
+
+#19 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#19 ...
+
+#21 [frontend-build 2/3] COPY VERSION /VERSION
+#21 DONE 0.4s
+
+#19 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#19 ...
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 0.278 
+#22 0.278 > reev-frontend@0.6.0 build-only
+#22 0.278 > vite build
+#22 0.278 
+#22 0.470 (node:20) V8: file:///node_modules/@vuetify/loader-shared/dist/index.mjs:5 'assert' is deprecated in import statements and support will be removed in a future version; use 'with' instead
+#22 0.470 (Use `node --trace-warnings ...` to show where the warning was created)
+#22 0.470 (node:20) V8: file:///node_modules/@vuetify/loader-shared/dist/index.mjs:4 'assert' is deprecated in import statements and support will be removed in a future version; use 'with' instead
+#22 1.556 
+#22 1.556 [vite:dts] You are building a library that may not need to generate declaration files.
+#22 1.556 
+#22 1.556 vite v5.0.10 building for production...
+#22 26.72 transforming...
+#22 ...
+
+#19 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#19 DONE 63.3s
+
+#23 [backend-deps 6/7] RUN /.venv/bin/pip install --no-cache-dir "setuptools<80"
+#23 1.582 Collecting setuptools<80
+#23 1.930   Downloading setuptools-79.0.1-py3-none-any.whl.metadata (6.5 kB)
+#23 1.989 Downloading setuptools-79.0.1-py3-none-any.whl (1.3 MB)
+#23 2.169    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 7.0 MB/s eta 0:00:00
+#23 2.730 Installing collected packages: setuptools
+#23 2.730   Attempting uninstall: setuptools
+#23 2.732     Found existing installation: setuptools 84.2.1
+#23 2.764     Uninstalling setuptools-84.2.1:
+#23 2.886       Successfully uninstalled setuptools-84.2.1
+#23 3.725 Successfully installed setuptools-79.0.1
+#23 3.941 
+#23 3.941 [notice] A new release of pip is available: 23.3.2 -> 26.3
+#23 3.941 [notice] To update, run: python -m pip install --upgrade pip
+#23 DONE 4.1s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 ...
+
+#24 [backend-deps 7/7] RUN wget https://github.com/eficode/wait-for/releases/download/v2.2.4/wait-for -O /usr/local/bin/wait-for
+#24 0.232 --2026-11-02 21:07:45--  https://github.com/eficode/wait-for/releases/download/v2.2.4/wait-for
+#24 0.239 Resolving github.com (github.com)... 20.250.119.67
+#24 0.276 Connecting to github.com (github.com)|20.250.119.67|:443... connected.
+#24 0.433 HTTP request sent, awaiting response... 302 Found
+#24 0.962 Location: https://release-assets.githubusercontent.com/github-production-release-asset/90058566/b78f9918-6199-4da3-823d-0acef650aa2a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-02T22%3A00%3A05Z&rscd=attachment%3B+filename%3Dwait-for&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-02T20%3A59%3A55Z&ske=2026-11-02T22%3A00%3A05Z&sks=b&skv=2018-11-09&sig=rRRsDCTa2uEMXJ%2F4NeYZcp9EjKiuurbSJ2hBYC9u1iw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MzY1Mzk2NiwibmJmIjoxNzkzNjUzNjY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.aAGPptzIBH07ACyO8uJZjWaKimqE7TXE-nWShD_Lce0&response-content-disposition=attachment%3B%20filename%3Dwait-for&response-content-type=application%2Foctet-stream [following]
+#24 0.962 --2026-11-02 21:07:46--  https://release-assets.githubusercontent.com/github-production-release-asset/90058566/b78f9918-6199-4da3-823d-0acef650aa2a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-02T22%3A00%3A05Z&rscd=attachment%3B+filename%3Dwait-for&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-02T20%3A59%3A55Z&ske=2026-11-02T22%3A00%3A05Z&sks=b&skv=2018-11-09&sig=rRRsDCTa2uEMXJ%2F4NeYZcp9EjKiuurbSJ2hBYC9u1iw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5MzY1Mzk2NiwibmJmIjoxNzkzNjUzNjY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.aAGPptzIBH07ACyO8uJZjWaKimqE7TXE-nWShD_Lce0&response-content-disposition=attachment%3B%20filename%3Dwait-for&response-content-type=application%2Foctet-stream
+#24 0.962 Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.108.133, 185.199.109.133, 185.199.110.133, ...
+#24 0.964 Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.108.133|:443... connected.
+#24 1.009 HTTP request sent, awaiting response... 200 OK
+#24 1.135 Length: 4300 (4.2K) [application/octet-stream]
+#24 1.135 Saving to: ‘/usr/local/bin/wait-for’
+#24 1.135 
+#24 1.135      0K ....                                                  100% 44.8M=0s
+#24 1.135 
+#24 1.136 2026-11-02 21:07:46 (44.8 MB/s) - ‘/usr/local/bin/wait-for’ saved [4300/4300]
+#24 1.136 
+#24 DONE 1.2s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 ...
+
+#25 [backend-runtime 1/9] COPY --from=backend-deps /usr/local/bin/wait-for /usr/local/bin/wait-for
+#25 DONE 0.1s
+
+#26 [backend-runtime 2/9] COPY --from=backend-deps /.venv /.venv
+#26 DONE 0.8s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 ...
+
+#27 [backend-runtime 3/9] COPY utils/docker/entrypoint-backend.sh     utils/docker/entrypoint-celery-worker.sh     utils/docker/entrypoint-celery-beat.sh     /
+#27 DONE 0.1s
+
+#28 [backend-runtime 4/9] RUN chmod +x     /usr/local/bin/wait-for     /entrypoint-backend.sh     /entrypoint-celery-worker.sh     /entrypoint-celery-beat.sh
+#28 DONE 0.2s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 ...
+
+#29 [backend-runtime 5/9] RUN useradd --create-home reev
+#29 DONE 0.3s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 ...
+
+#30 [backend-runtime 6/9] WORKDIR /home/reev
+#30 DONE 0.1s
+
+#31 [backend-runtime 7/9] COPY VERSION /VERSION
+#31 DONE 0.1s
+
+#32 [backend-runtime 8/9] COPY backend/. .
+#32 DONE 0.1s
+
+#22 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#22 61.88 ✓ 1718 modules transformed.
+#22 63.45 rendering chunks...
+#22 63.49 [plugin:vite:reporter] 
+#22 63.49 (!) /src/stores/caseInfo/index.ts is dynamically imported by /src/stores/casearchive/store.ts but also statically imported by /src/components/CadaRanking/CadaRanking.vue?vue&type=script&setup=true&lang.ts, /src/components/CaseInformationCard/CaseInformationCard.vue?vue&type=script&setup=true&lang.ts, /src/components/ProfileCaseCard/ProfileCaseCard.vue?vue&type=script&setup=true&lang.ts, /src/views/GeneDetailView/GeneDetailView.vue?vue&type=script&setup=true&lang.ts, /src/views/SeqvarDetailsView/SeqvarDetailsView.vue?vue&type=script&setup=true&lang.ts, /src/views/StrucvarDetailsView/StrucvarDetailsView.vue?vue&type=script&setup=true&lang.ts, dynamic import will not move module into another chunk.
+#22 63.49 
+#22 65.13 
+#22 65.13 [vite:dts] Start generate declaration files...
+#22 65.31 computing gzip size...
+#22 65.37 [vite:dts] Declaration files built in 25910ms.
+#22 65.37 
+#22 65.46 dist/src/api/common/index.d.ts                                                          0.02 kB
+#22 65.46 dist/src/api/settings/index.d.ts                                                        0.02 kB
+#22 65.46 dist/src/api/acmgSeqvar/index.d.ts                                                      0.02 kB
+#22 65.46 dist/src/api/intervar/index.d.ts                                                        0.02 kB
+#22 65.46 dist/src/api/auth/index.d.ts                                                            0.02 kB
+#22 65.46 dist/src/api/bookmarks/index.d.ts                                                       0.02 kB
+#22 65.46 dist/src/api/users/index.d.ts                                                           0.02 kB
+#22 65.46 dist/src/api/clinvarsub/index.d.ts                                                      0.02 kB
+#22 65.46 dist/src/api/misc/index.d.ts                                                            0.02 kB
+#22 65.46 dist/src/api/utils/index.d.ts                                                           0.02 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/geneInfo/index.d.ts                           0.03 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/seqvarInfo/index.d.ts                         0.03 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/strucvarInfo/index.d.ts                       0.03 kB
+#22 65.46 dist/src/stores/seqvarAcmgRating/index.d.ts                                             0.03 kB
+#22 65.46 dist/src/stores/bookmarks/index.d.ts                                                    0.03 kB
+#22 65.46 dist/src/stores/cadaPrio/index.d.ts                                                     0.03 kB
+#22 65.46 dist/src/stores/user/index.d.ts                                                         0.03 kB
+#22 65.46 dist/src/stores/casearchive/index.d.ts                                                  0.03 kB
+#22 65.46 dist/src/stores/clinvarsub/index.d.ts                                                   0.03 kB
+#22 65.46 dist/src/stores/genesList/index.d.ts                                                    0.03 kB
+#22 65.46 dist/src/stores/misc/index.d.ts                                                         0.03 kB
+#22 65.46 dist/src/stores/strucvarAcmgRating/index.d.ts                                           0.03 kB
+#22 65.46 dist/src/stores/terms/index.d.ts                                                        0.03 kB
+#22 65.46 dist/src/vitest.setup.d.ts                                                              0.03 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/vitest.setup.d.ts                                    0.03 kB
+#22 65.46 dist/src/api/caseInfo/index.d.ts                                                        0.05 kB
+#22 65.46 dist/src/api/casearchive/index.d.ts                                                     0.05 kB
+#22 65.46 dist/src/plugins/reevFrontendLib.d.ts                                                   0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/index.d.ts                           0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/pubtator/index.d.ts                           0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/index.d.ts                              0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/annonars/index.d.ts                              0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/dotty/index.d.ts                                 0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/viguno/index.d.ts                                0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/pubtator/index.d.ts                              0.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/variantValidator/index.d.ts                      0.05 kB
+#22 65.46 dist/src/stores/index.d.ts                                                              0.06 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/types.d.ts                           0.06 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/GenomeBrowserCard/types.d.ts              0.07 kB
+#22 65.46 dist/src/plugins/pinia.d.ts                                                             0.07 kB
+#22 65.46 dist/src/stores/caseInfo/index.d.ts                                                     0.08 kB
+#22 65.46 dist/src/main.d.ts                                                                      0.08 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/mehari/index.d.ts                                0.08 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/mehari/constants.d.ts                            0.12 kB
+#22 65.46 dist/src/plugins/sentry.d.ts                                                            0.15 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/GenomeBrowserCard/constants.d.ts          0.17 kB
+#22 65.46 dist/src/plugins/index.d.ts                                                             0.17 kB
+#22 65.46 dist/src/api/misc/api.d.ts                                                              0.18 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/main.d.ts                                            0.18 kB
+#22 65.46 dist/src/views/HomeView/constants.d.ts                                                  0.18 kB
+#22 65.46 dist/src/api/settings/api.d.ts                                                          0.19 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/pubtator/types.d.ts                              0.21 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/index.d.ts                                       0.24 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/GeneExpressionCard/constants.d.ts         0.25 kB
+#22 65.46 dist/src/plugins/matomo.d.ts                                                            0.26 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/index.d.ts                                    0.30 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/index.d.ts                                       0.32 kB
+#22 65.46 dist/src/views/HomeView/types.d.ts                                                      0.35 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/types.d.ts                                    0.40 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/SeqvarClinvarCard/constants.d.ts          0.45 kB
+#22 65.46 dist/src/api/utils/api.d.ts                                                             0.47 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/SeqvarFreqsCard/lib.d.ts                  0.57 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/GenePathogenicityCard/constants.d.ts      0.60 kB
+#22 65.46 dist/src/api/common/api.d.ts                                                            0.61 kB
+#22 65.46 dist/src/stores/caseInfo/constants.d.ts                                                 0.62 kB
+#22 65.46 dist/src/stores/misc/store.d.ts                                                         0.71 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/pubtator/client.d.ts                             0.73 kB
+#22 65.46 dist/src/api/intervar/api.d.ts                                                          0.74 kB
+#22 65.46 dist/src/router/index.d.ts                                                              0.76 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/variantValidator/client.d.ts                     0.79 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/client.d.ts                             0.80 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/viguno/client.d.ts                               0.91 kB
+#22 65.46 dist/src/api/users/api.d.ts                                                             0.92 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/pubtator/types.d.ts                           1.00 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/utils.d.ts                                       1.02 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/dotty/client.d.ts                                1.05 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/pubtator/store.d.ts                           1.08 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/urlConfig.d.ts                                   1.10 kB
+#22 65.46 dist/src/api/auth/api.d.ts                                                              1.17 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/mehari/client.d.ts                               1.19 kB
+#22 65.46 dist/src/api/acmgSeqvar/api.d.ts                                                        1.22 kB
+#22 65.46 dist/src/api/bookmarks/api.d.ts                                                         1.25 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/types.d.ts                              1.39 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/store.d.ts                           1.45 kB
+#22 65.46 dist/src/stores/cadaPrio/store.d.ts                                                     1.48 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/components/index.d.ts                                1.61 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/dbsnp/base.d.ts                         1.63 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/testUtils.d.ts                                   1.67 kB
+#22 65.46 dist/src/api/caseInfo/api.d.ts                                                          1.74 kB
+#22 65.46 dist/src/stores/caseInfo/types.d.ts                                                     1.84 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/genomeBuilds.d.ts                                2.04 kB
+#22 65.46 dist/src/stores/genesList/store.d.ts                                                    2.08 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_common.d.ts                  2.17 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/annonars/client.d.ts                             2.19 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/helixmtdb/base.d.ts                     2.20 kB
+#22 65.46 dist/src/stores/bookmarks/store.d.ts                                                    2.26 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/regions/clingen.d.ts                    2.26 kB
+#22 65.46 dist/src/stores/terms/store.d.ts                                                        2.44 kB
+#22 65.46 dist/index.html                                                                         2.71 kB │ gzip:     1.13 kB
+#22 65.46 dist/src/lib/utils.d.ts                                                                 2.75 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/cons/base.d.ts                          2.85 kB
+#22 65.46 dist/src/stores/user/store.d.ts                                                         3.03 kB
+#22 65.46 dist/src/stores/clinvarsub/store.d.ts                                                   3.08 kB
+#22 65.46 dist/src/api/casearchive/api.d.ts                                                       3.09 kB
+#22 65.46 dist/src/plugins/vuetify.d.ts                                                           3.12 kB
+#22 65.46 dist/src/lib/query.d.ts                                                                 3.12 kB
+#22 65.46 dist/src/api/caseInfo/types.d.ts                                                        3.43 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/exac_cnv.d.ts                    3.56 kB
+#22 65.46 dist/src/stores/caseInfo/store.d.ts                                                     3.71 kB
+#22 65.46 dist/src/api/casearchive/types.d.ts                                                     3.92 kB
+#22 65.46 dist/src/lib/acmgSeqvar.d.ts                                                            5.09 kB
+#22 65.46 dist/assets/reev-logo-OUaI-9cT.svg                                                      5.66 kB │ gzip:     1.92 kB
+#22 65.46 dist/src/components/StrucvarClinsigCard/constants.d.ts                                  5.94 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/sv.d.ts                         6.43 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/viguno/types.d.ts                                6.50 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/dotty/types.d.ts                                 6.93 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/lib/genomicVars.d.ts                                 7.21 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/annonars/types.d.ts                              7.35 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad4.d.ts                 8.06 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad3.d.ts                 8.15 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/functional/refseq.d.ts                  8.31 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/minimal.d.ts                    8.37 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/per_gene.d.ts                   9.01 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/variantValidator/types.d.ts                      9.84 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_cnv4.d.ts                 9.93 kB
+#22 65.46 dist/src/stores/casearchive/store.d.ts                                                 10.94 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad2.d.ts                11.77 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/api/mehari/types.d.ts                               12.47 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad4.d.ts                    14.72 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_sv4.d.ts                 15.43 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_sv2.d.ts                 16.94 kB
+#22 65.46 dist/src/api/clinvarsub/api.d.ts                                                       20.04 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/mtdna.d.ts                      23.40 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad3.d.ts                    25.45 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad2.d.ts                    25.67 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/strucvarInfo/store.d.ts                      43.33 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/geneInfo/store.d.ts                          45.05 kB
+#22 65.46 dist/src/stores/seqvarAcmgRating/store.d.ts                                            62.26 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/pbs/annonars/genes/base.d.ts                       102.76 kB
+#22 65.46 dist/tsconfig.tsbuildinfo                                                             118.56 kB
+#22 65.46 dist/src/stores/strucvarAcmgRating/store.d.ts                                         157.34 kB
+#22 65.46 dist/src/ext/reev-frontend-lib/src/stores/seqvarInfo/store.d.ts                       204.24 kB
+#22 65.46 dist/assets/materialdesignicons-webfont-jMagRUXp.woff2                                400.44 kB
+#22 65.46 dist/assets/materialdesignicons-webfont-RGYQqzrL.woff                                 583.48 kB
+#22 65.46 dist/assets/materialdesignicons-webfont-srlQ1mDz.ttf                                1,295.26 kB
+#22 65.46 dist/assets/materialdesignicons-webfont-5GP3gWg_.eot                                1,295.48 kB
+#22 65.46 dist/assets/SearchBar-NatuZH6k.js                                                       0.06 kB │ gzip:     0.08 kB
+#22 65.46 dist/assets/PageHeader-zNIYfuMD.js                                                      0.06 kB │ gzip:     0.08 kB
+#22 65.46 dist/assets/ProfileStrucvarAcmgCard-5AQHOQit.js                                         0.40 kB │ gzip:     0.26 kB
+#22 65.46 dist/assets/DocsLink.vue_vue_type_script_setup_true_lang-dfBbtrqJ.js                    0.44 kB │ gzip:     0.34 kB
+#22 65.46 dist/assets/PrivacyView-9ZlCUQhB.js                                                     0.48 kB │ gzip:     0.32 kB
+#22 65.46 dist/assets/utils-Poz42ofG.js                                                           0.53 kB │ gzip:     0.34 kB
+#22 65.46 dist/assets/UserProfileButton-JE4Y-ZuJ.js                                               0.66 kB │ gzip:     0.41 kB
+#22 65.46 dist/assets/ProfileClinvarsubSubmissionThreadCard-rrqn6EZI.js                           0.81 kB │ gzip:     0.48 kB
+#22 65.46 dist/assets/ContactView-s3X4qjA1.js                                                     0.92 kB │ gzip:     0.52 kB
+#22 65.46 dist/assets/ProfileTestEmailCard-H_Ggipqq.js                                            1.04 kB │ gzip:     0.62 kB
+#22 65.46 dist/assets/ProfileBookmarksCard-kjZz72fQ.js                                            1.12 kB │ gzip:     0.59 kB
+#22 65.46 dist/assets/SeqvarBeaconNetworkCard-II4F1Zdy.js                                         1.14 kB │ gzip:     0.66 kB
+#22 65.46 dist/assets/ProfileSeqvarAcmgCard-nFr4m4hT.js                                           1.34 kB │ gzip:     0.73 kB
+#22 65.46 dist/assets/CadaRanking-DDUsVkb5.js                                                     1.45 kB │ gzip:     0.80 kB
+#22 65.46 dist/assets/constants-m4UerZMm.js                                                       1.53 kB │ gzip:     0.40 kB
+#22 65.46 dist/assets/SeqvarConsequencesCard-Cixnas_x.js                                          1.91 kB │ gzip:     0.88 kB
+#22 65.46 dist/assets/constants-CWw46j6j.js                                                       2.09 kB │ gzip:     0.67 kB
+#22 65.46 dist/assets/TermsView-G8RxKSxh.js                                                       3.07 kB │ gzip:     1.41 kB
+#22 65.46 dist/assets/StrucvarToolsCard-WXp3X3_3.js                                               3.73 kB │ gzip:     1.39 kB
+#22 65.46 dist/assets/SeqvarToolsCard-FxkPVxil.js                                                 4.11 kB │ gzip:     1.52 kB
+#22 65.46 dist/assets/StrucvarClinvarCard-6rhcq4_R.js                                             4.13 kB │ gzip:     1.66 kB
+#22 65.46 dist/assets/AboutView-QTnl4Sr0.js                                                       4.24 kB │ gzip:     1.87 kB
+#22 65.46 dist/assets/ClinvarsubThreadList.vue_vue_type_script_setup_true_lang-ocM7dshH.js        4.29 kB │ gzip:     1.81 kB
+#22 65.46 dist/assets/SeqvarClinvarCard-OnU6wtGs.js                                               4.32 kB │ gzip:     1.53 kB
+#22 65.46 dist/assets/ProfileClinvarsubSubmittingOrgsCard-9BGV0jl8.js                             5.28 kB │ gzip:     1.95 kB
+#22 65.46 dist/assets/GeneLiteratureCard-1wtniC4t.js                                              5.67 kB │ gzip:     2.40 kB
+#22 65.46 dist/assets/ProfileInformationCard-qvp1GYL4.js                                          5.74 kB │ gzip:     2.05 kB
+#22 65.46 dist/assets/ProfileCaseCard-SQHaBMGn.js                                                 5.75 kB │ gzip:     1.92 kB
+#22 65.46 dist/assets/GenePathogenicityCard-nlbjOfOL.js                                           6.39 kB │ gzip:     1.95 kB
+#22 65.46 dist/assets/CaseInformationCard-Ok0SARuT.js                                             6.60 kB │ gzip:     2.31 kB
+#22 65.46 dist/assets/GeneClinvarCard-MDYI_wq6.js                                                 6.73 kB │ gzip:     2.78 kB
+#22 65.46 dist/assets/GeneExpressionCard-Ta28fhr1.js                                              7.16 kB │ gzip:     2.68 kB
+#22 65.46 dist/assets/SeqvarVariantValidatorCard-_t4ZIoPh.js                                      8.36 kB │ gzip:     3.12 kB
+#22 65.46 dist/assets/api-QYMM2xlX.js                                                             9.10 kB │ gzip:     2.64 kB
+#22 65.46 dist/assets/SeqvarClinsigCard-Hvsu1A-p.js                                              11.25 kB │ gzip:     3.60 kB
+#22 65.46 dist/assets/SeqvarFreqsCard-PlPNqqai.js                                                11.53 kB │ gzip:     3.32 kB
+#22 65.46 dist/assets/StrucvarGeneListCard-X2P-mmg4.js                                           13.15 kB │ gzip:     3.95 kB
+#22 65.46 dist/assets/GeneOverviewCard-944oSGW4.js                                               14.46 kB │ gzip:     3.90 kB
+#22 65.46 dist/assets/CaseArchiveCard-pYOn0mwJ.js                                                15.55 kB │ gzip:     5.00 kB
+#22 65.46 dist/assets/store-r0Ec89nA.js                                                          17.25 kB │ gzip:     6.23 kB
+#22 65.46 dist/assets/GeneConditionsCard-4NbQ09e9.js                                             18.98 kB │ gzip:     5.37 kB
+#22 65.46 dist/assets/store-AYltE14E.js                                                          19.30 kB │ gzip:     5.39 kB
+#22 65.46 dist/assets/ClinvarsubCard--UJngcCg.js                                                 20.49 kB │ gzip:     6.02 kB
+#22 65.46 dist/assets/SeqvarScoresCard-3D7YAHm8.js                                               30.30 kB │ gzip:     6.88 kB
+#22 65.46 dist/assets/StrucvarClinsigCard-1YwltSaf.js                                            50.78 kB │ gzip:     9.68 kB
+#22 65.46 dist/assets/datetime-yb3bjE9z.js                                                       68.01 kB │ gzip:    21.20 kB
+#22 65.46 dist/assets/store-LIn9UXri.js                                                          72.73 kB │ gzip:    27.00 kB
+#22 65.46 dist/assets/VegaPlot.vue_vue_type_style_index_0_lang-Voj50ANU.js                      837.01 kB │ gzip:   289.54 kB
+#22 65.46 dist/assets/GenomeBrowserCard-ueAV_7rW.js                                           1,007.71 kB │ gzip:   309.85 kB
+#22 65.46 dist/assets/index-WwUt8sQH.js                                                       1,769.89 kB │ gzip:   409.51 kB
+#22 65.46 dist/assets/VariationLandscapePlotly-zS5rPphd.js                                    3,756.51 kB │ gzip: 1,175.48 kB
+#22 65.46 strip-font-preloads: removed font preloads from dist/index.html
+#22 65.46 ✓ built in 1m 4s
+#22 DONE 66.0s
+
+#33 [backend-runtime 9/9] COPY --from=frontend-build /dist /home/reev/ui
+#33 DONE 0.1s
+
+#34 exporting to image
+#34 exporting layers
+#34 exporting layers 7.5s done
+#34 exporting manifest sha256:6325fa753a68696cb9c536e3473e5b5ce1b75d5c123f8c5cf511682178e87f27 0.0s done
+#34 exporting config sha256:44cb6b73af2e0b8174b8c27305ad71700c95b6d044c0b74f9768e8f01eb477ee 0.0s done
+#34 exporting attestation manifest sha256:96cb166b1d79a809f0da7033a0cdd795606ba2ad64b47601fca82349e3d66381 0.0s done
+#34 exporting manifest list sha256:67e612644aea2e8332f544c1cc0f612e1e0140ae2e3c81953cf7ab0e92582a98
+#34 exporting manifest list sha256:67e612644aea2e8332f544c1cc0f612e1e0140ae2e3c81953cf7ab0e92582a98 0.0s done
+#34 naming to docker.io/neuropedialab/reev:0.6.0-neuropedia13 done
+#34 unpacking to docker.io/neuropedialab/reev:0.6.0-neuropedia13
+#34 unpacking to docker.io/neuropedialab/reev:0.6.0-neuropedia13 2.0s done
+#34 DONE 9.6s
+>> built neuropedialab/reev:0.6.0-neuropedia13
+>> deploy: set image: neuropedialab/reev:0.6.0-neuropedia13 for reev-backend/reev-celery-* in the reev-deploy compose
+build exit=0

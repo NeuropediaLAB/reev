@@ -7,11 +7,11 @@ const appVersion = arr[arr.length - 1]
 <template>
   <v-footer app>
     <small>
-      Developed by BIH CUBI. For support and feedback, please contact
-      <a href="mailto:cubi-helpdesk@bih-charite.de">cubi-helpdesk@bih-charite.de</a>. neuropediaLAB-REEV Explains
-      and Evaluates Variants {{ appVersion }}.
+      {{ $t('footer.developedBy') }}
+      <a href="mailto:cubi-helpdesk@bih-charite.de">cubi-helpdesk@bih-charite.de</a>.
+      {{ $t('footer.nameAndVersion') }} {{ appVersion }}.
       <router-link to="/info#terms-of-use">
-        Terms of use
+        {{ $t('footer.termsOfUse') }}
         <small> <v-icon>mdi-arrow-right-circle-outline</v-icon> </small> </router-link
       >.
     </small>

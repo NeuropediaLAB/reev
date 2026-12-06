@@ -31,7 +31,7 @@ describe.concurrent('SearchBar.vue', () => {
     expect(textField.exists()).toBe(true)
     expect(genomeReleaseMenu.exists()).toBe(true)
     expect(searchButton.exists()).toBe(true)
-    expect(textField.html()).toMatch('Search for variant or gene')
+    expect(textField.html()).toMatch('Busca variante o gen')
     expect(genomeReleaseMenu.html()).toMatch('GRCh37')
     expect(searchButton.html()).toMatch('search')
   })

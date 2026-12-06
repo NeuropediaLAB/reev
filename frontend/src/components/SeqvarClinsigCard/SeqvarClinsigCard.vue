@@ -10,6 +10,7 @@ import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.v
 import { type Seqvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import {
   ACMG_CRITERIA_DEFS,
@@ -36,6 +37,7 @@ const props = defineProps<Props>()
 
 /** Vuetify theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 /** Define emits. */
 const emit = defineEmits<{
@@ -61,7 +63,7 @@ const tryCatchEmitErrorDisplay = async (fn: () => Promise<any>) => {
   try {
     return await fn()
   } catch (err) {
-    const msg = `Ooops, there was an error: ${err}`
+    const msg = t('seqvarClinsig.error', { err: String(err) })
     errorMessage.value = msg
     emit('errorDisplay', msg)
   }
@@ -172,7 +174,7 @@ watch(
           refetchAcmgRatingServer()
         }
       } catch (err) {
-        const msg = `Ooops, there was an error: ${err}`
+        const msg = t('seqvarClinsig.error', { err: String(err) })
         errorMessage.value = msg
         emit('errorDisplay', msg)
       }
@@ -195,16 +197,15 @@ onMounted(async () => {
 <template>
   <v-card>
     <v-card-title class="pb-0 pr-2">
-      Clinical Significance
+      {{ $t('seqvarClinsig.title') }}
       <DocsLink anchor="clinical-significance" />
     </v-card-title>
     <v-card-subtitle class="text-overline">
-      Semi-Automated Pathogenicity Prediction
+      {{ $t('seqvarClinsig.subtitle') }}
     </v-card-subtitle>
     <v-card-text v-if="seqvar?.genomeBuild !== 'grch37'">
       <div class="text-center font-italic py-6">
-        Sequence variant ACMG classification is provided by InterVar. This only works for GRCh37 at
-        the moment.
+        {{ $t('seqvarClinsig.grch37Only') }}
       </div>
     </v-card-text>
     <v-card-text v-else-if="errorMessage">
@@ -214,11 +215,11 @@ onMounted(async () => {
     </v-card-text>
     <v-card-text v-else>
       <p class="mb-6">
-        Classification of variants is based on InterVar
+        {{ $t('seqvarClinsig.basedOnInterVar') }}
         <a href="https://europepmc.org/article/MED/28132688" target="_blank">
           (Li &amp; Wang, 2017)
         </a>
-        which follows the ACMG 2015 criteria
+        {{ $t('seqvarClinsig.followsAcmg2015') }}
         <a href="https://europepmc.org/article/MED/25741868" target="_blank"
           >(Richards et al., 2015)</a
         >.
@@ -239,11 +240,11 @@ onMounted(async () => {
             >
               <template v-if="acmgRatingStore.acmgRatingIntervarLoaded">
                 <v-icon>mdi-check-circle-outline</v-icon>
-                InterVar provides prediction
+                {{ $t('seqvarClinsig.interVarPrediction') }}
               </template>
               <template v-else>
                 <v-icon>mdi-close-circle</v-icon>
-                No InterVar prediction
+                {{ $t('seqvarClinsig.noInterVarPrediction') }}
               </template>
             </div>
             <v-btn
@@ -253,7 +254,7 @@ onMounted(async () => {
               :prepend-icon="showTerse ? 'mdi-playlist-remove' : 'mdi-playlist-check'"
               @click="showTerse = !showTerse"
             >
-              {{ showTerse ? 'Hide' : 'Show' }} terse mode
+              {{ showTerse ? $t('common.hide') : $t('common.show') }} {{ $t('seqvarClinsig.terseMode') }}
             </v-btn>
             <v-btn
               :color="fontColor"
@@ -263,7 +264,7 @@ onMounted(async () => {
               class="show-failed"
               @click="showFailed = !showFailed"
             >
-              {{ showFailed ? 'Hide' : 'Show' }} failed criteria
+              {{ showFailed ? $t('common.hide') : $t('common.show') }} {{ $t('seqvarClinsig.failedCriteria') }}
             </v-btn>
           </div>
         </v-col>
@@ -285,7 +286,7 @@ onMounted(async () => {
               :disabled="!userStore.isAuthenticated"
               @click="() => saveAcmgRating()"
             >
-              Save to Server
+              {{ $t('seqvarClinsig.saveToServer') }}
             </v-btn>
             <v-btn
               :color="fontColor"
@@ -295,7 +296,7 @@ onMounted(async () => {
               :disabled="!userStore.isAuthenticated"
               @click="() => refetchAcmgRatingServer()"
             >
-              Load from Server
+              {{ $t('seqvarClinsig.loadFromServer') }}
             </v-btn>
             <v-btn
               :color="fontColor"
@@ -305,33 +306,33 @@ onMounted(async () => {
               :disabled="!userStore.isAuthenticated"
               @click="() => deleteAcmgRating()"
             >
-              Delete from Server
+              {{ $t('seqvarClinsig.deleteFromServer') }}
             </v-btn>
           </div>
         </v-col>
       </v-row>
       <!-- Warning in case of conflicts -->
       <v-alert v-if="currentConflicts.length" type="warning">
-        <p class="mb-3"><strong>Warning:</strong> The following conflicts were detected:</p>
+        <p class="mb-3"><strong>{{ $t('seqvarClinsig.warning') }}</strong> {{ $t('seqvarClinsig.conflictsDetected') }}</p>
         <ul>
           <li v-if="currentConflicts.includes(Conflict.BenignPathogenic)">
-            Conflicting interpretation of variant (benign vs. pathogenic).
+            {{ $t('seqvarClinsig.conflictBenign') }}
           </li>
           <li v-if="currentConflicts.includes(Conflict.Pvs1Pm4)">
-            PVS1 and PM4 cannot be applied at the same time.
+            {{ $t('seqvarClinsig.conflictPvs1Pm4') }}
           </li>
           <li v-if="currentConflicts.includes(Conflict.Pvs1Pp3)">
-            PVS1 and PP3 cannot be applied at the same time.
+            {{ $t('seqvarClinsig.conflictPvs1Pp3') }}
           </li>
           <li v-if="currentConflicts.includes(Conflict.Pp3StrongPm1Strong)">
-            PP3_strong and PM1_strong should not be applied at the same time.
+            {{ $t('seqvarClinsig.conflictPp3StrongPm1Strong') }}
           </li>
         </ul>
       </v-alert>
       <!-- Actual criteria-->
       <v-row v-show="showTerse" class="ml-3 mb-3">
         <v-col cols="12" md="6">
-          <v-card-subtitle class="text-overline pl-0"> Pathogenic </v-card-subtitle>
+          <v-card-subtitle class="text-overline pl-0"> {{ $t('seqvarClinsig.pathogenicTitle') }} </v-card-subtitle>
           <div class="d-flex flex-row flex-wrap">
             <div v-for="criteria in ALL_ACMG_CRITERIA" :key="`${criteria}--1`">
               <div
@@ -354,7 +355,7 @@ onMounted(async () => {
           </div>
         </v-col>
         <v-col cols="12" md="6">
-          <v-card-subtitle class="text-overline pl-0"> Benign </v-card-subtitle>
+          <v-card-subtitle class="text-overline pl-0"> {{ $t('seqvarClinsig.benignTitle') }} </v-card-subtitle>
           <div class="d-flex flex-row flex-wrap">
             <div v-for="criteria in ALL_ACMG_CRITERIA" :key="`${criteria}--1`">
               <div
@@ -382,8 +383,8 @@ onMounted(async () => {
           <v-table>
             <thead>
               <tr>
-                <th class="font-weight-bold">Criteria</th>
-                <th class="font-weight-bold">Description</th>
+                <th class="font-weight-bold">{{ $t('seqvarClinsig.criteria') }}</th>
+                <th class="font-weight-bold">{{ $t('seqvarClinsig.description') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -416,7 +417,7 @@ onMounted(async () => {
     </v-card-text>
     <v-card-actions>
       <v-btn href="http://wintervar.wglab.org/" target="_blank" prepend-icon="mdi-launch">
-        wInterVar
+        {{ $t('seqvarClinsig.wInterVar') }}
       </v-btn>
     </v-card-actions>
   </v-card>

@@ -21,6 +21,7 @@ import { useGeneInfoStore } from '@bihealth/reev-frontend-lib/stores/geneInfo'
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
@@ -67,6 +68,7 @@ const route = useRoute()
 
 /** The global theme. */
 const theme = useTheme()
+const { t } = useI18n()
 
 /** Detailed information about the currently selected gene. */
 const geneInfoStore = useGeneInfoStore()
@@ -130,14 +132,14 @@ interface Section {
 }
 
 /** Sections in the navigation. */
-const SECTIONS: Section[] = [
-  { id: 'gene-overview', title: 'Overview' },
-  { id: 'gene-pathogenicity', title: 'Pathogenicity' },
-  { id: 'gene-conditions', title: 'Conditions' },
-  { id: 'gene-expression', title: 'Expression' },
-  { id: 'gene-clinvar', title: 'ClinVar' },
-  { id: 'gene-literature', title: 'Literature' }
-]
+const SECTIONS = computed<Section[]>(() => [
+  { id: 'gene-overview', title: t('geneDetail.overview') },
+  { id: 'gene-pathogenicity', title: t('geneDetail.pathogenicity') },
+  { id: 'gene-conditions', title: t('geneDetail.conditions') },
+  { id: 'gene-expression', title: t('geneDetail.expression') },
+  { id: 'gene-clinvar', title: t('geneDetail.clinvar') },
+  { id: 'gene-literature', title: t('geneDetail.literature') }
+])
 </script>
 
 <template>
@@ -156,7 +158,7 @@ const SECTIONS: Section[] = [
 
                 <v-list-group value="gene">
                   <template #activator="{ props: vProps }">
-                    <v-list-item v-bind="vProps" prepend-icon="mdi-dna" title="Gene" />
+                    <v-list-item v-bind="vProps" prepend-icon="mdi-dna" :title="$t('geneDetail.gene')" />
                   </template>
 
                   <v-list-item
@@ -192,7 +194,7 @@ const SECTIONS: Section[] = [
                 variant="outlined"
                 color="white"
               >
-                Back to home
+                {{ $t('common.goHome') }}
               </v-btn>
             </v-alert>
 

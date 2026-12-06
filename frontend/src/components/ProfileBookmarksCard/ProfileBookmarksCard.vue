@@ -12,7 +12,7 @@ onMounted(() => bookmarksStore.loadBookmarks())
 
 <template>
   <v-card class="mx-auto pa-4 pb-8 mt-3">
-    <v-card-title>Your bookmarks</v-card-title>
+    <v-card-title>{{ $t('profileBookmarks.title') }}</v-card-title>
     <v-card-text>
       <v-list v-if="bookmarksStore.bookmarks.length">
         <v-list-item
@@ -43,7 +43,7 @@ onMounted(() => bookmarksStore.loadBookmarks())
           </v-list-item-title>
         </v-list-item>
       </v-list>
-      <v-card-subtitle v-else> You have no bookmarks yet. </v-card-subtitle>
+      <v-card-subtitle v-else> {{ $t('profileBookmarks.empty') }} </v-card-subtitle>
     </v-card-text>
   </v-card>
 </template>

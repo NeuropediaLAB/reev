@@ -62,7 +62,7 @@ describe.concurrent('AcmgSeqvarDocs.vue', async () => {
     const mainContent = wrapper.find('.docs-view')
     expect(mainContent.exists()).toBe(true)
     expect(mainContent.html()).toMatch('PVS1')
-    expect(mainContent.html()).toMatch('Benign Criteria')
+    expect(mainContent.html()).toMatch('Criterios benignos')
     expect(mainContent.html()).toMatch('BP1')
   })
 })

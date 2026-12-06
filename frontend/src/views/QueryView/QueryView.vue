@@ -11,6 +11,7 @@ import { InvalidPos } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { useI18n } from 'vue-i18n'
 
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import PageHeader from '@/components/PageHeader/PageHeader.vue'
@@ -18,6 +19,7 @@ import { NotOneGeneInfo, performQuery } from '@/lib/query'
 
 /** The global Router instance. */
 const router = useRouter()
+const { t } = useI18n()
 
 /** The global theme. */
 const theme = useTheme()
@@ -47,11 +49,11 @@ const queryExecutionOnMounted = async () => {
     router.push(loc)
   } catch (err) {
     if (err instanceof InvalidPos) {
-      errorMessage.value = `Invalid position in "${query.q}": ${err}`
+      errorMessage.value = t('queryView.invalidPos', { q: query.q, err: String(err) })
     } else if (err instanceof NotOneGeneInfo) {
       scoredGeneInfos.value = err.entries
     } else {
-      errorMessage.value = `Query for "${query.q}" failed: ${err}`
+      errorMessage.value = t('queryView.queryFailed', { q: query.q, err: String(err) })
     }
   }
 }
@@ -82,20 +84,20 @@ onMounted(queryExecutionOnMounted)
               variant="outlined"
               color="white"
             >
-              Back to home
+              {{ $t('queryView.backHome') }}
             </v-btn>
           </v-alert>
 
           <div v-if="scoredGeneInfos === null" class="text-center">
             <v-progress-circular indeterminate :size="125" :width="12"></v-progress-circular>
-            <div class="text-h5 mt-3">Loading...</div>
+            <div class="text-h5 mt-3">{{ $t('common.loading') }}</div>
           </div>
 
           <v-card v-else>
-            <v-card-title> Gene Search Results </v-card-title>
+            <v-card-title> {{ $t('queryView.resultsTitle') }} </v-card-title>
             <template v-if="scoredGeneInfos.length !== 0">
               <v-card-subtitle class="text-overline">
-                Found more than one gene for
+                {{ $t('queryView.foundMultiple') }}
                 <span class="font-italic">{{ router.currentRoute.value.query.q }}</span>
               </v-card-subtitle>
               <v-card-text>
@@ -133,10 +135,11 @@ onMounted(queryExecutionOnMounted)
             <template v-else>
               <v-card-text>
                 <div class="text-center color-grey-darken-2">
-                  No results for query "<span class="font-italic">{{
-                    router.currentRoute.value.query.q
-                  }}</span
-                  >". Do you have a typo in your HGVS description?
+                  {{
+                    $t('queryView.noResults', {
+                      q: router.currentRoute.value.query.q
+                    })
+                  }}
                 </div>
               </v-card-text>
             </template>

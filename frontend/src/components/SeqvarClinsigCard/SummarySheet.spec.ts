@@ -18,7 +18,7 @@ describe.concurrent('SummarySheet.vue', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).contains('Semi-Automated ACMG Pathogenicity Prediction')
+    expect(wrapper.text()).contains('Predicción semi-automática de patogenicidad')
     expect(wrapper.text()).contains('Pathogenic')
   })
 })

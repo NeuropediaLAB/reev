@@ -22,7 +22,7 @@ describe.concurrent('PrivacyView', async () => {
     // assert:
     const privacyPolicyLink = wrapper.find('a[href="https://www.bihealth.org/en/privacy"]')
     expect(privacyPolicyLink.exists()).toBe(true)
-    expect(privacyPolicyLink.text()).toMatch('privacy policy of the Berlin Institute of Health')
+    expect(privacyPolicyLink.text()).toMatch('política de privacidad del Berlin Institute of Health')
   })
 
   it('renders the main content', async () => {
@@ -42,6 +42,6 @@ describe.concurrent('PrivacyView', async () => {
 
     // assert:
     expect(wrapper.exists()).toBe(true)
-    expect(wrapper.text()).toMatch('Privacy Policy')
+    expect(wrapper.text()).toMatch('Política de privacidad')
   })
 })

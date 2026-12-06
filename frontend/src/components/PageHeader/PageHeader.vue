@@ -12,6 +12,7 @@ import { useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 
 import { performSearch } from '@/lib/utils'
+import LanguageSwitch from '@/components/LanguageSwitch/LanguageSwitch.vue'
 
 // Define the async components.
 const SearchBar = defineAsyncComponent(() => import('@/components/SearchBar/SearchBar.vue'))
@@ -79,9 +80,11 @@ function toggleTheme() {
       </template>
       <v-spacer></v-spacer>
 
+      <LanguageSwitch class="d-none d-sm-inline-block" />
+
       <v-btn
         variant="text"
-        title="Toggle between dark and light theme."
+        :title="$t('header.themeToggle')"
         class="d-none d-sm-inline-block"
         @click="toggleTheme"
       >
@@ -89,7 +92,7 @@ function toggleTheme() {
       </v-btn>
 
       <v-btn class="mr-2" prepend-icon="mdi-account-group" @click="showCaseInfo = true">
-        <span class="d-none d-sm-inline"> Case Info </span>
+        <span class="d-none d-sm-inline"> {{ $t('header.caseInfo') }} </span>
       </v-btn>
 
       <UserProfileButton />
@@ -101,30 +104,30 @@ function toggleTheme() {
 
         <v-list>
           <v-list-item id="about" to="/info#about">
-            <v-list-item-title> About </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.about') }} </v-list-item-title>
           </v-list-item>
           <v-list-item id="contact" to="/info#contact">
-            <v-list-item-title> Contact </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.contact') }} </v-list-item-title>
           </v-list-item>
           <v-list-item id="privacy" to="/info#privacy-policy">
-            <v-list-item-title> Privacy Policy </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.privacy') }} </v-list-item-title>
           </v-list-item>
           <v-list-item id="terms" to="/info#terms-of-use">
-            <v-list-item-title> Terms of Use </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.terms') }} </v-list-item-title>
           </v-list-item>
           <v-list-item
             id="db-monitor"
             href="https://monitor.neuropedialab.org/"
             target="_blank"
           >
-            <v-list-item-title> Monitor de BDs </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.dbMonitor') }} </v-list-item-title>
           </v-list-item>
           <v-list-item
             id="exome-advisor"
             href="https://exomecoverage.neuropedialab.org"
             target="_blank"
           >
-            <v-list-item-title> Exome Advisor </v-list-item-title>
+            <v-list-item-title> {{ $t('nav.exomeAdvisor') }} </v-list-item-title>
           </v-list-item>
         </v-list>
       </v-menu>

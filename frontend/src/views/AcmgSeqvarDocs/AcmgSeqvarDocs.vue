@@ -19,226 +19,172 @@ const mainBackgroundColor = computed(() => {
     <v-container class="docs-view">
       <v-row>
         <v-col>
-          <h1>ACMG Rating Criteria</h1>
+          <h1>{{ $t('acmgDocs.title') }}</h1>
 
           <!-- Pathogenic Criteria -->
           <div class="pathogenic">
-            <h2>Pathogenic Criteria</h2>
+            <h2>{{ $t('acmgDocs.pathogenicCriteria') }}</h2>
             <ul>
               <li>
-                <h3>PVS1 - Null variant</h3>
+                <h3>PVS1 - Variante nula</h3>
                 <p>
-                  Description: Null variant (nonsense, frameshift, canonical ±1 or 2 splice sites,
-                  initiation codon, single or multi-exon deletion) in a gene where LOF is a known
-                  mechanism of disease. Caution! PVS1 confronts with PM4 and PP3! Use as strong if
-                  not subject to NMD but >10% of the protein are affected.
-                </p>
-                <p>Hint: Null variant</p>
+                  {{ $t('acmgDocs.description') }}: Variante nula (nonsense, desplazamiento del marco de lectura, sitios de splicing canónicos ±1 o 2, codón de iniciación, deleción de un exón o varios) en un gen donde la LOF es un mecanismo conocido de enfermedad. ¡Precaución! PVS1 entra en conflicto con PM4 y PP3. Usar como fuerte si no está sujeta a NMD pero >10% de la proteína está afectada.</p>
+                <p>{{ $t('acmgDocs.hint') }}: Variante nula</p>
               </li>
               <li>
-                <h3>PS1 - Same amino acid change</h3>
+                <h3>PS1 - Mismo cambio de aminoácido</h3>
                 <p>
-                  Description: Same amino acid change as a previously established pathogenic variant
-                  regardless of nucleotide change. CAVE not applicable for same nucleotide change,
-                  for same nucleotide change use PS4.
-                </p>
-                <p>Hint: Literature: this AA exchange</p>
+                  {{ $t('acmgDocs.description') }}: Mismo cambio de aminoácido que una variante patogénica previamente establecida, independientemente del cambio de nucleótido. PRECAUCIÓN: no aplicable para el mismo cambio de nucleótido; para el mismo cambio de nucleótido usar PS4.</p>
+                <p>{{ $t('acmgDocs.hint') }}: Literatura: este intercambio de AA</p>
               </li>
               <li>
                 <h3>PS2 - De novo</h3>
                 <p>
-                  Description: De novo (both maternity and paternity confirmed) in a patient with
-                  the disease and no family history
-                </p>
-                <p>Hint: Confirmed de novo</p>
+                  {{ $t('acmgDocs.description') }}: De novo (maternidad y paternidad confirmadas) en un paciente con la enfermedad y sin historia familiar</p>
+                <p>{{ $t('acmgDocs.hint') }}: De novo confirmado</p>
               </li>
               <li>
-                <h3>PS3 - Well-established functional studies</h3>
+                <h3>PS3 - Estudios funcionales bien establecidos</h3>
                 <p>
-                  Description: Well-established in vitro or in vivo functional studies supportive of
-                  a damaging effect on the gene or gene product
-                </p>
-                <p>Hint: Supported by functional studies</p>
+                  {{ $t('acmgDocs.description') }}: Estudios funcionales bien establecidos in vitro o in vivo que respaldan un efecto dañino sobre el gen o el producto génico</p>
+                <p>{{ $t('acmgDocs.hint') }}: Respaldada por estudios funcionales</p>
               </li>
               <li>
-                <h3>PS4 - Prevalence in affected individuals</h3>
+                <h3>PS4 - Prevalencia en individuos afectados</h3>
                 <p>
-                  Description: The prevalence of the variant in affected individuals is
-                  significantly increased compared with the prevalence in controls
-                </p>
-                <p>Hint: Prevalence in disease controls</p>
+                  {{ $t('acmgDocs.description') }}: La prevalencia de la variante en individuos afectados está significativamente aumentada comparada con la prevalencia en controles</p>
+                <p>{{ $t('acmgDocs.hint') }}: Prevalencia en controles de la enfermedad</p>
               </li>
               <li>
-                <h3>PM1 - Located in a mutational hot spot</h3>
+                <h3>PM1 - Situado en un hotspot mutacional</h3>
                 <p>
-                  Description: Located in a mutational hot spot and/or critical and well-established
-                  functional domain (e.g., active site of an enzyme) without benign variation
-                </p>
-                <p>Hint: Variant in hotspot (missense)</p>
+                  {{ $t('acmgDocs.description') }}: Situada en un hotspot mutacional y/o dominio funcional crítico y bien establecido (p. ej., sitio activo de una enzima) sin variación benigna</p>
+                <p>{{ $t('acmgDocs.hint') }}: Variante en hotspot (sentido erróneo)</p>
               </li>
               <li>
-                <h3>PM2 - Absent from controls</h3>
+                <h3>PM2 - Ausente en controles</h3>
                 <p>
-                  Description: Absent from controls (or at extremely low frequency if recessive) in
-                  Exome Sequencing Project, 1000 Genomes Project, or Exome Aggregation Consortium.
-                  New recommendation: use on supporting level only.
-                </p>
-                <p>Hint: Rare; &lt; 1:20,000 in ExAC</p>
+                  {{ $t('acmgDocs.description') }}: Ausente en controles (o a frecuencia extremadamente baja si es recesiva) en Exome Sequencing Project, 1000 Genomes Project o Exome Aggregation Consortium. Nueva recomendación: usar solo en nivel de apoyo.</p>
+                <p>{{ $t('acmgDocs.hint') }}: Rara; &lt; 1:20,000 en ExAC</p>
               </li>
               <li>
-                <h3>PM3 - Detected in trans with a pathogenic variant</h3>
+                <h3>PM3 - Detectado en trans con una variante patogénica</h3>
                 <p>
-                  Description: For recessive disorders, detected in trans with a pathogenic variant
-                </p>
-                <p>Hint: AR: trans with known pathogenic</p>
+                  {{ $t('acmgDocs.description') }}: Para trastornos recesivos, detectada en trans con una variante patogénica</p>
+                <p>{{ $t('acmgDocs.hint') }}: AR: en trans con patogénica conocida</p>
               </li>
               <li>
-                <h3>PM4 - Protein length changes</h3>
+                <h3>PM4 - Cambios de longitud de proteína</h3>
                 <p>
-                  Description: Protein length changes as a result of in-frame deletions/insertions
-                  in a nonrepeat region or stop-loss variants. Do not use in combination with PVS1
-                  or PP3.
-                </p>
-                <p>Hint: Protein length change</p>
+                  {{ $t('acmgDocs.description') }}: La longitud de la proteína cambia como resultado de deleciones/insertiones en marco en una región no repetitiva o variantes stop-loss. No usar en combinación con PVS1 o PP3.</p>
+                <p>{{ $t('acmgDocs.hint') }}: Cambio de longitud de proteína</p>
               </li>
               <li>
-                <h3>PM5 - Novel missense change</h3>
+                <h3>PM5 - Cambio de sentido erróneo novel</h3>
                 <p>
-                  Description: Novel missense change at an amino acid residue where a different
-                  missense change determined to be pathogenic has been seen before
-                </p>
-                <p>Hint: Literature: AA exchange same pos</p>
+                  {{ $t('acmgDocs.description') }}: Cambio de sentido erróneo novel en un residuo de aminoácido donde antes se ha observado un cambio de sentido erróneo diferente determinado como patogénico</p>
+                <p>{{ $t('acmgDocs.hint') }}: Literatura: intercambio de AA en la misma posición</p>
               </li>
               <li>
-                <h3>PM6 - Assumed de novo</h3>
+                <h3>PM6 - De novo asumido</h3>
                 <p>
-                  Description: Assumed de novo, but without confirmation of paternity and maternity
-                </p>
-                <p>Hint: Assumed de novo</p>
+                  {{ $t('acmgDocs.description') }}: De novo asumido, pero sin confirmación de paternidad y maternidad</p>
+                <p>{{ $t('acmgDocs.hint') }}: De novo asumido</p>
               </li>
               <li>
-                <h3>PP1 - Cosegregation with disease</h3>
+                <h3>PP1 - Cosegregación con la enfermedad</h3>
                 <p>
-                  Description: Cosegregation with disease in multiple affected family members in a
-                  gene definitively known to cause the disease
-                </p>
-                <p>Hint: Cosegregates in family</p>
+                  {{ $t('acmgDocs.description') }}: Cosegregación con la enfermedad en múltiples miembros familiares afectados en un gen conocido definitivamente como causante de la enfermedad</p>
+                <p>{{ $t('acmgDocs.hint') }}: Cosegrega en la familia</p>
               </li>
               <li>
-                <h3>PP2 - Missense variant in a gene with low benign missense variation</h3>
+                <h3>PP2 - Variante de sentido erróneo en un gen con baja variación benigna de sentido erróneo</h3>
                 <p>
-                  Description: Missense variant in a gene that has a low rate of benign missense
-                  variation and in which missense variants are a common mechanism of disease
-                </p>
-                <p>Hint: Few missense in gene</p>
+                  {{ $t('acmgDocs.description') }}: Variante de sentido erróneo en un gen con una baja tasa de variación benigna de sentido erróneo y en el que las variantes de sentido erróneo son un mecanismo común de enfermedad</p>
+                <p>{{ $t('acmgDocs.hint') }}: Pocas variantes de sentido erróneo en el gen</p>
               </li>
               <li>
-                <h3>PP3 - Multiple lines of computational evidence</h3>
+                <h3>PP3 - Múltiples líneas de evidencia computacional</h3>
                 <p>
-                  Description: Multiple lines of computational evidence support a deleterious effect
-                  on the gene or gene product (conservation, evolutionary, splicing impact, etc.).
-                  Do not use in combination with PVS1 or PM4.
-                </p>
-                <p>Hint: Predicted pathogenic >= 2</p>
+                  {{ $t('acmgDocs.description') }}: Múltiples líneas de evidencia computacional respaldan un efecto deletéreo sobre el gen o el producto génico (conservación, evolución, impacto en splicing, etc.). No usar en combinación con PVS1 o PM4.</p>
+                <p>{{ $t('acmgDocs.hint') }}: Patogénico predicho >= 2</p>
               </li>
               <li>
-                <h3>PP4 - Highly specific phenotype or family history</h3>
+                <h3>PP4 - Fenotipo o historia familiar altamente específicos</h3>
                 <p>
-                  Description: Patient's phenotype or family history is highly specific for a
-                  disease with a single genetic etiology
-                </p>
-                <p>Hint: Phenotype/pedigree match gene</p>
+                  {{ $t('acmgDocs.description') }}: El fenotipo del paciente o la historia familiar son altamente específicos para una enfermedad con una única etiología genética</p>
+                <p>{{ $t('acmgDocs.hint') }}: Fenotipo/pedigree coincide con el gen</p>
               </li>
             </ul>
           </div>
 
           <!-- Benign Criteria -->
           <div class="benign">
-            <h2>Benign Criteria</h2>
+            <h2>{{ $t('acmgDocs.benignCriteria') }}</h2>
             <ul>
               <li>
-                <h3>BA1 - Allele frequency > 5%</h3>
+                <h3>BA1 - Frecuencia alélica > 5%</h3>
                 <p>
-                  Description: Allele frequency is >5% in Exome Sequencing Project, 1000 Genomes
-                  Project, or Exome Aggregation Consortium
-                </p>
-                <p>Hint: Allele frequency > 5%</p>
+                  {{ $t('acmgDocs.description') }}: La frecuencia alélica es >5% en Exome Sequencing Project, 1000 Genomes Project o Exome Aggregation Consortium</p>
+                <p>{{ $t('acmgDocs.hint') }}: Frecuencia alélica > 5%</p>
               </li>
               <li>
-                <h3>BS1 - Greater than expected allele frequency</h3>
-                <p>Description: Allele frequency is greater than expected for the disorder</p>
-                <p>Hint: Disease: allele freq. too high</p>
+                <h3>BS1 - Frecuencia alélica mayor de la esperada</h3>
+                <p>{{ $t('acmgDocs.description') }}: La frecuencia alélica es mayor de la esperada para el trastorno</p>
+                <p>{{ $t('acmgDocs.hint') }}: Enfermedad: frecuencia alélica demasiado alta</p>
               </li>
               <li>
-                <h3>BS2 - Observed in a healthy individual</h3>
+                <h3>BS2 - Observada en un individuo sano</h3>
                 <p>
-                  Description: Observed in a healthy adult individual for a recessive (homozygous),
-                  dominant (heterozygous), or X-linked (hemizygous) disorder, with full penetrance
-                  expected at an early age
-                </p>
-                <p>Hint: Observed in healthy individual</p>
+                  {{ $t('acmgDocs.description') }}: Observada en un individuo adulto sano para un trastorno recesivo (homocigoto), dominante (heterocigoto) o ligado al X (hemizigoto), con penetrancia completa esperada a una edad temprana</p>
+                <p>{{ $t('acmgDocs.hint') }}: Observada en individuo sano</p>
               </li>
               <li>
-                <h3>BS3 - Well-established functional studies show no damage</h3>
+                <h3>BS3 - Estudios funcionales bien establecidos muestran ningún daño</h3>
                 <p>
-                  Description: Well-established in vitro or in vivo functional studies show no
-                  damaging effect on protein function or splicing
-                </p>
-                <p>Hint: Functional studies: benign</p>
+                  {{ $t('acmgDocs.description') }}: Estudios funcionales bien establecidos in vitro o in vivo muestran ningún efecto dañino sobre la función de la proteína o el splicing</p>
+                <p>{{ $t('acmgDocs.hint') }}: Estudios funcionales: benigno</p>
               </li>
               <li>
-                <h3>BS4 - Lack of segregation in family</h3>
-                <p>Description: Lack of segregation in affected members of a family</p>
-                <p>Hint: Lack of segregation</p>
+                <h3>BS4 - Falta de segregación en la familia</h3>
+                <p>{{ $t('acmgDocs.description') }}: Falta de segregación en miembros afectados de una familia</p>
+                <p>{{ $t('acmgDocs.hint') }}: Falta de segregación</p>
               </li>
               <li>
-                <h3>BP1 - Missense variant in a gene with truncating</h3>
+                <h3>BP1 - Variante de sentido erróneo en un gen con truncantes</h3>
                 <p>
-                  Description: Missense variant in a gene for which primarily truncating variants
-                  are known to cause disease
-                </p>
-                <p>Hint: Missense in gene with truncating</p>
+                  {{ $t('acmgDocs.description') }}: Variante de sentido erróneo en un gen donde principalmente las variantes truncantes son conocidas como causantes de enfermedad</p>
+                <p>{{ $t('acmgDocs.hint') }}: Sentido erróneo en gen con truncantes</p>
               </li>
               <li>
-                <h3>BP2 - Observed with a pathogenic variant</h3>
+                <h3>BP2 - Observada con una variante patogénica</h3>
                 <p>
-                  Description: Observed in trans with a pathogenic variant for a fully penetrant
-                  dominant gene/disorder or observed in cis with a pathogenic variant in any
-                  inheritance pattern
-                </p>
-                <p>Hint: Other variant is causative</p>
+                  {{ $t('acmgDocs.description') }}: Observada en trans con una variante patogénica para un gen/trastorno dominante de penetrancia completa u observada en cis con una variante patogénica en cualquier patrón de herencia</p>
+                <p>{{ $t('acmgDocs.hint') }}: Otra variante es la causante</p>
               </li>
               <li>
-                <h3>BP3 - In-frame deletions/insertions in repeat</h3>
+                <h3>BP3 - Deleciones/insertiones en marco en repetición</h3>
                 <p>
-                  Description: In-frame deletions/insertions in a repetitive region without a known
-                  function
-                </p>
-                <p>Hint: In-frame indel in repeat</p>
+                  {{ $t('acmgDocs.description') }}: Deleciones/insertiones en marco en una región repetitiva sin función conocida</p>
+                <p>{{ $t('acmgDocs.hint') }}: Indel en marco en repetición</p>
               </li>
               <li>
-                <h3>BP4 - Multiple lines of computational evidence suggest no impact</h3>
+                <h3>BP4 - Múltiples líneas de evidencia computacional sugieren ningún impacto</h3>
                 <p>
-                  Description: Multiple lines of computational evidence suggest no impact on gene or
-                  gene product (conservation, evolutionary, splicing impact, etc.)
-                </p>
-                <p>Hint: Prediction: benign</p>
+                  {{ $t('acmgDocs.description') }}: Múltiples líneas de evidencia computacional sugieren ningún impacto en el gen o el producto génico (conservación, evolución, impacto en splicing, etc.)</p>
+                <p>{{ $t('acmgDocs.hint') }}: Predicción: benigno</p>
               </li>
               <li>
-                <h3>BP5 - Variant found with alternate molecular basis</h3>
+                <h3>BP5 - Variante encontrada con base molecular alternativa</h3>
                 <p>
-                  Description: Variant found in a case with an alternate molecular basis for disease
-                </p>
-                <p>Hint: Different gene in other case</p>
+                  {{ $t('acmgDocs.description') }}: Variante encontrada en un caso con una base molecular alternativa para la enfermedad</p>
+                <p>{{ $t('acmgDocs.hint') }}: Gen diferente en otro caso</p>
               </li>
               <li>
-                <h3>BP7 - Synonymous variant with no splicing impact</h3>
+                <h3>BP7 - Variante sinónima sin impacto en splicing</h3>
                 <p>
-                  Description: A synonymous (silent) variant for which splicing prediction
-                  algorithms predict no impact to the splice consensus sequence nor the creation of
-                  a new splice site AND the nucleotide is not highly conserved
-                </p>
-                <p>Hint: Silent, no splicing/conservation</p>
+                  {{ $t('acmgDocs.description') }}: Variante sinónima (silenciosa) para la cual los algoritmos de predicción de splicing predicen ningún impacto en la secuencia consenso de splicing ni la creación de un nuevo sitio de splicing Y el nucleótido no está altamente conservado</p>
+                <p>{{ $t('acmgDocs.hint') }}: Silenciosa, sin splicing/conservación</p>
               </li>
             </ul>
           </div>
