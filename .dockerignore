@@ -1,3 +1,12 @@
 **/.env
 **/*~
 **/__tests__/**
+# Build artifacts and dependency trees must never enter the image build
+# context: the Dockerfile runs a clean `npm install` from the lockfile, and a
+# stale host node_modules copied over it can bake broken bundles (e.g. a
+# duplicated pinia instance -> white screen on /gene/* searches).
+**/node_modules
+**/dist
+**/coverage
+**/.venv
+
