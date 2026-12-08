@@ -5,7 +5,7 @@
 const es: Record<string, unknown> = {
   app: {
     title: 'neuropediaLAB-REEV Explica y Evalúa Variantes',
-    loading: 'Cargando neuropediaLAB-REEV...',
+    loading: 'Cargando neuropediaLAB-REEV...'
   },
   common: {
     close: 'Cerrar',
@@ -20,10 +20,10 @@ const es: Record<string, unknown> = {
     noData: 'No hay datos disponibles',
     hide: 'Ocultar',
     show: 'Mostrar',
-    goHome: 'Volver al inicio',
+    goHome: 'Volver al inicio'
   },
   language: {
-    switch: 'Idioma',
+    switch: 'Idioma'
   },
   nav: {
     home: 'Inicio',
@@ -36,15 +36,15 @@ const es: Record<string, unknown> = {
     docs: 'Inicio rápido',
     logout: 'Cerrar sesión',
     login: 'Iniciar sesión',
-    profile: 'Perfil',
+    profile: 'Perfil'
   },
   searchBar: {
     placeholder: 'Busca variante o gen',
-    go: 'Ir',
+    go: 'Ir'
   },
   bookmarkListItem: {
     loginHint: 'Marcadores disponibles tras iniciar sesión',
-    bookmark: 'Marcador',
+    bookmark: 'Marcador'
   },
   caseInfo: {
     title: 'Información del caso',
@@ -69,14 +69,14 @@ const es: Record<string, unknown> = {
     deleteCase: 'Eliminar información del caso',
     cadaRankingTitle: 'Ranking de genes Cada-prio para el HPO actual:',
     cadaRankingHint:
-      'Los resultados del ranking de genes aparecerán cuando hayas seleccionado al menos un término HPO.',
+      'Los resultados del ranking de genes aparecerán cuando hayas seleccionado al menos un término HPO.'
   },
   cadaRanking: {
     title: 'Rango gen-fenotipo',
     noHpo: 'Sin términos HPO de caso',
     noRank: 'Sin rango calculado',
     outOf: 'de {count} genes',
-    cadaScore: 'Puntuación CADA:',
+    cadaScore: 'Puntuación CADA:'
   },
   clinvarSub: {
     title: 'Envío a ClinVar',
@@ -99,8 +99,7 @@ const es: Record<string, unknown> = {
     prepareIntro:
       'A continuación, selecciona la organización de envío (y la clave API de ClinVar correspondiente) que quieres usar. También puedes configurar si quieres crear un envío nuevo o actualizar/eliminar uno existente.',
     submittingOrganisation: 'Organización de envío',
-    hasScvLabel:
-      'Quiero actualizar/eliminar un envío existente y tengo un SCV',
+    hasScvLabel: 'Quiero actualizar/eliminar un envío existente y tengo un SCV',
     scvLabel: 'SCV del envío existente',
     updateVariant: 'Actualizar variante',
     deleteVariant: 'Eliminar variante',
@@ -155,8 +154,9 @@ const es: Record<string, unknown> = {
     scvRequiredMsg: 'Debe proporcionarse si indicas que tienes un SCV',
     invalidScvMsg: 'Debe ser un SCV válido',
     invalidDateMsg: 'Debe ser una fecha válida',
-    submitSaved: 'Tu solicitud de envío se ha guardado en nuestro servidor y se procesará en breve.',
-    somethingWentWrong: 'Algo salió mal: {err}',
+    submitSaved:
+      'Tu solicitud de envío se ha guardado en nuestro servidor y se procesará en breve.',
+    somethingWentWrong: 'Algo salió mal: {err}'
   },
   clinvarThreadList: {
     headerVariant: 'Variante',
@@ -179,24 +179,24 @@ const es: Record<string, unknown> = {
     request: 'Solicitud',
     payload: 'Contenido',
     response: 'Respuesta',
-    na: 'N/D',
+    na: 'N/D'
   },
   cnvCriteria: {
     evidence: 'Evidencia',
     description: 'Descripción',
     suggestedPoints: 'Puntos sugeridos',
     maxScore: 'Puntuación máxima',
-    conflicting: 'Evidencia en conflicto:',
+    conflicting: 'Evidencia en conflicto:'
   },
   strucvarAutoAcmgChips: {
     title: 'Auto-ACMG (SV): ',
-    none: 'Ningún criterio aplicable',
+    none: 'Ningún criterio aplicable'
   },
   seqvarClinsigSummary: {
     predictionTitle: 'Predicción semi-automática de patogenicidad ACMG',
     clear: 'Limpiar',
     resetInterVar: 'Restablecer a InterVar',
-    documentation: 'Documentación',
+    documentation: 'Documentación'
   },
   seqvarClinsig: {
     title: 'Significancia clínica',
@@ -223,13 +223,13 @@ const es: Record<string, unknown> = {
     criteria: 'Criterio',
     description: 'Descripción',
     error: 'Ups, hubo un error: {err}',
-    wInterVar: 'wInterVar',
+    wInterVar: 'wInterVar'
   },
   strucvarClinsigSummary: {
     predictionTitle: 'Predicción semi-automática de patogenicidad ACMG',
     withScore: 'con puntuación: {score}',
     resetAuto: 'Restablecer a Auto',
-    documentation: 'Documentación',
+    documentation: 'Documentación'
   },
   strucvarClinsig: {
     title: 'Significancia clínica',
@@ -238,7 +238,7 @@ const es: Record<string, unknown> = {
     followsAcmg2020: 'que sigue los criterios ACMG 2020',
     error: 'Ups, hubo un error: {err}',
     wAutoCnv: 'wAutoCNV',
-    conflictsDocumentation: 'documentación de conflictos',
+    conflictsDocumentation: 'documentación de conflictos'
   },
   profileInfo: {
     title: 'Información del perfil',
@@ -260,17 +260,17 @@ const es: Record<string, unknown> = {
     orcidConnected: 'Tu OrcID se ha conectado correctamente.',
     orcidNotConnected: 'Aún no hay OrcID conectado. Haz clic para conectar tu OrcID.',
     lsriConnected: 'Tu cuenta de LifeScience RI se ha conectado correctamente.',
-    lsriNotConnected: 'LifeScience RI aún no está conectado. Haz clic para conectar.',
+    lsriNotConnected: 'LifeScience RI aún no está conectado. Haz clic para conectar.'
   },
   profileBookmarks: {
     title: 'Tus marcadores',
-    empty: 'Aún no tienes marcadores.',
+    empty: 'Aún no tienes marcadores.'
   },
   profileCase: {
     selectDiseases: 'Selecciona una o varias enfermedades',
     selectHpo: 'Selecciona uno o varios términos HPO',
     errorLoading: 'Error al cargar los datos.',
-    initialState: 'Estado inicial',
+    initialState: 'Estado inicial'
   },
   profileOrgs: {
     title: 'Organizaciones ClinVar',
@@ -283,28 +283,28 @@ const es: Record<string, unknown> = {
     edit: 'Editar',
     reallyDelete: '¿Seguro que quieres eliminar? ¡Esta acción no se puede deshacer!',
     yesDelete: 'Sí, eliminar',
-    noCancel: 'No, cancelar',
+    noCancel: 'No, cancelar'
   },
   profileSeqvarAcmg: {
     title: 'Interpretación ACMG de variantes de secuencia',
     noRatings: 'No hay valoraciones ACMG disponibles.',
     variantName: 'Nombre de la variante',
-    activeCriteria: 'Criterios activos',
+    activeCriteria: 'Criterios activos'
   },
   profileTestEmail: {
     title: 'Enviar correo de prueba',
     emailRecipient: 'Destinatario del correo',
-    send: 'Enviar correo de prueba',
+    send: 'Enviar correo de prueba'
   },
   profileStrucvarAcmg: {
     title: 'Interpretación ACMG de variantes estructurales',
-    comingSoon: 'Interpretaciones ACMG de variantes estructurales próximamente.',
+    comingSoon: 'Interpretaciones ACMG de variantes estructurales próximamente.'
   },
   profileSubmissionActivity: {
     title: 'Actividad de envíos a ClinVar',
     subtitle: 'Tu actividad de envíos a ClinVar',
     intro:
-      'En la parte inferior puedes ver toda tu actividad de envíos. Puedes crear nueva actividad desde las páginas de detalles de variantes de secuencia y estructurales.',
+      'En la parte inferior puedes ver toda tu actividad de envíos. Puedes crear nueva actividad desde las páginas de detalles de variantes de secuencia y estructurales.'
   },
   acmgDocs: {
     title: 'Criterios de valoración ACMG',
@@ -318,7 +318,7 @@ const es: Record<string, unknown> = {
     defaultScore: 'Puntuación por defecto',
     minScore: 'Puntuación mínima',
     maxScore: 'Puntuación máxima',
-    conflictingEvidence: 'Evidencia en conflicto',
+    conflictingEvidence: 'Evidencia en conflicto'
   },
   geneDetail: {
     gene: 'Gen',
@@ -327,7 +327,7 @@ const es: Record<string, unknown> = {
     conditions: 'Condiciones',
     expression: 'Expresión',
     clinvar: 'ClinVar',
-    literature: 'Literatura',
+    literature: 'Literatura'
   },
   profileView: {
     subheaderProfile: 'PERFIL',
@@ -341,7 +341,58 @@ const es: Record<string, unknown> = {
     orgsKeys: 'Organizaciones / Claves',
     submissionActivity: 'Actividad de envíos',
     testEmail: 'Correo de prueba',
-    notLoggedIn: 'No has iniciado sesión',
+    notLoggedIn: 'No has iniciado sesión'
+  },
+  caseArchiveCard: {
+    summary: {
+      variants: '{count} variantes',
+      followed: '{count} seguidas',
+      unreadAlerts: '{count} alertas sin leer',
+      lastRun: 'última ejecución: {date} ({changed} modificadas)'
+    },
+    importBookmarks: 'Importar marcadores',
+    reanalyzeCase: 'Reanalizar caso',
+    dataVersions: 'Versiones de datos',
+    hgvs: {
+      label: 'Variante por HGVS (transcrito:c., p. opcional)',
+      build: 'Ensamblado',
+      gene: 'Gen (opcional)',
+      follow: 'Seguir'
+    },
+    alerts: {
+      title: 'Cambios de clasificación',
+      markRead: 'Marcar como leída'
+    },
+    table: {
+      label: 'Etiqueta',
+      latestAcmg: 'ACMG más reciente',
+      lastAnalysed: 'Último análisis',
+      followed: 'Seguida'
+    },
+    history: {
+      title: 'Historial ACMG',
+      conflicting: 'en conflicto',
+      empty: 'Aún no hay historial de clasificación.'
+    },
+    emptyState:
+      'Aún no sigues variantes. Usa «Importar marcadores» para añadir las variantes que marcaste, o sigue una variante desde su página de detalle.',
+    loading: 'Cargando archivo de casos…',
+    importDialog: {
+      body: 'Importa todas las variantes de secuencia marcadas de este usuario al archivo de casos. Las variantes ya seguidas nunca se duplican; con «sobrescribir», las variantes ya seguidas pero actualmente no seguidas se reactivan.',
+      import: 'Importar',
+      importOverwrite: 'Importar + sobrescribir'
+    },
+    dataVersionsDialog: {
+      title: 'Versiones de datos de referencia',
+      source: 'Fuente',
+      version: 'Versión',
+      firstSeen: 'Primera vez visto',
+      empty: 'Aún no se han registrado versiones de datos.'
+    },
+    error: {
+      unknown: 'Error desconocido',
+      noCaseInfo: 'No hay información del caso disponible.'
+    }
   },
   seqvarDetails: {
     jumpIgv: 'Saltar al IGV local',
@@ -350,28 +401,29 @@ const es: Record<string, unknown> = {
     variantDetails: 'Detalles de la variante',
     invalidSeqvar: 'Descripción de variante de secuencia no válida "{desc}": {err}',
     invalidOrig: 'Entrada original no válida "{orig}".',
-    igvError: 'No se pudo conectar con el IGV. Asegúrate de que el IGV esté en ejecución e inténtalo de nuevo.',
+    igvError:
+      'No se pudo conectar con el IGV. Asegúrate de que el IGV esté en ejecución e inténtalo de nuevo.',
     consequences: 'Consecuencias',
     scores: 'Puntuaciones',
     frequencies: 'Frecuencias',
     tools: 'Herramientas',
     beaconNetwork: 'Red de beacons',
-    variantValidator: 'VariantValidator',
+    variantValidator: 'VariantValidator'
   },
   strucvarDetails: {
     list: 'Lista',
     genomeBrowser: 'Navegador del genoma',
-    invalidStrucvar: 'Descripción de variante estructural no válida "{desc}": {err}',
+    invalidStrucvar: 'Descripción de variante estructural no válida "{desc}": {err}'
   },
   header: {
     caseInfo: 'Información de caso',
-    themeToggle: 'Alternar entre tema claro y oscuro.',
+    themeToggle: 'Alternar entre tema claro y oscuro.'
   },
   footer: {
     developedBy: 'Desarrollado por BIH CUBI. Para soporte y comentarios, contacta con',
     nameAndVersion: 'neuropediaLAB-REEV Explica y Evalúa Variantes',
     termsOfUse: 'Términos de uso',
-    privacyPolicy: 'Política de privacidad',
+    privacyPolicy: 'Política de privacidad'
   },
   terms: {
     title: 'Términos de uso',
@@ -397,19 +449,19 @@ const es: Record<string, unknown> = {
     publicText:
       'Sin embargo, parte de la información es pública, como los "comentarios públicos". Dicha información de acceso público se rige por los siguientes términos.',
     ccIntro: 'Todas las contribuciones de usuarios de acceso público se publican bajo la',
-    ccLicense: 'licencia Creative Commons Attribution-ShareAlike 4.0',
+    ccLicense: 'licencia Creative Commons Attribution-ShareAlike 4.0'
   },
   contact: {
     title: 'Contacto',
     intro:
       '¡Nos encantaría saber de ti! Puedes contactarnos a través de cualquiera de los siguientes canales:',
     github: 'GitHub',
-    email: 'Correo electrónico',
+    email: 'Correo electrónico'
   },
   privacy: {
     title: 'Política de privacidad',
     see: 'Ver',
-    bihPolicy: 'política de privacidad del Berlin Institute of Health',
+    bihPolicy: 'política de privacidad del Berlin Institute of Health'
   },
   about: {
     title: 'Acerca de neuropediaLAB-REEV',
@@ -429,7 +481,7 @@ const es: Record<string, unknown> = {
       'En conjunto, neuropediaLAB-REEV adopta un enfoque meticuloso y transparente tanto para las variantes de secuencia como para las CNV. La plataforma usa fuentes de datos exhaustivas y se atiene a criterios establecidos, manteniéndose como una herramienta valiosa para investigadores y clínicos en genética de enfermedades raras.',
     docsIntro: 'Para información más detallada, visita nuestra',
     docs: 'documentación',
-    acknowledgements: 'Reconocimientos:',
+    acknowledgements: 'Reconocimientos:'
   },
   home: {
     tagline: 'neuropediaLAB-REEV evalúa y explica variantes.',
@@ -445,6 +497,29 @@ const es: Record<string, unknown> = {
     githubLabel: 'GitHub',
     queryTitle: 'Introduce la variante/gen para consultar',
     examplesTitle: '¿Necesitas inspiración?',
+    examples: {
+      genes: 'Genes',
+      genesText: 'Busca por símbolo HGNC o por ID de NCBI / ENSEMBL / HGNC',
+      sequenceVariants: 'Variantes de secuencia',
+      sequenceVariantsText: 'Introduce variantes en notación HGVS, gnomAD o estilo SPDI',
+      structuralVariants: 'Variantes estructurales',
+      structuralVariantsText: 'Puedes introducir variantes en los formatos siguientes',
+      hintHgvsTranscriptSnv: 'SNV de transcripto HGVS',
+      hintHgvsTranscriptDeletion: 'Deleción de transcripto HGVS',
+      hintHgvsGenomicSnv: 'SNV genómico HGVS',
+      hintGnomadStyleVariant: 'Variante estilo gnomAD',
+      hintCanonicalSpdi: 'SPDI canónico',
+      hintSplicingVariantSpdi: 'Variante de splicing en notación SPDI',
+      hintFrameshiftVariantHgvs: 'Variante de corrimiento del marco de lectura en notación HGVS',
+      hintXChromosomalSnvGnomad: 'SNV del cromosoma X en notación gnomAD',
+      hintInFrameInsertionHgvs: 'Inserción en marco en notación HGVS',
+      hintMitochondrialSnvSpdi: 'SNV mitocondrial en notación SPDI',
+      hintMitochondrialInsertionGnomad: 'Inserción mitocondrial en notación gnomAD',
+      hintDeletionChr17: 'Deleción en chr17',
+      hintDuplicationChrX: 'Duplicación en chrX',
+      hintIscnNotation: 'Notación ISCN',
+      hintShorterIscn: 'ISCN abreviado'
+    }
   },
   loginView: {
     tagline: 'REEV Explica y Evalúa Variantes',
@@ -467,24 +542,531 @@ const es: Record<string, unknown> = {
     logIn: 'Iniciar sesión',
     redirecting: 'Redirigiendo al proveedor externo...',
     loginSuccess: 'Inicio de sesión correcto, redirigiendo...',
-    loginFailed: 'No se pudo iniciar sesión, inténtalo de nuevo.',
+    loginFailed: 'No se pudo iniciar sesión, inténtalo de nuevo.'
   },
   notFound: {
     title: '404 - Página no encontrada',
     text: '¡Ups! La página que buscas no existe.',
-    goHome: 'Volver a la página de inicio',
+    goHome: 'Volver a la página de inicio'
   },
   verifyEmail: {
-    waiting: 'Esperando a que cargue la página...',
+    waiting: 'Esperando a que cargue la página...'
   },
   queryView: {
     backHome: 'Volver al inicio',
     resultsTitle: 'Resultados de búsqueda de genes',
     foundMultiple: 'Se encontró más de un gen para',
-    noResults: 'Sin resultados para la consulta "{q}". ¿Tienes un error tipográfico en tu descripción HGVS?',
+    noResults:
+      'Sin resultados para la consulta "{q}". ¿Tienes un error tipográfico en tu descripción HGVS?',
     invalidPos: 'Posición no válida en "{q}": {err}',
-    queryFailed: 'La consulta "{q}" falló: {err}',
+    queryFailed: 'La consulta "{q}" falló: {err}'
   },
+  acmgSeqvarDefs: {
+    PVS1: {
+      hint: 'Variante nula',
+      description:
+        'Variante nula (nonsense, desplazamiento del marco de lectura, sitios de splicing canónicos ±1 o 2, codón de iniciación, deleción de un exón o varios) en un gen donde la LOF es un mecanismo conocido de enfermedad. ¡Precaución! PVS1 entra en conflicto con PM4 y PP3. Usar como fuerte si no está sujeta a NMD pero >10% de la proteína está afectada.'
+    },
+    PS1: {
+      hint: 'Literatura: este intercambio de AA',
+      description:
+        'Mismo cambio de aminoácido que una variante patogénica previamente establecida, independientemente del cambio de nucleótido. PRECAUCIÓN: no aplicable para el mismo cambio de nucleótido; para el mismo cambio de nucleótido usar PS4.'
+    },
+    PS2: {
+      hint: 'De novo confirmado',
+      description:
+        'De novo (maternidad y paternidad confirmadas) en un paciente con la enfermedad y sin historia familiar'
+    },
+    PS3: {
+      hint: 'Respaldada por estudios funcionales',
+      description:
+        'Estudios funcionales bien establecidos in vitro o in vivo que respaldan un efecto dañino sobre el gen o el producto génico'
+    },
+    PS4: {
+      hint: 'Prevalencia en controles de la enfermedad',
+      description:
+        'La prevalencia de la variante en individuos afectados está significativamente aumentada comparada con la prevalencia en controles'
+    },
+    PM1: {
+      hint: 'Variante en hotspot (sentido erróneo)',
+      description:
+        'Situada en un hotspot mutacional y/o dominio funcional crítico y bien establecido (p. ej., sitio activo de una enzima) sin variación benigna'
+    },
+    PM2: {
+      hint: 'Rara; &lt; 1:20,000 en ExAC',
+      description:
+        'Ausente en controles (o a frecuencia extremadamente baja si es recesiva) en Exome Sequencing Project, 1000 Genomes Project o Exome Aggregation Consortium. Nueva recomendación: usar solo en nivel de apoyo.'
+    },
+    PM3: {
+      hint: 'AR: en trans con patogénica conocida',
+      description: 'Para trastornos recesivos, detectada en trans con una variante patogénica'
+    },
+    PM4: {
+      hint: 'Cambio de longitud de proteína',
+      description:
+        'La longitud de la proteína cambia como resultado de deleciones/insertiones en marco en una región no repetitiva o variantes stop-loss. No usar en combinación con PVS1 o PP3.'
+    },
+    PM5: {
+      hint: 'Literatura: intercambio de AA en la misma posición',
+      description:
+        'Cambio de sentido erróneo novel en un residuo de aminoácido donde antes se ha observado un cambio de sentido erróneo diferente determinado como patogénico'
+    },
+    PM6: {
+      hint: 'De novo asumido',
+      description: 'De novo asumido, pero sin confirmación de paternidad y maternidad'
+    },
+    PP1: {
+      hint: 'Cosegrega en la familia',
+      description:
+        'Cosegregación con la enfermedad en múltiples miembros familiares afectados en un gen conocido definitivamente como causante de la enfermedad'
+    },
+    PP2: {
+      hint: 'Pocas variantes de sentido erróneo en el gen',
+      description:
+        'Variante de sentido erróneo en un gen con una baja tasa de variación benigna de sentido erróneo y en el que las variantes de sentido erróneo son un mecanismo común de enfermedad'
+    },
+    PP3: {
+      hint: 'Patogénico predicho >= 2',
+      description:
+        'Múltiples líneas de evidencia computacional respaldan un efecto deletéreo sobre el gen o el producto génico (conservación, evolución, impacto en splicing, etc.). No usar en combinación con PVS1 o PM4.'
+    },
+    PP4: {
+      hint: 'Fenotipo/pedigree coincide con el gen',
+      description:
+        'El fenotipo del paciente o la historia familiar son altamente específicos para una enfermedad con una única etiología genética'
+    },
+    BA1: {
+      hint: 'Frecuencia alélica > 5%',
+      description:
+        'La frecuencia alélica es >5% en Exome Sequencing Project, 1000 Genomes Project o Exome Aggregation Consortium'
+    },
+    BS1: {
+      hint: 'Enfermedad: frecuencia alélica demasiado alta',
+      description: 'La frecuencia alélica es mayor de la esperada para el trastorno'
+    },
+    BS2: {
+      hint: 'Observada en individuo sano',
+      description:
+        'Observada en un individuo adulto sano para un trastorno recesivo (homocigoto), dominante (heterocigoto) o ligado al X (hemizigoto), con penetrancia completa esperada a una edad temprana'
+    },
+    BS3: {
+      hint: 'Estudios funcionales: benigno',
+      description:
+        'Estudios funcionales bien establecidos in vitro o in vivo muestran ningún efecto dañino sobre la función de la proteína o el splicing'
+    },
+    BS4: {
+      hint: 'Falta de segregación',
+      description: 'Falta de segregación en miembros afectados de una familia'
+    },
+    BP1: {
+      hint: 'Sentido erróneo en gen con truncantes',
+      description:
+        'Variante de sentido erróneo en un gen donde principalmente las variantes truncantes son conocidas como causantes de enfermedad'
+    },
+    BP2: {
+      hint: 'Otra variante es la causante',
+      description:
+        'Observada en trans con una variante patogénica para un gen/trastorno dominante de penetrancia completa u observada en cis con una variante patogénica en cualquier patrón de herencia'
+    },
+    BP3: {
+      hint: 'Indel en marco en repetición',
+      description: 'Deleciones/insertiones en marco en una región repetitiva sin función conocida'
+    },
+    BP4: {
+      hint: 'Predicción: benigno',
+      description:
+        'Múltiples líneas de evidencia computacional sugieren ningún impacto en el gen o el producto génico (conservación, evolución, impacto en splicing, etc.)'
+    },
+    BP5: {
+      hint: 'Gen diferente en otro caso',
+      description:
+        'Variante encontrada en un caso con una base molecular alternativa para la enfermedad'
+    },
+    BP7: {
+      hint: 'Silenciosa, sin splicing/conservación',
+      description:
+        'Variante sinónima (silenciosa) para la cual los algoritmos de predicción de splicing predicen ningún impacto en la secuencia consenso de splicing ni la creación de un nuevo sitio de splicing Y el nucleótido no está altamente conservado'
+    }
+  },
+  acmgCnvDefs: {
+    L1A: {
+      hint: 'Contenido de la pérdida de número de copia',
+      description:
+        'Contiene elementos codificantes de proteínas u otros elementos funcionalmente importantes conocidos.'
+    },
+    L1B: {
+      hint: '[Proporcionar una pista]',
+      description:
+        'NO contiene elementos codificantes de proteínas ni ningún elemento funcionalmente importante conocido.'
+    },
+    L2A: {
+      hint: 'Superposición con genes HI ESTABLECIDOS o regiones genómicas y consideración del motivo de la derivación',
+      description: 'Superposición completa de un gen HI establecido o región genómica.'
+    },
+    L2B: {
+      hint: 'Continuar evaluación',
+      description: 'Superposición parcial de una región genómica HI establecida.'
+    },
+    'L2C-1': {
+      hint: 'Rango: 0.45 - 1.0',
+      description:
+        "Superposición parcial con el extremo 5' de un gen HI establecido (el extremo 3' del gen no está involucrado) y la secuencia codificante está involucrada."
+    },
+    'L2C-2': {
+      hint: 'Rango: 0.45 - 1.0',
+      description:
+        "Superposición parcial con el extremo 5' de un gen HI establecido (el extremo 3' del gen no está involucrado) y solo está involucrada la 5' UTR."
+    },
+    'L2D-1': {
+      hint: 'Continuar evaluación',
+      description:
+        "Superposición parcial con el extremo 3' de un gen HI establecido (el extremo 5' del gen no está involucrado) y solo está involucrada la región no traducida 3'."
+    },
+    'L2D-2': {
+      hint: 'Rango: 0.45 - 0.9',
+      description:
+        "Superposición parcial con el extremo 3' de un gen HI establecido (el extremo 5' del gen no está involucrado) y solo está involucrado el último exón. Se han reportado otras variantes patogénicas establecidas en este exón."
+    },
+    'L2D-3': {
+      hint: 'Rango: 0.3 - 0.45',
+      description:
+        "Superposición parcial con el extremo 3' de un gen HI establecido (el extremo 5' del gen no está involucrado) y solo está involucrado el último exón. No se han reportado otras variantes patogénicas establecidas en este exón."
+    },
+    'L2D-4': {
+      hint: 'Rango: 0.45 - 1.0',
+      description:
+        "Superposición parcial con el extremo 3' de un gen HI establecido (el extremo 5' del gen no está involucrado) e incluye otros exones además del último exón. Se espera que ocurra decaimiento mediado por nonsense."
+    },
+    L2E: {
+      hint: 'Ver las especificaciones PVS1 del grupo de trabajo ClinGen SVI',
+      description:
+        'Ambos puntos de ruptura están dentro del mismo gen (CNV intragénica; variante de secuencia a nivel génico).'
+    },
+    L2F: {
+      hint: 'Superposición con genes benignos ESTABLECIDOS o regiones genómicas',
+      description: 'Completamente contenida dentro de una región de CNV benigna establecida.'
+    },
+    L2G: {
+      hint: 'Continuar evaluación',
+      description:
+        'Se superpone con una CNV benigna establecida, pero incluye material genómico adicional.'
+    },
+    L2H: {
+      hint: 'Predictores de insuficiencia haploide',
+      description: 'Dos o más predictores de HI sugieren que AL MENOS UN gen en el intervalo es HI.'
+    },
+    L3A: {
+      hint: 'Número de genes RefSeq codificantes de proteínas total o parcialmente incluidos en la pérdida de número de copia',
+      description: '0-24 genes.'
+    },
+    L3B: {
+      hint: '',
+      description: '25-34 genes.'
+    },
+    L3C: {
+      hint: '',
+      description: '35+ genes.'
+    },
+    L4A: {
+      hint: 'De novo confirmado: 0.45 puntos cada uno; de novo asumido: 0.30 puntos cada uno (rango: 0.15 a 0.45)',
+      description:
+        'El probando reportado tiene una deleción completa o una variante LOF dentro de un gen abarcado por la pérdida de número de copia observada O una pérdida de número de copia superpuesta similar en contenido genómico a la pérdida observada Y el fenotipo reportado es altamente específico y relativamente único del gen o región genómica.'
+    },
+    L4B: {
+      hint: 'De novo confirmado: 0.30 puntos cada uno; de novo asumido: 0.15 puntos cada uno (rango: 0 a 0.45)',
+      description:
+        'El probando reportado tiene una deleción completa o una variante LOF dentro de un gen abarcado por la pérdida de número de copia observada O una pérdida de número de copia superpuesta similar en contenido genómico a la pérdida observada Y el fenotipo reportado es consistente con el gen/región genómica, es altamente específico, pero no necesariamente único del gen/región genómica.'
+    },
+    L4C: {
+      hint: 'De novo confirmado: 0.15 puntos cada uno; de novo asumido: 0.10 puntos cada uno (rango: 0 a 0.30)',
+      description:
+        'El probando reportado tiene una deleción completa o una variante LOF dentro de un gen abarcado por la pérdida de número de copia observada O una pérdida de número de copia superpuesta similar en contenido genómico a la pérdida observada Y el fenotipo reportado es consistente con el gen/región genómica, pero no altamente específico y/o con alta heterogeneidad genética.'
+    },
+    L4D: {
+      hint: 'Evidencia de caso individual — fenotipo inconsistente (rango: 0 a -0.3)',
+      description:
+        'El probando reportado tiene una deleción completa o una variante LOF dentro de un gen abarcado por la pérdida de número de copia observada O una pérdida de número de copia superpuesta similar en contenido genómico a la pérdida observada Y el fenotipo reportado NO es consistente con lo esperado para el gen/región genómica o no es consistente en general.'
+    },
+    L4E: {
+      hint: 'Evidencia de caso individual — herencia desconocida (rango: 0 a 0.15)',
+      description:
+        'El probando reportado tiene un fenotipo altamente específico consistente con el gen/región genómica, pero la herencia de la variante es desconocida.'
+    },
+    L4F: {
+      hint: 'Evidencia de caso individual — segregación entre miembros familiares afectados de manera similar',
+      description: '3-4 segregaciones observadas.'
+    },
+    L4G: {
+      hint: '',
+      description: '5-6 segregaciones observadas.'
+    },
+    L4H: {
+      hint: '',
+      description: '7+ segregaciones observadas.'
+    },
+    L4I: {
+      hint: 'Evidencia de caso individual — no segregaciones: -0.45 puntos por familia (rango: 0 a -0.45)',
+      description:
+        'La variante NO se encuentra en otro individuo de la familia del probando AFECTADO con un fenotipo consistente, específico y bien definido (sin fenocopias conocidas).'
+    },
+    L4J: {
+      hint: '-0.30 puntos por familia (rango: 0 a -0.30)',
+      description:
+        'La variante SÍ se encuentra en otro individuo de la familia del probando NO AFECTADO con el fenotipo específico y bien definido observado en el probando.'
+    },
+    L4K: {
+      hint: '-0.15 puntos por familia (rango: 0 a -0.15)',
+      description:
+        'La variante SÍ se encuentra en otro individuo de la familia del probando NO AFECTADO con el fenotipo inespecífico observado en el probando'
+    },
+    L4L: {
+      hint: 'Evidencia caso-control y de población. 0.45 por estudio (rango: 0 a 0.45 por estudio)',
+      description:
+        'Aumento estadísticamente significativo entre las observaciones en casos (con fenotipo consistente, específico y bien definido) comparado con controles.'
+    },
+    L4M: {
+      hint: '0.30 por estudio (rango: 0 a 0.30 por estudio)',
+      description:
+        'Aumento estadísticamente significativo entre las observaciones en casos (sin fenotipo consistente, inespecífico O fenotipo desconocido) comparado con controles.'
+    },
+    L4N: {
+      hint: '-0.90 (por estudio) (rango: 0 a -0.90 por estudio)',
+      description:
+        'Ninguna diferencia estadísticamente significativa entre las observaciones en casos y controles.'
+    },
+    L4O: {
+      hint: '(rango: 0 a -1)',
+      description: 'Superposición con variación poblacional común.'
+    },
+    L5A: {
+      hint: 'La pérdida de número de copia observada es de novo. Usar las categorías de puntuación de novo de la sección 4 (4A-4D) para determinar la puntuación',
+      description:
+        'Usar la categoría apropiada de la sección de puntuación de novo en la sección 4.'
+    },
+    L5B: {
+      hint: 'La pérdida de número de copia observada es heredada. (rango: 0 a -0.45)',
+      description:
+        'Paciente con fenotipo específico y bien definido y sin historia familiar. La CNV se hereda de un progenitor aparentemente no afectado.'
+    },
+    L5C: {
+      hint: '(rango: 0 a -0.30)',
+      description:
+        'Paciente con fenotipo inespecífico y sin historia familiar. La CNV se hereda de un progenitor aparentemente no afectado.'
+    },
+    L5D: {
+      hint: 'Usar las categorías de puntuación de segregación de la sección 4 (4F-4H) para determinar la puntuación',
+      description:
+        'La CNV segrega con un fenotipo consistente observado en la familia del paciente.'
+    },
+    L5E: {
+      hint: 'Pérdida de número de copia observada — no segregaciones. Usar las categorías de puntuación de no segregación de la sección 4 (4I-4K) para determinar la puntuación',
+      description: 'Usar la categoría apropiada de la sección de no segregación en la sección 4.'
+    },
+    L5F: {
+      hint: 'Otro',
+      description: 'La información de herencia no está disponible o no es informativa.'
+    },
+    L5G: {
+      hint: '(rango: 0 a 0.15)',
+      description:
+        'La información de herencia no está disponible o no es informativa. El fenotipo del paciente es inespecífico, pero consistente con lo descrito en casos similares.'
+    },
+    L5H: {
+      hint: '(rango: 0 a 0.30)',
+      description:
+        'La información de herencia no está disponible o no es informativa. El fenotipo del paciente es altamente específico y consistente con lo descrito en casos similares.'
+    },
+    G1A: {
+      hint: 'Contenido de la ganancia de número de copia (continuar evaluación)',
+      description:
+        'Contiene elementos codificantes de proteínas u otros elementos funcionalmente importantes conocidos.'
+    },
+    G1B: {
+      hint: '',
+      description:
+        'NO contiene elementos codificantes de proteínas ni ningún elemento funcionalmente importante conocido.'
+    },
+    G2A: {
+      hint: 'Superposición con genes TS ESTABLECIDOS o regiones genómicas',
+      description:
+        'Superposición completa; el gen TS o la región crítica mínima está completamente contenida dentro de la ganancia de número de copia observada.'
+    },
+    G2B: {
+      hint: 'Continuar evaluación',
+      description:
+        'Superposición parcial de una región TS establecida • La CNV observada NO contiene el gen causante conocido o la región crítica para esta región genómica TS establecida O • No está claro si el gen causante conocido o la región crítica está afectado O • No se ha establecido un gen causante o región crítica específico para esta región genómica TS.'
+    },
+    G2C: {
+      hint: 'Superposición con genes de ganancia de número de copia benigna ESTABLECIDA o regiones genómicas',
+      description:
+        'Idéntica en contenido génico a la ganancia de número de copia benigna establecida.'
+    },
+    G2D: {
+      hint: '',
+      description:
+        'Menor que la ganancia de número de copia benigna establecida, el/los punto(s) de ruptura no interrumpen genes codificantes de proteínas.'
+    },
+    G2E: {
+      hint: 'Continuar evaluación',
+      description:
+        'Menor que la ganancia de número de copia benigna establecida, el/los punto(s) de ruptura potencialmente interrumpen un gen codificante de proteínas.'
+    },
+    G2F: {
+      hint: '(rango: 0 a -1)',
+      description:
+        'Mayor que la ganancia de número de copia benigna conocida, no incluye genes codificantes de proteínas adicionales.'
+    },
+    G2G: {
+      hint: 'Continuar evaluación',
+      description:
+        'Se superpone con una ganancia de número de copia benigna pero incluye material genómico adicional.'
+    },
+    G2H: {
+      hint: 'Superposición con gen(s) HI ESTABLECIDO(s). Continuar evaluación',
+      description:
+        'Gen HI completamente contenido dentro de la ganancia de número de copia observada.'
+    },
+    G2I: {
+      hint: 'Punto(s) de ruptura dentro de genes HI ESTABLECIDOS. Ver las especificaciones PVS1 del grupo de trabajo ClinGen SVI • PVS1 = 0.90 (Rango: 0.45 a 0.90) • PVS1_Fuerte = 0.45 (Rango: 0.30 a 0.90) • N/A = 0 (Continuar evaluación)',
+      description:
+        'Ambos puntos de ruptura están dentro del mismo gen (variante de secuencia a nivel génico, posiblemente resultante en pérdida de función [LOF]).'
+    },
+    G2J: {
+      hint: 'Continuar evaluación',
+      description:
+        'Un punto de ruptura está dentro de un gen HI establecido, el fenotipo del paciente es inconsistente con lo esperado para la LOF de ese gen O desconocido.'
+    },
+    G2K: {
+      hint: '',
+      description:
+        'Un punto de ruptura está dentro de un gen HI establecido, el fenotipo del paciente es altamente específico y consistente con lo esperado para la LOF de ese gen.'
+    },
+    G2L: {
+      hint: 'Puntos de ruptura dentro de otro(s) gen(s). Continuar evaluación',
+      description:
+        'Uno o ambos puntos de ruptura están dentro de gen(s) sin significancia clínica establecida.'
+    },
+    G3A: {
+      hint: 'Número de genes RefSeq codificantes de proteínas total o parcialmente incluidos en la ganancia de número de copia',
+      description: '0-34 genes.'
+    },
+    G3B: {
+      hint: '',
+      description: '35-49 genes.'
+    },
+    G3C: {
+      hint: '',
+      description: '50+ genes.'
+    },
+    G4A: {
+      hint: 'De novo confirmado: 0.45 puntos cada uno, de novo asumido: 0.30 puntos cada uno (rango: 0.15 a 0.45)',
+      description:
+        'El probando reportado tiene una duplicación completa de uno o más genes dentro de la ganancia de número de copia observada O una ganancia de número de copia superpuesta similar en contenido genómico a la ganancia observada Y el fenotipo reportado es altamente específico y relativamente único del gen o región genómica.'
+    },
+    G4B: {
+      hint: 'De novo confirmado: 0.30 puntos cada uno, de novo asumido: 0.15 puntos cada uno (rango: 0 a 0.45)',
+      description:
+        'El probando reportado tiene una duplicación completa de uno o más genes dentro de la ganancia de número de copia observada O una ganancia de número de copia superpuesta similar en contenido genómico a la ganancia observada Y el fenotipo reportado es consistente con el gen/región genómica, es altamente específico, pero no necesariamente único del gen/región genómica.'
+    },
+    G4C: {
+      hint: 'De novo confirmado: 0.15 puntos cada uno, de novo asumido: 0.10 puntos cada uno (rango: 0 a 0.30)',
+      description:
+        'El probando reportado tiene una duplicación completa de uno o más genes dentro de la ganancia de número de copia observada O una ganancia de número de copia superpuesta similar en contenido genómico a la ganancia observada Y el fenotipo reportado es consistente con el gen/región genómica, pero no altamente específico y/o con alta heterogeneidad genética.'
+    },
+    G4D: {
+      hint: 'Evidencia de caso individual — fenotipo inconsistente. 0 puntos cada uno (rango: 0 a -0.30)',
+      description:
+        'El probando reportado tiene una duplicación completa de uno o más genes dentro de la ganancia de número de copia observada O una ganancia de número de copia superpuesta similar en contenido genómico a la ganancia observada Y el fenotipo reportado NO es consistente con el gen/región genómica o no es consistente en general.'
+    },
+    G4E: {
+      hint: 'Evidencia de caso individual — herencia desconocida. 0.10 puntos cada uno (rango: 0 a 0.15)',
+      description:
+        'El probando reportado tiene un fenotipo altamente específico consistente con el gen/región genómica, pero la herencia de la variante es desconocida.'
+    },
+    G4F: {
+      hint: 'Evidencia de caso individual — segregación entre miembros familiares afectados de manera similar',
+      description: '3-4 segregaciones observadas.'
+    },
+    G4G: {
+      hint: 'Ninguno',
+      description: '5-6 segregaciones observadas.'
+    },
+    G4H: {
+      hint: 'Ninguno',
+      description: '7+ segregaciones observadas.'
+    },
+    G4I: {
+      hint: 'Evidencia de caso individual — no segregaciones. -0.45 puntos por familia (rango: 0 a -0.45)',
+      description:
+        'La variante NO se encuentra en otro individuo de la familia del probando AFECTADO con un fenotipo consistente, específico y bien definido (sin fenocopias conocidas).'
+    },
+    G4J: {
+      hint: '-0.30 puntos por familia (rango: 0 a -0.30)',
+      description:
+        'La variante SÍ se encuentra en otro individuo de la familia del probando NO AFECTADO con el fenotipo específico y bien definido observado en el probando.'
+    },
+    G4K: {
+      hint: '-0.15 puntos por familia (rango: 0 a -0.15)',
+      description:
+        'La variante SÍ se encuentra en otro individuo de la familia del probando NO AFECTADO con el fenotipo inespecífico observado en el probando.'
+    },
+    G4L: {
+      hint: 'Evidencia caso-control y de población. 0.45 por estudio (rango: 0 a 0.45 por estudio)',
+      description:
+        'Aumento estadísticamente significativo entre las observaciones en casos (con fenotipo consistente, específico y bien definido) comparado con controles.'
+    },
+    G4M: {
+      hint: '0.30 por estudio (rango: 0 a 0.30 por estudio)',
+      description:
+        'Aumento estadísticamente significativo entre las observaciones en casos (con fenotipo consistente, inespecífico o fenotipo desconocido) comparado con controles.'
+    },
+    G4N: {
+      hint: '-0.90 (por estudio) (rango: 0 a -0.90 por estudio)',
+      description:
+        'Ninguna diferencia estadísticamente significativa entre las observaciones en casos y controles.'
+    },
+    G4O: {
+      hint: '(rango: 0 a -1)',
+      description: 'Superposición con variación poblacional común.'
+    },
+    G5A: {
+      hint: 'La ganancia de número de copia observada es de novo. Usar las categorías de puntuación de novo de la sección 4 (4A-4D) para determinar la puntuación',
+      description:
+        'Usar la categoría apropiada de la sección de puntuación de novo en la sección 4.'
+    },
+    G5B: {
+      hint: 'La ganancia de número de copia observada es heredada. (rango: 0 a -0.45)',
+      description:
+        'Paciente con un fenotipo específico y bien definido y sin historia familiar. La ganancia de número de copia se hereda de un progenitor aparentemente no afectado.'
+    },
+    G5C: {
+      hint: '(rango: 0 a -0.30)',
+      description:
+        'Paciente con fenotipo inespecífico y sin historia familiar. La ganancia de número de copia se hereda de un progenitor aparentemente no afectado.'
+    },
+    G5D: {
+      hint: 'Usar las categorías de puntuación de segregación de la sección 4 (4F-4H) para determinar la puntuación',
+      description: 'La CNV segrega con fenotipo consistente observado en la familia del paciente.'
+    },
+    G5E: {
+      hint: 'Ganancia de número de copia observada — no segregaciones. Usar las categorías de puntuación de no segregación de la sección 4 (4I-4K) para determinar la puntuación',
+      description: 'Usar la categoría apropiada de la sección de no segregación en la sección 4.'
+    },
+    G5F: {
+      hint: 'Ninguno',
+      description: 'La información de herencia no está disponible o no es informativa.'
+    },
+    G5G: {
+      hint: '(rango: 0 a 0.15)',
+      description:
+        'La información de herencia no está disponible o no es informativa. El fenotipo del paciente es inespecífico, pero consistente con lo descrito en casos similares.'
+    },
+    G5H: {
+      hint: '(rango: 0 a 0.30)',
+      description:
+        'La información de herencia no está disponible o no es informativa. El fenotipo del paciente es altamente específico y consistente con lo descrito en casos similares.'
+    }
+  }
 }
 
 export default es

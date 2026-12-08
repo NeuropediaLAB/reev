@@ -14,6 +14,8 @@ import StaticView from '@/views/StaticView/StaticView.vue'
 import StrucvarDetailsView from '@/views/StrucvarDetailsView/StrucvarDetailsView.vue'
 import VerifyEmailView from '@/views/VerifyEmailView/VerifyEmailView.vue'
 
+import i18n from '../i18n'
+
 const routes = [
   {
     path: '/',
@@ -93,14 +95,13 @@ const router = createRouter({
   routes
 })
 
-import i18n from '../i18n'
-
 /** The default page title (localized). */
 const DEFAULT_TITLE_KEY = 'app.title'
 
 function resolveTitle(metaTitle?: string): string {
   if (metaTitle) return metaTitle
-  return i18n.global.t(DEFAULT_TITLE_KEY) as string
+  // Narrow `i18n.global` to dodge vue-i18n's deeply-conditional `t` generics (TS2589).
+  return (i18n.global as unknown as { t: (key: string) => string }).t(DEFAULT_TITLE_KEY)
 }
 
 router.afterEach((to) => {

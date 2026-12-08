@@ -95,10 +95,10 @@ const mainBackgroundColor = computed(() => {
               <v-card-text class="px-1">
                 <div v-for="(section, idx) in EXAMPLES" :key="section.title">
                   <div class="text-overline" :class="{ 'mt-0': idx === 0, 'mt-3': idx !== 0 }">
-                    {{ section.title }}
+                    {{ $t(section.title) }}
                   </div>
                   <div v-if="section.text">
-                    {{ section.text }}
+                    {{ $t(section.text) }}
                   </div>
                   <div class="mt-2">
                     <template
@@ -111,8 +111,8 @@ const mainBackgroundColor = computed(() => {
                       >
                         <v-icon class="pr-2">mdi-arrow-right-circle-outline</v-icon>
                         <span style="text-wrap: wrap !important">{{ example.query }}</span>
-                        <span v-if="example.hint" class="d-none d-md-inline"
-                          >({{ example.hint }})</span
+                        <span v-if="example.hintKey || example.hint" class="d-none d-md-inline"
+                          >({{ example.hintKey ? $t(example.hintKey) : example.hint }})</span
                         >
                       </router-link>
                     </template>

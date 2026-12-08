@@ -6,7 +6,7 @@
 const en: Record<string, unknown> = {
   app: {
     title: 'neuropediaLAB-REEV Explains and Evaluates Variants',
-    loading: 'Loading neuropediaLAB-REEV...',
+    loading: 'Loading neuropediaLAB-REEV...'
   },
   common: {
     close: 'Close',
@@ -21,10 +21,10 @@ const en: Record<string, unknown> = {
     noData: 'No data available',
     hide: 'Hide',
     show: 'Show',
-    goHome: 'Back to home',
+    goHome: 'Back to home'
   },
   language: {
-    switch: 'Language',
+    switch: 'Language'
   },
   nav: {
     home: 'Home',
@@ -37,20 +37,20 @@ const en: Record<string, unknown> = {
     docs: 'Quickstart',
     logout: 'Sign out',
     login: 'Sign in',
-    profile: 'Profile',
+    profile: 'Profile'
   },
   searchBar: {
     placeholder: 'Search for variant or gene',
-    go: 'Go',
+    go: 'Go'
   },
   bookmarkListItem: {
     loginHint: 'Bookmarks available after login',
-    bookmark: 'Bookmark',
+    bookmark: 'Bookmark'
   },
   caseInfo: {
     title: 'Case Information',
     intro:
-      "You can store information about your current case here. The HPO terms will be used to prioritize genes using the CADA algorithm. On the right, you will see all known disease genes ranked by their CADA score. Also, you will see the rank in the details section of each gene.",
+      'You can store information about your current case here. The HPO terms will be used to prioritize genes using the CADA algorithm. On the right, you will see all known disease genes ranked by their CADA score. Also, you will see the rank in the details section of each gene.',
     localStorageHint:
       'As you are not logged in, we will store the case information in the local browser storage.',
     pseudonym: 'Pseudonym',
@@ -70,14 +70,14 @@ const en: Record<string, unknown> = {
     deleteCase: 'Delete Case info',
     cadaRankingTitle: 'Cada-prio gene ranking for current HPO:',
     cadaRankingHint:
-      'Gene ranking results will appear once you have selected at least one HPO term.',
+      'Gene ranking results will appear once you have selected at least one HPO term.'
   },
   cadaRanking: {
     title: 'Gene-to-Phenotype Rank',
     noHpo: 'No Case HPO terms',
     noRank: 'No Rank Computed',
     outOf: 'out of {count} genes',
-    cadaScore: 'CADA score:',
+    cadaScore: 'CADA score:'
   },
   clinvarSub: {
     title: 'ClinVar Submission',
@@ -89,8 +89,7 @@ const en: Record<string, unknown> = {
     noOrgs: 'You have not yet registered any submitting organizations.',
     noOrgsHint:
       'Please register at least one submitting organization with the ClinVar API key in the profile before submitting variants to ClinVar.',
-    noSubmissions:
-      'No submissions for this variant yet. Do you want to create one?',
+    noSubmissions: 'No submissions for this variant yet. Do you want to create one?',
     createSubmission: 'Create Submission',
     stepPrepare: 'Prepare',
     stepDataEntry: 'Enter Data',
@@ -136,8 +135,7 @@ const en: Record<string, unknown> = {
     reason: 'Reason',
     na: 'N/A',
     submitDeletion: 'Submit Deletion Request',
-    createUpdateIntro:
-      'Please confirm to request ClinVar to',
+    createUpdateIntro: 'Please confirm to request ClinVar to',
     createOrUpdate: 'your submission with the following data.',
     originalSubmitterNote:
       'Note that the selected submitting organisation and associated ClinVar API key must be the submitter of the original submission.',
@@ -157,8 +155,9 @@ const en: Record<string, unknown> = {
     scvRequiredMsg: 'Must be provided if you say you have a SCV',
     invalidScvMsg: 'Must be a valid SCV',
     invalidDateMsg: 'Must be a valid date',
-    submitSaved: 'Your submission request has been saved on our server and will be processed shortly.',
-    somethingWentWrong: 'Something went wrong: {err}',
+    submitSaved:
+      'Your submission request has been saved on our server and will be processed shortly.',
+    somethingWentWrong: 'Something went wrong: {err}'
   },
   clinvarThreadList: {
     headerVariant: 'Variant',
@@ -181,24 +180,24 @@ const en: Record<string, unknown> = {
     request: 'Request',
     payload: 'Payload',
     response: 'Response',
-    na: 'N/A',
+    na: 'N/A'
   },
   cnvCriteria: {
     evidence: 'Evidence',
     description: 'Description',
     suggestedPoints: 'Suggested points',
     maxScore: 'Max score',
-    conflicting: 'Conflicting evidence:',
+    conflicting: 'Conflicting evidence:'
   },
   strucvarAutoAcmgChips: {
     title: 'Auto-ACMG (SV): ',
-    none: 'No applicable criteria',
+    none: 'No applicable criteria'
   },
   seqvarClinsigSummary: {
     predictionTitle: 'Semi-Automated ACMG Pathogenicity Prediction',
     clear: 'Clear',
     resetInterVar: 'Reset to InterVar',
-    documentation: 'Documentation',
+    documentation: 'Documentation'
   },
   seqvarClinsig: {
     title: 'Clinical Significance',
@@ -225,13 +224,13 @@ const en: Record<string, unknown> = {
     criteria: 'Criteria',
     description: 'Description',
     error: 'Ooops, there was an error: {err}',
-    wInterVar: 'wInterVar',
+    wInterVar: 'wInterVar'
   },
   strucvarClinsigSummary: {
     predictionTitle: 'Semi-Automated ACMG Pathogenicity Prediction',
     withScore: 'with score: {score}',
     resetAuto: 'Reset to Auto',
-    documentation: 'Documentation',
+    documentation: 'Documentation'
   },
   strucvarClinsig: {
     title: 'Clinical Significance',
@@ -240,7 +239,7 @@ const en: Record<string, unknown> = {
     followsAcmg2020: 'which follows the ACMG 2020 criteria',
     error: 'Ooops, there was an error: {err}',
     wAutoCnv: 'wAutoCNV',
-    conflictsDocumentation: 'conflicts documentation',
+    conflictsDocumentation: 'conflicts documentation'
   },
   profileInfo: {
     title: 'Profile Information',
@@ -262,17 +261,17 @@ const en: Record<string, unknown> = {
     orcidConnected: 'Your OrcID has been connected successfully.',
     orcidNotConnected: 'No OrcID connected yet. Click here to connect your OrcID.',
     lsriConnected: 'Your LifeScience RI Account has been connected successfully.',
-    lsriNotConnected: 'LifeScience RI not connected yet. Click here to connect.',
+    lsriNotConnected: 'LifeScience RI not connected yet. Click here to connect.'
   },
   profileBookmarks: {
     title: 'Your bookmarks',
-    empty: 'You have no bookmarks yet.',
+    empty: 'You have no bookmarks yet.'
   },
   profileCase: {
     selectDiseases: 'Select one or more diseases',
     selectHpo: 'Select one or more HPO terms',
     errorLoading: 'Error loading data.',
-    initialState: 'Initial State',
+    initialState: 'Initial State'
   },
   profileOrgs: {
     title: 'ClinVar Organisations',
@@ -285,28 +284,28 @@ const en: Record<string, unknown> = {
     edit: 'Edit',
     reallyDelete: 'Really delete? This action cannot be reverted!',
     yesDelete: 'Yes, Delete',
-    noCancel: 'No, Cancel',
+    noCancel: 'No, Cancel'
   },
   profileSeqvarAcmg: {
     title: 'ACMG Sequence Variant Interpretation',
     noRatings: 'No ACMG ratings available.',
     variantName: 'Variant Name',
-    activeCriteria: 'Active Criteria',
+    activeCriteria: 'Active Criteria'
   },
   profileTestEmail: {
     title: 'Send test Email',
     emailRecipient: 'Email Recipient',
-    send: 'Send Test Email',
+    send: 'Send Test Email'
   },
   profileStrucvarAcmg: {
     title: 'ACMG Structure Variant Interpretation',
-    comingSoon: 'ACMG Structure Variant Interpretations coming soon.',
+    comingSoon: 'ACMG Structure Variant Interpretations coming soon.'
   },
   profileSubmissionActivity: {
     title: 'ClinVar Submission Activity',
     subtitle: 'Your ClinVar Submission Activity',
     intro:
-      'Below, you can view all of your submission activity. You can create new activity from the sequence and structural variant details pages.',
+      'Below, you can view all of your submission activity. You can create new activity from the sequence and structural variant details pages.'
   },
   acmgDocs: {
     title: 'ACMG Rating Criteria',
@@ -320,7 +319,7 @@ const en: Record<string, unknown> = {
     defaultScore: 'Default Score',
     minScore: 'Min Score',
     maxScore: 'Max Score',
-    conflictingEvidence: 'Conflicting Evidence',
+    conflictingEvidence: 'Conflicting Evidence'
   },
   geneDetail: {
     gene: 'Gene',
@@ -329,7 +328,7 @@ const en: Record<string, unknown> = {
     conditions: 'Conditions',
     expression: 'Expression',
     clinvar: 'ClinVar',
-    literature: 'Literature',
+    literature: 'Literature'
   },
   profileView: {
     subheaderProfile: 'PROFILE',
@@ -343,7 +342,58 @@ const en: Record<string, unknown> = {
     orgsKeys: 'Orgs / Keys',
     submissionActivity: 'Submission Activity',
     testEmail: 'Test Email',
-    notLoggedIn: 'You are not logged in',
+    notLoggedIn: 'You are not logged in'
+  },
+  caseArchiveCard: {
+    summary: {
+      variants: '{count} variants',
+      followed: '{count} followed',
+      unreadAlerts: '{count} unread alerts',
+      lastRun: 'last run: {date} ({changed} changed)'
+    },
+    importBookmarks: 'Import bookmarks',
+    reanalyzeCase: 'Re-analyse case',
+    dataVersions: 'Data versions',
+    hgvs: {
+      label: 'Variant by HGVS (transcript:c., p. optional)',
+      build: 'Assembly',
+      gene: 'Gene (optional)',
+      follow: 'Follow'
+    },
+    alerts: {
+      title: 'Classification changes',
+      markRead: 'Mark as read'
+    },
+    table: {
+      label: 'Label',
+      latestAcmg: 'Latest ACMG',
+      lastAnalysed: 'Last analysed',
+      followed: 'Followed'
+    },
+    history: {
+      title: 'ACMG history',
+      conflicting: 'conflicting',
+      empty: 'No classification history yet.'
+    },
+    emptyState:
+      'No variants followed yet. Use "Import bookmarks" to add the variants you bookmarked, or follow a variant from its detail page.',
+    loading: 'Loading case archive…',
+    importDialog: {
+      body: 'Import all bookmarked sequence variants of this user into the case archive. Existing followed variants are never duplicated; with "overwrite", variants already followed but currently unfollowed are re-enabled.',
+      import: 'Import',
+      importOverwrite: 'Import + overwrite'
+    },
+    dataVersionsDialog: {
+      title: 'Reference data versions',
+      source: 'Source',
+      version: 'Version',
+      firstSeen: 'First seen',
+      empty: 'No data versions recorded yet.'
+    },
+    error: {
+      unknown: 'Unknown error',
+      noCaseInfo: 'No case information available.'
+    }
   },
   seqvarDetails: {
     jumpIgv: 'Jump in Local IGV',
@@ -358,22 +408,22 @@ const en: Record<string, unknown> = {
     frequencies: 'Frequencies',
     tools: 'Tools',
     beaconNetwork: 'Beacon Network',
-    variantValidator: 'VariantValidator',
+    variantValidator: 'VariantValidator'
   },
   strucvarDetails: {
     list: 'List',
     genomeBrowser: 'Genome Browser',
-    invalidStrucvar: 'Invalid structural variant description "{desc}": {err}',
+    invalidStrucvar: 'Invalid structural variant description "{desc}": {err}'
   },
   header: {
     caseInfo: 'Case Info',
-    themeToggle: 'Toggle between dark and light theme.',
+    themeToggle: 'Toggle between dark and light theme.'
   },
   footer: {
     developedBy: 'Developed by BIH CUBI. For support and feedback, please contact',
     nameAndVersion: 'neuropediaLAB-REEV Explains and Evaluates Variants',
     termsOfUse: 'Terms of use',
-    privacyPolicy: 'Privacy policy',
+    privacyPolicy: 'Privacy policy'
   },
   terms: {
     title: 'Terms of Use',
@@ -399,19 +449,19 @@ const en: Record<string, unknown> = {
     publicText:
       'However, some information is public, such as "public comments". Such publically accessible information is governed by the following terms.',
     ccIntro: 'All publicly accessible user contributions are licensed under',
-    ccLicense: 'Creative Commons Attribution-ShareAlike 4.0 license',
+    ccLicense: 'Creative Commons Attribution-ShareAlike 4.0 license'
   },
   contact: {
     title: 'Contact Us',
     intro:
       "We'd love to hear from you! Feel free to reach out to us through any of the following channels:",
     github: 'GitHub',
-    email: 'Email',
+    email: 'Email'
   },
   privacy: {
     title: 'Privacy Policy',
     see: 'See',
-    bihPolicy: 'privacy policy of the Berlin Institute of Health',
+    bihPolicy: 'privacy policy of the Berlin Institute of Health'
   },
   about: {
     title: 'About neuropediaLAB-REEV',
@@ -431,7 +481,7 @@ const en: Record<string, unknown> = {
       'Overall, neuropediaLAB-REEV takes a meticulous and transparent approach to both sequence and CNV variants. The platform uses comprehensive data sources and adheres to established criteria, keeping it a valuable tool for researchers and clinicians in rare disease genetics.',
     docsIntro: 'For more detailed information, please visit our',
     docs: 'documentation',
-    acknowledgements: 'Acknowledgements:',
+    acknowledgements: 'Acknowledgements:'
   },
   home: {
     tagline: 'neuropediaLAB-REEV evaluates and explains variants.',
@@ -447,6 +497,29 @@ const en: Record<string, unknown> = {
     githubLabel: 'GitHub',
     queryTitle: 'Enter variant/gene to query for',
     examplesTitle: 'Need some inspiration?',
+    examples: {
+      genes: 'Genes',
+      genesText: 'Search by HGNC symbol or NCBI / ENSEMBL / HGNC ID',
+      sequenceVariants: 'Sequence Variants',
+      sequenceVariantsText: 'Provide variants in HGVS notation, gnomAD, or SPDI-style',
+      structuralVariants: 'Structural Variants',
+      structuralVariantsText: 'You can provide variants in the formats below',
+      hintHgvsTranscriptSnv: 'HGVS transcript SNV',
+      hintHgvsTranscriptDeletion: 'HGVS transcript deletion',
+      hintHgvsGenomicSnv: 'HGVS genomic SNV',
+      hintGnomadStyleVariant: 'gnomAD style variant',
+      hintCanonicalSpdi: 'Canonical SPDI',
+      hintSplicingVariantSpdi: 'splicing variant in SPDI notation',
+      hintFrameshiftVariantHgvs: 'frameshift variant in HGVS notation',
+      hintXChromosomalSnvGnomad: 'X-chromosomal SNV in gnomAD notation',
+      hintInFrameInsertionHgvs: 'in-frame insertion in HGVS notation',
+      hintMitochondrialSnvSpdi: 'mitochondrial SNV in SPDI notation',
+      hintMitochondrialInsertionGnomad: 'mitochondrial insertion in gnomAD notation',
+      hintDeletionChr17: 'Deletion on chr17',
+      hintDuplicationChrX: 'Duplication on chrX',
+      hintIscnNotation: 'ISCN notation',
+      hintShorterIscn: 'Shorter ISCN'
+    }
   },
   loginView: {
     tagline: 'REEV Explains and Evaluates Variants',
@@ -469,15 +542,15 @@ const en: Record<string, unknown> = {
     logIn: 'Log In',
     redirecting: 'Redirecting to external provider....',
     loginSuccess: 'Login successful, redirecting....',
-    loginFailed: 'Login failed, please try again.',
+    loginFailed: 'Login failed, please try again.'
   },
   notFound: {
     title: '404 - Page Not Found',
     text: 'Oops! The page you are looking for does not exist.',
-    goHome: 'Go back to the home page',
+    goHome: 'Go back to the home page'
   },
   verifyEmail: {
-    waiting: 'Waiting for page load...',
+    waiting: 'Waiting for page load...'
   },
   queryView: {
     backHome: 'Back to home',
@@ -485,8 +558,503 @@ const en: Record<string, unknown> = {
     foundMultiple: 'Found more than one gene for',
     noResults: 'No results for query "{q}". Do you have a typo in your HGVS description?',
     invalidPos: 'Invalid position in "{q}": {err}',
-    queryFailed: 'Query for "{q}" failed: {err}',
+    queryFailed: 'Query for "{q}" failed: {err}'
   },
+  acmgSeqvarDefs: {
+    PVS1: {
+      hint: 'Very strong evidence of pathogenicity',
+      description:
+        'Null variant (nonsense, frameshift, canonical ±1 or 2 splice sites, initiation codon, single or multi-exon deletion) in a gene where LOF is a known mechanism of disease. Caution! PVS1 confronts with PM4 and PP3! Use as strong if not subject to NMD but >10% of the protein are affected.'
+    },
+    PS1: {
+      hint: 'same amino acid change',
+      description:
+        'Same amino acid change as a previously established pathogenic variant regardless of nucleotide change. CAVE not applicable for same nucleotide change, for same nucleotide change use PS4.'
+    },
+    PS2: {
+      hint: 'de novo (both maternity and paternity confirmed)',
+      description:
+        'De novo (both maternity and paternity confirmed) in a patient with the disease and no family history.'
+    },
+    PS3: {
+      hint: 'well-established in vitro or in vivo functional studies',
+      description:
+        'Well-established in vitro or in vivo functional studies supportive of a damaging effect on the gene or gene product.'
+    },
+    PS4: {
+      hint: 'prevalence in disease controls',
+      description:
+        'The prevalence of the variant in affected individuals is significantly increased compared with the prevalence in controls.'
+    },
+    PM1: {
+      hint: 'variant in hotspot (missense)',
+      description:
+        'Located in a mutational hot spot and/or critical and well-established functional domain (e.g., active site of an enzyme) without benign variation.'
+    },
+    PM2: {
+      hint: 'absent from controls (or at extremely low frequency if recessive)',
+      description:
+        'Absent from controls (or at extremely low frequency if recessive) in Exome Sequencing Project, 1000 Genomes Project, or Exome Aggregation Consortium. New recommendation: use on supporting only.'
+    },
+    PM3: {
+      hint: 'AR: trans with known pathogenic',
+      description: 'For recessive disorders, detected in trans with a pathogenic variant.'
+    },
+    PM4: {
+      hint: 'protein length change',
+      description:
+        'Protein length changes as a result of in-frame deletions/insertions in a nonrepeat region or stop-loss variants. Do not use in combination with PVS1 or PP3.'
+    },
+    PM5: {
+      hint: 'literature: AA exchange same pos',
+      description:
+        'Novel missense change at an amino acid residue where a different missense change determined to be pathogenic has been seen before.'
+    },
+    PM6: {
+      hint: 'assumed de novo',
+      description: 'Assumed de novo, but without confirmation of paternity and maternity.'
+    },
+    PP1: {
+      hint: 'cosegregates in family',
+      description:
+        'Cosegregation with disease in multiple affected family members in a gene definitively known to cause the disease.'
+    },
+    PP2: {
+      hint: 'few missense in gene',
+      description:
+        'Missense variant in a gene that has a low rate of benign missense variation and in which missense variants are a common mechanism of disease.'
+    },
+    PP3: {
+      hint: 'predicted pathogenic',
+      description:
+        'Multiple lines of computational evidence support a deleterious effect on the gene or gene product (conservation, evolutionary, splicing impact, etc.). Do not use in combination with PVS1 or PM4.'
+    },
+    PP4: {
+      hint: 'phenotype/pedigree match gene',
+      description:
+        "Patient's phenotype or family history is highly specific for a disease with a single genetic etiology."
+    },
+    BA1: {
+      hint: 'AF > 5% in ExAC, 1000G, or ESP',
+      description:
+        'Allele frequency is >5% in Exome Sequencing Project, 1000 Genomes Project, or Exome Aggregation Consortium'
+    },
+    BS1: {
+      hint: 'disease: allele freq. too high',
+      description: 'Allele frequency is greater than expected for disorder'
+    },
+    BS2: {
+      hint: 'observed in healthy individual',
+      description:
+        'Observed in a healthy adult individual for a recessive (homozygous), dominant (heterozygous), or X-linked (hemizygous) disorder, with full penetrance expected at an early age'
+    },
+    BS3: {
+      hint: 'functional studies: benign',
+      description:
+        'Well-established in vitro or in vivo functional studies show no damaging effect on protein function or splicing'
+    },
+    BS4: {
+      hint: 'lack of segregation',
+      description: 'Lack of segregation in affected members of a family'
+    },
+    BP1: {
+      hint: 'missense in gene with truncating',
+      description:
+        'Missense variant in a gene for which primarily truncating variants are known to cause disease'
+    },
+    BP2: {
+      hint: 'other variant is causative',
+      description:
+        'Observed in trans with a pathogenic variant for a fully penetrant dominant gene/disorder or observed in cis with a pathogenic variant in any inheritance pattern'
+    },
+    BP3: {
+      hint: 'in-frame indel',
+      description: 'In-frame deletions/insertions in a repetitive region without a known function'
+    },
+    BP4: {
+      hint: 'prediction: benign',
+      description:
+        'Multiple lines of computational evidence suggest no impact on gene or gene product (conservation, evolutionary,splicing impact, etc.)'
+    },
+    BP5: {
+      hint: 'different gene in other case',
+      description: 'Variant found in a case with an alternate molecular basis for disease'
+    },
+    BP7: {
+      hint: 'silent, no splicing/conservation',
+      description:
+        'A synonymous (silent) variant for which splicing prediction algorithms predict no impact to the splice consensus sequence nor the creation of a new splice site AND the nucleotide is not highly conserved'
+    }
+  },
+  acmgCnvDefs: {
+    L1A: {
+      hint: 'Copy number loss content',
+      description: 'Contains protein-coding or other known functionally important elements.'
+    },
+    L1B: {
+      hint: '',
+      description: 'Does NOT contain protein-coding or any known functionally important elements.'
+    },
+    L2A: {
+      hint: 'Overlap with ESTABLISHED HI genes or genomic regions and consideration of reason for referral',
+      description: 'Complete overlap of an established HI gene or genomic region.'
+    },
+    L2B: {
+      hint: 'Continue evaluation',
+      description:
+        'Partial overlap of an established HI genomic region • The observed CNV does NOT contain the known causative gene or critical region for this established HI genomic region OR • Unclear if known causative gene or critical region is affected OR • No specific causative gene or critical region has been established for this HI genomic region.'
+    },
+    'L2C-1': {
+      hint: 'range: 0.45 - 1.0',
+      description:
+        "Partial overlap with the 5' end of an established HI gene (3' end of the gene not involved) and coding sequence is involved."
+    },
+    'L2C-2': {
+      hint: 'range: 0.45 - 1.0',
+      description:
+        "Partial overlap with the 5' end of an established HI gene (3' end of the gene not involved) and only the 5' UTR is involved."
+    },
+    'L2D-1': {
+      hint: 'Continue evaluation',
+      description:
+        "Partial overlap with the 3' end of an established HI gene (5' end of the gene not involved) and only 3' untransalted region is involved."
+    },
+    'L2D-2': {
+      hint: 'range: 0.45 - 0.9',
+      description:
+        "Partial overlap with the 3' end of an established HI gene (5' end of the gene not involved) and only the last exon is involved. Other established pathogenic variants have been reported in this exon."
+    },
+    'L2D-3': {
+      hint: 'range: 0.3 - 0.45',
+      description:
+        "Partial overlap with the 3' end of an established HI gene (5' end of the gene not involved) and only the last exon is involved. No other established pathogenic variants have been reported in this exon."
+    },
+    'L2D-4': {
+      hint: 'range: 0.45 - 1.0',
+      description:
+        "Partial overlap with the 3' end of an established HI gene (5' end of the gene not involved) and it includes other exons in addition to the last exon. Nonsense-mediated decay is expected to occur."
+    },
+    L2E: {
+      hint: '',
+      description:
+        'Both breakpoints are within the same gene (intragenic CNV; gene-level sequence variant). See ClinGen SVI working group PVS1 specifications • PVS1 = 0.90 (Range: 0.45 to 0.90) • PVS1_Strong = 0.45 (Range: 0.30 to 0.90) • PVS1_Moderate or PM4 (in-frame indels) = 0.30 (Range: 0.15 to 0.45) • PVS1_Supporting = 0.15 (Range: 0 to 0.30) • N/A = No points, but continue evaluation.'
+    },
+    L2F: {
+      hint: 'Overlap with ESTABLISHED benign genes or genomic regions',
+      description: 'Completely contained within an established benign CNV region.'
+    },
+    L2G: {
+      hint: 'Continue evaluation',
+      description: 'Overlaps an established benign CNV, but includes additional genomic material.'
+    },
+    L2H: {
+      hint: 'Haploinsufficiency predictors',
+      description: 'Two or more HI predictors suggest that AT LEAST ONE gene in the interval is HI.'
+    },
+    L3A: {
+      hint: 'Number of protein-coding RefSeq genes wholly or partially included in the copy-number loss',
+      description: '0-24 genes.'
+    },
+    L3B: {
+      hint: '',
+      description: '25-34 genes.'
+    },
+    L3C: {
+      hint: '',
+      description: '35+ genes.'
+    },
+    L4A: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • A complete deletion of or a LOF variant within gene encompassed by the observed copy-number loss OR • An overlapping copy-number loss similar in genomic content to the observed copynumber loss AND the reported phenotype is highly specific and relatively unique to the gene or genomic region,'
+    },
+    L4B: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • A complete deletion of or a LOF variant within gene encompassed by the observed copy-number loss OR • An overlapping copy-number loss similar in genomic content to the observed copynumber loss AND the reported phenotype is consistent with the gene/genomic region, is highly specific, but not necessarily unique to the gene/genomic region.'
+    },
+    L4C: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • A complete deletion of or a LOF variant within gene encompassed by the observed copy-number loss OR • An overlapping copy-number loss similar in genomic content to the observed copynumber loss AND the reported phenotype is consistent with the gene/genomic region, but not highly specific and/or with high genetic heterogeneity.'
+    },
+    L4D: {
+      hint: 'Individual case evidence — inconsistent phenotype (range: 0 to -0.3)',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • A complete deletion of or a LOF variant within gene encompassed by the observed copy-number loss OR • An overlapping copy-number loss similar in genomic content to the observed copynumber loss AND the reported phenotype is NOT consistent with what is expected for the gene/ genomic region or not consistent in general.'
+    },
+    L4E: {
+      hint: 'Individual case evidence — unknown inheritance (range: 0 to 0.15)',
+      description:
+        'Reported proband has a highly specific phenotype consistent with the gene/genomic region, but the inheritance of the variant is unknown.'
+    },
+    L4F: {
+      hint: 'Individual case evidence — segregation among similarly affected family members',
+      description: '3-4 observed segregations.'
+    },
+    L4G: {
+      hint: '',
+      description: '5-6 observed segregations.'
+    },
+    L4H: {
+      hint: '',
+      description: '7+ observed segregations.'
+    },
+    L4I: {
+      hint: '',
+      description:
+        "Variant is NOT found in another individual in the proband's family AFFECTED with a consistent, specific, well-defined phenotype (no known phenocopies)."
+    },
+    L4J: {
+      hint: '',
+      description:
+        "Variant IS found in another individual in the proband's family UNAFFECTED with the specific, well-defined phenotype observed in the proband."
+    },
+    L4K: {
+      hint: '',
+      description:
+        "Variant IS found in another individual in the proband's family UNAFFECTED with the nonspecific phenotype observed in the proband"
+    },
+    L4L: {
+      hint: 'Case-control and population evidence. 0.45 per study (range: 0 to 0.45 per study)',
+      description:
+        'Statistically significant increase amongst observations in cases (with a consistent, specific, well-defined phenotype) compared with controls.'
+    },
+    L4M: {
+      hint: '0.30 per study (range: 0 to 0.30 per study',
+      description:
+        'Statistically significant increase amongst observations in cases (without a consistent, nonspecific phenotype OR unknown phenotype) compared with controls.'
+    },
+    L4N: {
+      hint: '-0.90 (per study) (range: 0 to -0.90 per study',
+      description:
+        'No statistically significant difference between observations in cases and controls.'
+    },
+    L4O: {
+      hint: '(range: 0 to -1)',
+      description: 'Overlap with common population variation.'
+    },
+    L5A: {
+      hint: '',
+      description: 'Use appropriate category from de novo scoring section in section 4.'
+    },
+    L5B: {
+      hint: '',
+      description:
+        'Patient with specific, well-defined phenotype and no family history. CNV is inherited from an apparently unaffected parent.'
+    },
+    L5C: {
+      hint: '',
+      description:
+        'Patient with nonspecific phenotype and no family history. CNV is inherited from an apparently unaffected parent.'
+    },
+    L5D: {
+      hint: '',
+      description: "CNV segregates with a consistent phenotype observed in the patient's family."
+    },
+    L5E: {
+      hint: '',
+      description: 'Use appropriate category from nonsegregation section in section 4.'
+    },
+    L5F: {
+      hint: '',
+      description: 'Inheritance information is unavailable or uninformative.'
+    },
+    L5G: {
+      hint: '(range: 0 to 0.15)',
+      description:
+        'Inheritance information is unavailable or uninformative. The patient phenotype is nonspecific, but is consistent with what has been described in similar cases.'
+    },
+    L5H: {
+      hint: '(range: 0 to 0.30)',
+      description:
+        'Inheritance information is unavailable or uninformative. The patient phenotype is highly specific and consistent with what has been described in similar cases.'
+    },
+    G1A: {
+      hint: '',
+      description: 'Contains protein-coding or other known functionally important elements.'
+    },
+    G1B: {
+      hint: '',
+      description: 'Does NOT contain protein-coding or any known functionally important elements.'
+    },
+    G2A: {
+      hint: '',
+      description:
+        'Complete overlap; the TS gene or minimal critical region is fully contained within the observed copy-number gain.'
+    },
+    G2B: {
+      hint: '',
+      description:
+        'Partial overlap of an established TS region • The observed CNV does NOT contain the known causative gene or critical region for this established TS genomic region OR • Unclear if the known causative gene or critical region is affected OR • No specific causative gene or critical region has been established for this TS genomic region.'
+    },
+    G2C: {
+      hint: '',
+      description: 'Identical in gene content to the established benign copy-number gain.'
+    },
+    G2D: {
+      hint: '',
+      description:
+        'Smaller than established benign copy-number gain, breakpoint(s) does not interrupt protein-coding genes.'
+    },
+    G2E: {
+      hint: 'Continue evaluation',
+      description:
+        'Smaller than established benign copy-number gain, breakpoint(s) potentially interrupts protein-coding gene.'
+    },
+    G2F: {
+      hint: '(range: 0 to -1)',
+      description:
+        'Larger than known benign copy-number gain, does not include additional proteincoding genes.'
+    },
+    G2G: {
+      hint: 'Continue evaluation',
+      description: 'Overlaps a benign copy-number gain but includes additional genomic material.'
+    },
+    G2H: {
+      hint: '',
+      description: 'HI gene fully contained within observed copy-number gain.'
+    },
+    G2I: {
+      hint: '',
+      description:
+        'Both breakpoints are within the same gene (gene-level sequence variant, possibly resulting in loss of function [LOF]). See ClinGen SVI working group PVS1 specifications • PVS1 = 0.90 (Range: 0.45 to 0.90) • PVS1_Strong = 0.45 (Range: 0.30 to 0.90) • N/A = 0 (Continue evaluation).'
+    },
+    G2J: {
+      hint: 'Continue evaluation',
+      description:
+        "One breakpoint is within an established HI gene, patient's phenotype is either inconsistent with what is expected for LOF of that gene OR unknown"
+    },
+    G2K: {
+      hint: '',
+      description:
+        "One breakpoint is within an established HI gene, patient's phenotype is highly specific and consistent with what is expected for LOF of that gene."
+    },
+    G2L: {
+      hint: 'Breakpoints within other gene(s). Continue evaluation',
+      description:
+        'One or both breakpoints are within gene(s) of no established clinical significance.'
+    },
+    G3A: {
+      hint: '',
+      description: '0-34 genes.'
+    },
+    G3B: {
+      hint: '',
+      description: '35-49 genes.'
+    },
+    G3C: {
+      hint: '',
+      description: '50+ genes.'
+    },
+    G4A: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • complete duplication of one or more genes within the observed copy-number gain OR • an overlapping copy-number gain similar in genomic content to the observed copy-number gain AND the reported phenotype is highly specific and relatively unique to the gene or genomic region.'
+    },
+    G4B: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • complete duplication of one or more genes within the observed copy-number gain OR • an overlapping copy-number gain similar in genomic content to the observed copy-number gain AND the reported phenotype is consistent with the gene/genomic region, is highly specific, but is not necessarily unique to the gene/genomic region.'
+    },
+    G4C: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • complete duplication of one or more genes within the observed copy-number gain OR • an overlapping copy-number gain similar in genomic content to the observed copy-number gain AND the reported phenotype is consistent with the gene/genomic region, but not highly specific and/or with high genetic heterogeneity.'
+    },
+    G4D: {
+      hint: '',
+      description:
+        'Reported proband (from literature, public databases, or internal lab data) has either: • complete duplication of one or more genes within the observed copy-number gain OR • an overlapping copy-number gain similar in genomic content to the observed copy-number gain AND the reported phenotype is NOT consistent with the gene/genomic region or not consistent in general.'
+    },
+    G4E: {
+      hint: '',
+      description:
+        'Reported proband has a highly specific phenotype consistent with the gene/genomic region, but the inheritance of the variant is unknown.'
+    },
+    G4F: {
+      hint: '',
+      description: '3-4 observed segregations.'
+    },
+    G4G: {
+      hint: '',
+      description: '5-6 observed segregations.'
+    },
+    G4H: {
+      hint: '',
+      description: '7+ observed segregations.'
+    },
+    G4I: {
+      hint: '',
+      description:
+        "Variant is NOT found in another individual in the proband's family AFFECTED with a consistent, specific, well-defined phenotype (no known phenocopies)."
+    },
+    G4J: {
+      hint: '',
+      description:
+        "Variant IS found in another individual in the proband's family UNAFFECTED with the specific, well-defined phenotype observed in the proband."
+    },
+    G4K: {
+      hint: '',
+      description:
+        "Variant IS found in another individual in the proband's family UNAFFECTED with the nonspecific phenotype observed in the proband."
+    },
+    G4L: {
+      hint: '',
+      description:
+        'Statistically significant increase among observations in cases (with a consistent, specific, well-defined phenotype) compared with controls.'
+    },
+    G4M: {
+      hint: '',
+      description:
+        'Statistically significant increase among observations in cases (with a consistent, nonspecific phenotype or unknown phenotype) compared with controls.'
+    },
+    G4N: {
+      hint: '',
+      description:
+        'No statistically significant difference between observations in cases and controls.'
+    },
+    G4O: {
+      hint: '',
+      description: 'Overlap with common population variation.'
+    },
+    G5A: {
+      hint: '',
+      description: 'Use appropriate category from de novo scoring section in section 4.'
+    },
+    G5B: {
+      hint: '',
+      description:
+        'Patient with a specific, well-defined phenotype and no family history. Copy-number gain is inherited from an apparently unaffected parent.'
+    },
+    G5C: {
+      hint: '',
+      description:
+        'Patient with nonspecific phenotype and no family history. Copy-number gain is inherited from an apparently unaffected parent.'
+    },
+    G5D: {
+      hint: '',
+      description: "CNV segregates with consistent phenotype observed in the patient's family."
+    },
+    G5E: {
+      hint: '',
+      description: 'Use appropriate category from nonsegregation section in section 4.'
+    },
+    G5F: {
+      hint: '',
+      description: 'Inheritance information is unavailable or uninformative.'
+    },
+    G5G: {
+      hint: '',
+      description:
+        'Inheritance information is unavailable or uninformative. The patient phenotype is nonspecific, but is consistent with what has been described in similar cases.'
+    },
+    G5H: {
+      hint: '',
+      description:
+        '. Inheritance information is unavailable or uninformative. The patient phenotype is highly specific and consistent with what has been described in similar cases.'
+    }
+  }
 }
 
 export default en

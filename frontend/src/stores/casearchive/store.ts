@@ -18,8 +18,19 @@ import type {
   ReanalysisAlert,
   ReanalysisRun
 } from '@/api/casearchive/types'
+import i18n from '@/i18n'
 import { MITT } from '@/lib/utils'
 import { Events as UserStoreEvents, useUserStore } from '@/stores/user'
+
+/**
+ * Translate a message key outside component setup.
+ *
+ * vue-i18n 9's `Composer.t` carries deeply-conditional generics that make
+ * `vue-tsc` blow up (TS2589), so we narrow `i18n.global` to a plain
+ * `{ t: (key) => string }` before touching `.t`.
+ */
+const translate = (key: string): string =>
+  (i18n.global as unknown as { t: (key: string) => string }).t(key)
 
 export const useCaseArchiveStore = defineStore('caseArchive', () => {
   /** The current store state. */
@@ -67,7 +78,7 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
 
   /** Handle a failed response: set message and return null. */
   const handleFailure = (failure: FailureInfo | undefined): null => {
-    message.value = failure?.detail ?? 'Unknown error'
+    message.value = failure?.detail ?? translate('caseArchiveCard.error.unknown')
     return null
   }
 
@@ -76,7 +87,7 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     const caseId = await currentCaseId()
     if (caseId === null) {
       storeState.value = StoreState.Error
-      message.value = 'No case information available.'
+      message.value = translate('caseArchiveCard.error.noCaseInfo')
       return
     }
     const response = await client.fetchVariants(caseId)

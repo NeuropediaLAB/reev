@@ -66,7 +66,7 @@ const switchCriteria = (criteria: AcmgCriteria, presence: Presence) => {
         class="switch"
         @update:model-value="switchCriteria(props.criteria, props.criteriaState.presence)"
       />
-      <v-tooltip :text="ACMG_CRITERIA_DEFS.get(props.criteria)!.hint">
+      <v-tooltip :text="$t('acmgSeqvarDefs.' + props.criteria + '.hint')">
         <template #activator="{ props: vProps }">
           <v-icon style="margin: 10px" v-bind="vProps"> mdi-information </v-icon>
         </template>

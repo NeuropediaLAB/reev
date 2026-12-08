@@ -1,101 +1,105 @@
 /**
  * Constants for the `HomeView`.
+ *
+ * `title`, `text` and descriptive `hintKey` values are i18n keys (see
+ * `home.examples.*` in the locale files). `query` values are literal search
+ * strings and `hint` values (gene symbols) are rendered as-is.
  */
 import { type Example, type Section } from './types'
 
 const SEQVARS_DEV: Example[] = [
   {
     query: 'NM_007294.4(BRCA1):c.5123C>A',
-    hint: 'HGVS transcript SNV'
+    hintKey: 'home.examples.hintHgvsTranscriptSnv'
   },
   {
     query: 'NM_000179.3:c.4082del',
-    hint: 'HGVS transcript deletion'
+    hintKey: 'home.examples.hintHgvsTranscriptDeletion'
   },
   {
     query: 'NC_000017.10:g.41197728G>T',
-    hint: 'HGVS genomic SNV'
+    hintKey: 'home.examples.hintHgvsGenomicSnv'
   },
   {
     query: 'GRCh37-chr17-41197751-G-T',
-    hint: 'gnomAD style variant'
+    hintKey: 'home.examples.hintGnomadStyleVariant'
   },
   {
     query: 'NC_000017.11:43039470:G:A',
-    hint: 'Canonical SPDI'
+    hintKey: 'home.examples.hintCanonicalSpdi'
   }
 ]
 
 const SEQVARS_PROD: Example[] = [
   {
     query: 'GRCh37:chr6:24302274:T:C',
-    hint: 'splicing variant in SPDI notation'
+    hintKey: 'home.examples.hintSplicingVariantSpdi'
   },
   {
     query: 'NM_001267039.1(LARP7):c.855dup',
-    hint: 'frameshift variant in HGVS notation'
+    hintKey: 'home.examples.hintFrameshiftVariantHgvs'
   },
   {
     query: 'GRCh37-chrX-77245290-G-C',
-    hint: 'X-chromosomal SNV in gnomAD notation'
+    hintKey: 'home.examples.hintXChromosomalSnvGnomad'
   },
   {
     query: 'NM_004780.3(TCEAL1):c.124_138dup',
-    hint: 'in-frame insertion in HGVS notation'
+    hintKey: 'home.examples.hintInFrameInsertionHgvs'
   },
   {
     query: 'chrMT:7497:G:A',
-    hint: 'mitochondrial SNV in SPDI notation'
+    hintKey: 'home.examples.hintMitochondrialSnvSpdi'
   },
   {
     query: 'GRCh38-chrMT-7465-A-AC',
-    hint: 'mitochondrial insertion in gnomAD notation'
+    hintKey: 'home.examples.hintMitochondrialInsertionGnomad'
   }
 ]
 
 const STRUCVARS_DEV: Example[] = [
   {
     query: 'DEL:chr17:41176312:41277500',
-    hint: 'Deletion on chr17'
+    hintKey: 'home.examples.hintDeletionChr17'
   },
   {
     query: 'DUP-chrX-73565114-73956354',
-    hint: 'Duplication on chrX'
+    hintKey: 'home.examples.hintDuplicationChrX'
   },
   {
     query: 'arr[GRCh37] 7q11(72,650,120_74,154,209)x1',
-    hint: 'ISCN notation'
+    hintKey: 'home.examples.hintIscnNotation'
   },
   {
     query: 'GRCh37 7q11(72,650,120_74,154,209)x1',
-    hint: 'Shorter ISCN'
+    hintKey: 'home.examples.hintShorterIscn'
   }
 ]
 
 const STRUCVARS_PROD: Example[] = [
   {
     query: 'DEL:chr17:41176312:41277500',
-    hint: 'Deletion on chr17'
+    hintKey: 'home.examples.hintDeletionChr17'
   },
   {
     query: 'DUP-chrX-73565114-73956354',
-    hint: 'Duplication on chrX'
+    hintKey: 'home.examples.hintDuplicationChrX'
   },
   {
     query: 'arr[GRCh37] 7q11(72,650,120_74,154,209)x1',
-    hint: 'ISCN notation'
+    hintKey: 'home.examples.hintIscnNotation'
   },
   {
     query: 'GRCh37 7q11(72,650,120_74,154,209)x1',
-    hint: 'Shorter ISCN'
+    hintKey: 'home.examples.hintShorterIscn'
   }
 ]
 
 /** Examples to display below the search on the homepage. */
 export const EXAMPLES: Section[] = [
   {
-    title: 'Genes',
-    text: 'Search by HGNC symbol or NCBI / ENSEMBL / HGNC ID',
+    title: 'home.examples.genes',
+    text: 'home.examples.genesText',
     examples: [
       {
         query: 'BRCA1'
@@ -111,13 +115,13 @@ export const EXAMPLES: Section[] = [
     ]
   },
   {
-    title: 'Sequence Variants',
-    text: 'Provide variants in HGSV notation, gnomAD, or SPDI-style',
+    title: 'home.examples.sequenceVariants',
+    text: 'home.examples.sequenceVariantsText',
     examples: import.meta.env.MODE === 'development' ? SEQVARS_DEV : SEQVARS_PROD
   },
   {
-    title: 'Structural Variants',
-    text: 'You can provide variants in the formats below',
+    title: 'home.examples.structuralVariants',
+    text: 'home.examples.structuralVariantsText',
     examples: import.meta.env.MODE === 'development' ? STRUCVARS_DEV : STRUCVARS_PROD
   }
 ]

@@ -9,11 +9,10 @@ component via the `errorDisplay` event and are handled there.
 import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.vue'
 import { type Seqvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref, watch } from 'vue'
-import { useTheme } from 'vuetify'
 import { useI18n } from 'vue-i18n'
+import { useTheme } from 'vuetify'
 
 import {
-  ACMG_CRITERIA_DEFS,
   ACMG_EVIDENCE_LEVELS_BENIGN,
   ACMG_EVIDENCE_LEVELS_PATHOGENIC,
   ALL_ACMG_CRITERIA,
@@ -254,7 +253,8 @@ onMounted(async () => {
               :prepend-icon="showTerse ? 'mdi-playlist-remove' : 'mdi-playlist-check'"
               @click="showTerse = !showTerse"
             >
-              {{ showTerse ? $t('common.hide') : $t('common.show') }} {{ $t('seqvarClinsig.terseMode') }}
+              {{ showTerse ? $t('common.hide') : $t('common.show') }}
+              {{ $t('seqvarClinsig.terseMode') }}
             </v-btn>
             <v-btn
               :color="fontColor"
@@ -264,7 +264,8 @@ onMounted(async () => {
               class="show-failed"
               @click="showFailed = !showFailed"
             >
-              {{ showFailed ? $t('common.hide') : $t('common.show') }} {{ $t('seqvarClinsig.failedCriteria') }}
+              {{ showFailed ? $t('common.hide') : $t('common.show') }}
+              {{ $t('seqvarClinsig.failedCriteria') }}
             </v-btn>
           </div>
         </v-col>
@@ -313,7 +314,10 @@ onMounted(async () => {
       </v-row>
       <!-- Warning in case of conflicts -->
       <v-alert v-if="currentConflicts.length" type="warning">
-        <p class="mb-3"><strong>{{ $t('seqvarClinsig.warning') }}</strong> {{ $t('seqvarClinsig.conflictsDetected') }}</p>
+        <p class="mb-3">
+          <strong>{{ $t('seqvarClinsig.warning') }}</strong>
+          {{ $t('seqvarClinsig.conflictsDetected') }}
+        </p>
         <ul>
           <li v-if="currentConflicts.includes(Conflict.BenignPathogenic)">
             {{ $t('seqvarClinsig.conflictBenign') }}
@@ -332,7 +336,9 @@ onMounted(async () => {
       <!-- Actual criteria-->
       <v-row v-show="showTerse" class="ml-3 mb-3">
         <v-col cols="12" md="6">
-          <v-card-subtitle class="text-overline pl-0"> {{ $t('seqvarClinsig.pathogenicTitle') }} </v-card-subtitle>
+          <v-card-subtitle class="text-overline pl-0">
+            {{ $t('seqvarClinsig.pathogenicTitle') }}
+          </v-card-subtitle>
           <div class="d-flex flex-row flex-wrap">
             <div v-for="criteria in ALL_ACMG_CRITERIA" :key="`${criteria}--1`">
               <div
@@ -355,7 +361,9 @@ onMounted(async () => {
           </div>
         </v-col>
         <v-col cols="12" md="6">
-          <v-card-subtitle class="text-overline pl-0"> {{ $t('seqvarClinsig.benignTitle') }} </v-card-subtitle>
+          <v-card-subtitle class="text-overline pl-0">
+            {{ $t('seqvarClinsig.benignTitle') }}
+          </v-card-subtitle>
           <div class="d-flex flex-row flex-wrap">
             <div v-for="criteria in ALL_ACMG_CRITERIA" :key="`${criteria}--1`">
               <div
@@ -407,7 +415,7 @@ onMounted(async () => {
                       Presence.Present || showFailed
                   "
                 >
-                  {{ ACMG_CRITERIA_DEFS.get(criteria)?.description ?? '' }}
+                  {{ $t('acmgSeqvarDefs.' + criteria + '.description') }}
                 </td>
               </tr>
             </tbody>

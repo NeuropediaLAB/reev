@@ -73,10 +73,10 @@ const acmgRatingStore = useStrucvarAcmgRatingStore()
         </td>
         <td>
           <div>
-            {{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.hint }}
+            {{ $t('acmgCnvDefs.' + criteria + '.hint') }}
           </div>
           <div>
-            {{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.description ?? '' }}
+            {{ $t('acmgCnvDefs.' + criteria + '.description') }}
           </div>
           <div v-if="true || showConflictingSections">
             {{ $t('cnvCriteria.conflicting') }}
