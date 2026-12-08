@@ -7,11 +7,13 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import {
+  DEFAULT_CASE_INFO,
   Ethnicity,
   Inheritance,
   InheritanceLabels,
   Sex,
   SexLabels,
+  StorageMode,
   Zygosity,
   ZygosityLabels,
   ethnicityLabels,
@@ -88,6 +90,24 @@ const deleteCaseInformation = () => {
   caseStore.deleteCase()
 }
 
+/** The cases available for switching (server mode). */
+const caseItems = computed(() =>
+  caseStore.caseList.map((item) => ({
+    id: item.id,
+    title: item.pseudonym || t('caseInfo.untitledCase')
+  }))
+)
+
+/** Switch the active case to the one with the given id. */
+const switchCase = (id: string) => {
+  caseStore.selectCase(id)
+}
+
+/** Create a new empty case and make it the active one. */
+const createNewCase = () => {
+  caseStore.createCase(structuredClone(DEFAULT_CASE_INFO))
+}
+
 const validateAgeOfOnset = (value: string) => {
   const pattern = /^[0-9]*$/
   return pattern.test(value) || t('caseInfo.ageOfOnsetMustBeNumber')
@@ -141,6 +161,27 @@ watch(
         <v-col>
           <v-card-title>{{ $t('caseInfo.title') }}</v-card-title>
           <v-card-text>
+            <!-- Case switcher (server mode only) -->
+            <div
+              v-if="caseStore.storageMode === StorageMode.Server"
+              class="d-flex align-center ga-3 mb-2"
+            >
+              <v-select
+                :model-value="caseStore.activeCaseId"
+                :items="caseItems"
+                item-title="title"
+                item-value="id"
+                :label="$t('caseInfo.activeCase')"
+                variant="outlined"
+                density="compact"
+                hide-details
+                class="flex-grow-1"
+                @update:model-value="switchCase"
+              />
+              <v-btn color="primary" @click="createNewCase">
+                {{ $t('caseInfo.newCase') }}
+              </v-btn>
+            </div>
             <v-form ref="form">
               <v-text-field
                 v-model="caseStore.caseInfo.pseudonym"

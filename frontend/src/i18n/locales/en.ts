@@ -71,6 +71,9 @@ const en: Record<string, unknown> = {
     saveChanges: 'Save Changes',
     closeWindow: 'Close Window',
     deleteCase: 'Delete Case info',
+    activeCase: 'Active case',
+    newCase: 'New case',
+    untitledCase: 'Untitled case',
     cadaRankingTitle: 'Cada-prio gene ranking for current HPO:',
     cadaRankingHint:
       'Gene ranking results will appear once you have selected at least one HPO term.'

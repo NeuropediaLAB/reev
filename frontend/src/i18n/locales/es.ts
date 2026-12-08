@@ -70,6 +70,9 @@ const es: Record<string, unknown> = {
     saveChanges: 'Guardar cambios',
     closeWindow: 'Cerrar ventana',
     deleteCase: 'Eliminar información del caso',
+    activeCase: 'Caso activo',
+    newCase: 'Nuevo caso',
+    untitledCase: 'Caso sin título',
     cadaRankingTitle: 'Ranking de genes Cada-prio para el HPO actual:',
     cadaRankingHint:
       'Los resultados del ranking de genes aparecerán cuando hayas seleccionado al menos un término HPO.'
