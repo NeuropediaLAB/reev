@@ -50,7 +50,7 @@ describe.concurrent('BookmarksCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('You have no bookmarks yet.')
+    expect(wrapper.text()).toContain('Aún no tienes marcadores.')
   })
 
   it('correctrly renders the BookmarksCard information', async () => {
@@ -73,7 +73,7 @@ describe.concurrent('BookmarksCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Your bookmarks')
+    expect(wrapper.text()).toContain('Tus marcadores')
     expect(wrapper.text()).toContain('HGNC:1100')
   })
 })

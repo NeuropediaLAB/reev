@@ -27,6 +27,6 @@ describe.concurrent('CaseInformationCard.vue', () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Case Information')
+    expect(wrapper.text()).toContain('Información del caso')
   })
 })

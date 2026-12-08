@@ -98,7 +98,7 @@ describe.concurrent('AcmgRating', async () => {
 
     // assert:
     expect(wrapper.text()).toContain('Uncertain significance')
-    expect(wrapper.text()).toContain('Semi-Automated Pathogenicity Prediction')
+    expect(wrapper.text()).toContain('Predicción semi-automática de patogenicidad')
   })
 
   it('shows swithces and buttons', async () => {
@@ -110,7 +110,7 @@ describe.concurrent('AcmgRating', async () => {
     // assert:
     const switches = wrapper.findAllComponents({ name: 'VSwitch' })
     expect(switches.length).toBe(1)
-    expect(wrapper.text()).toContain('Reset')
-    expect(wrapper.text()).toContain('Documentation')
+    expect(wrapper.text()).toContain('Restablecer a Auto')
+    expect(wrapper.text()).toContain('Documentación')
   })
 })

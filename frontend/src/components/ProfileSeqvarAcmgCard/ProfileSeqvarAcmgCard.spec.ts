@@ -20,7 +20,7 @@ describe.concurrent('ProfileSeqvarAcmgCard', async () => {
       }
     )
 
-    expect(wrapper.text()).toContain('ACMG Sequence Variant Interpretation')
+    expect(wrapper.text()).toContain('Interpretación ACMG de variantes de secuencia')
   })
 
   it('renders the ProfileSeqvarAcmgCard information with no ACMG ratings.', async () => {
@@ -38,6 +38,6 @@ describe.concurrent('ProfileSeqvarAcmgCard', async () => {
       }
     )
 
-    expect(wrapper.text()).toContain('No ACMG ratings available.')
+    expect(wrapper.text()).toContain('No hay valoraciones ACMG disponibles.')
   })
 })

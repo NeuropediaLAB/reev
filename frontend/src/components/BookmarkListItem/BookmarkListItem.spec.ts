@@ -33,8 +33,8 @@ describe.concurrent('BookmarkListItem.vue', () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Bookmark')
-    expect(wrapper.text()).not.toContain('Bookmark available after login')
+    expect(wrapper.text()).toContain('Marcador')
+    expect(wrapper.text()).not.toContain('Marcadores disponibles tras iniciar sesión')
   })
 
   it('renders information with StoreState Error', async () => {
@@ -65,6 +65,6 @@ describe.concurrent('BookmarkListItem.vue', () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Bookmarks available after login')
+    expect(wrapper.text()).toContain('Marcadores disponibles tras iniciar sesión')
   })
 })

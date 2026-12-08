@@ -57,7 +57,7 @@ describe.concurrent('SeqvarClinsigCard.vue', async () => {
   it('renders the AcmgRating info', async () => {
     // arrange:
     const { wrapper } = await makeWrapper()
-    expect(wrapper.text()).toContain('Semi-Automated') // guard
+    expect(wrapper.text()).toContain('Predicción semi-automática') // guard
 
     // act:
     const summarySheet = wrapper.findComponent(SummarySheet)

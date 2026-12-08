@@ -73,8 +73,8 @@ describe.concurrent('Profile view', async () => {
     await nextTick()
 
     // assert:
-    expect(wrapper.html()).toMatch('User Profile')
-    expect(wrapper.text()).toMatch('Bookmarks')
+    expect(wrapper.html()).toMatch('Perfil de usuario')
+    expect(wrapper.text()).toMatch('Marcadores')
     const profileInformationCard = wrapper.findComponent({ name: 'ProfileInformationCard' })
     expect(profileInformationCard.exists()).toBe(true)
   })
@@ -97,7 +97,7 @@ describe.concurrent('Profile view', async () => {
     await nextTick()
 
     // assert:
-    expect(wrapper.html()).toMatch('User Profile')
-    expect(wrapper.text()).toMatch('You are not logged in')
+    expect(wrapper.html()).toMatch('Perfil de usuario')
+    expect(wrapper.text()).toMatch('No has iniciado sesión')
   })
 })

@@ -27,7 +27,7 @@ describe.concurrent('CaseCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Case Information')
+    expect(wrapper.text()).toContain('Información del caso')
     const vForm = wrapper.findComponent({ name: 'VForm' })
     expect(vForm.exists()).toBe(true)
   })
@@ -80,7 +80,7 @@ describe.concurrent('CaseCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).not.toContain('Case Information')
-    expect(wrapper.text()).toContain('Error loading data')
+    expect(wrapper.text()).not.toContain('Información del caso')
+    expect(wrapper.text()).toContain('Error al cargar los datos.')
   })
 })

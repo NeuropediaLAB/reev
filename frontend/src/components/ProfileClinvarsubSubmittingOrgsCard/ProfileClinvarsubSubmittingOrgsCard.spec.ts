@@ -29,6 +29,6 @@ describe.concurrent('ClinvarsubSubmittingOrgsCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toMatch('ClinVar Organisations')
+    expect(wrapper.text()).toMatch('Organizaciones ClinVar')
   })
 })

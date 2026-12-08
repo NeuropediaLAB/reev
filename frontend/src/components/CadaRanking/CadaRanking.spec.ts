@@ -45,7 +45,7 @@ describe.concurrent('CadaRanking', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toContain('Gene-to-Phenotype Rank')
+    expect(wrapper.text()).toContain('Rango gen-fenotipo')
     expect(wrapper.text()).toContain('1')
     expect(wrapper.text()).toContain('0.5')
   })

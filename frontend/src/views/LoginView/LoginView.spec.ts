@@ -38,19 +38,19 @@ describe.concurrent('Login view', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.html()).toMatch('REEV Explains and Evaluates Variants')
+    expect(wrapper.html()).toMatch('REEV Explica y Evalúa Variantes')
     // Form fields
-    expect(wrapper.html()).toMatch('Account')
+    expect(wrapper.html()).toMatch('Cuenta')
     const emailField = wrapper.find('#email')
     expect(emailField.exists()).toBe(true)
-    expect(wrapper.html()).toMatch('Password')
+    expect(wrapper.html()).toMatch('Contraseña')
     const passwordField = wrapper.find('#password')
     expect(passwordField.exists()).toBe(true)
     // Buttons
     const backButton = wrapper.find('a[href="/"]')
-    expect(backButton.text()).toMatch('Back')
+    expect(backButton.text()).toMatch('Atrás')
     const loginButton = wrapper.find('button[type="button"]')
-    expect(loginButton.text()).toMatch('Log In')
+    expect(loginButton.text()).toMatch('Iniciar sesión')
   })
 
   it('emits login event when login button is clicked', async () => {

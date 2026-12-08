@@ -1,11 +1,8 @@
-import { config } from '@vue/test-utils'
-// The frontend-lib submodule ships its own @vue/test-utils copy; its
-// `setupMountedComponents` mounts with that instance, so the `$t` mocks and
-// the i18n plugin must be registered on both configs or mounted components
-// fail with "_ctx.$t is not a function" / "Need to install with `app.use`".
-// eslint-disable-next-line import/no-unresolved
-import { config as extConfig } from './ext/reev-frontend-lib/node_modules/@vue/test-utils'
+// The frontend-lib is vendored as source (src/ext/), so its testUtils import
+// the bare `@vue/test-utils` specifier and resolve to this same root copy:
+// one global config covers both the app's and the lib's mounted components.
 import { urlConfig } from '@bihealth/reev-frontend-lib/lib/urlConfig'
+import { config } from '@vue/test-utils'
 import 'vitest-canvas-mock'
 
 import i18n from '@/i18n'
@@ -36,17 +33,12 @@ config.global.mocks['$t'] = (key: string, params?: Record<string, unknown>) => {
   return typeof val === 'string' ? interpolate(val, params ?? {}) : key
 }
 config.global.mocks['$tc'] = (key: string) => lookup(key, es)
-extConfig.global.mocks['$t'] = config.global.mocks['$t']
-extConfig.global.mocks['$tc'] = config.global.mocks['$tc']
 
 // Install the real i18n plugin so `useI18n()` works in component setup
 // (LanguageSwitch and others call it directly). Cast: the plugin typing
 // mismatch is pre-existing (same as router/pinia in plugins/index.ts).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 config.global.plugins.push(i18n as any)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-extConfig.global.plugins.push(i18n as any)
-
 
 // Fix undefined ResizeObserver error
 class ResizeObserverStub {

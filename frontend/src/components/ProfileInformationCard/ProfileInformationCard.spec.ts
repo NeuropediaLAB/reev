@@ -34,8 +34,8 @@ describe.concurrent('ProfileInformationCard', async () => {
     // act: nothing, only test rendering
 
     // assert:
-    expect(wrapper.text()).toMatch('Profile Information')
-    expect(wrapper.text()).toMatch('User Profile')
+    expect(wrapper.text()).toMatch('Información del perfil')
+    expect(wrapper.text()).toMatch('Perfil de usuario')
     const vForm = wrapper.findComponent({ name: 'VForm' })
     expect(vForm.exists()).toBe(true)
   })
@@ -58,6 +58,6 @@ describe.concurrent('ProfileInformationCard', async () => {
 
     // assert:
     expect(wrapper.html()).toBeTruthy()
-    expect(wrapper.text()).not.toContain('Profile Information')
+    expect(wrapper.text()).not.toContain('Información del perfil')
   })
 })
