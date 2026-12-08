@@ -742,7 +742,7 @@ async def test_delete_acmgseqvar_by_id(
     _ = test_user
     # act:
     # Create acmgseqvar
-    _response_create = client_user.post(
+    client_user.post(
         f"{settings.API_V1_STR}/acmgseqvar/create",
         json=acmgseqvar_post_data,
     )
@@ -769,7 +769,7 @@ async def test_delete_acmgseqvar_by_id_superuser(
     _ = db_session
     # act:
     # Create acmgseqvar
-    _response_create = client_user.post(
+    client_user.post(
         f"{settings.API_V1_STR}/acmgseqvar/create",
         json=acmgseqvar_post_data,
     )
@@ -836,7 +836,7 @@ async def test_delete_acmgseqvar(
     _ = db_session
     # act:
     # Create acmgseqvar
-    _response_create = client_user.post(
+    client_user.post(
         f"{settings.API_V1_STR}/acmgseqvar/create",
         json=acmgseqvar_post_data,
     )
@@ -868,7 +868,7 @@ async def test_delete_acmgseqvar_superuser(
     _ = db_session
     # act:
     # Create acmgseqvar
-    _response_create = client_user.post(
+    client_user.post(
         f"{settings.API_V1_STR}/acmgseqvar/create",
         json=acmgseqvar_post_data,
     )

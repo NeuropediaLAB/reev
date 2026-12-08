@@ -50,12 +50,12 @@ async def test_create_caseinfo(
     assert response.json()["diseases"] == [{"omim_id": "string", "name": "string"}]
     assert response.json()["hpo_terms"] == [{"term_id": "string", "name": "string"}]
     assert response.json()["inheritance"] == "reev:unknown_inheritance"
-    assert response.json()["affected_family_members"] == True
+    assert response.json()["affected_family_members"] is True
     assert response.json()["sex"] == "reev:unknown_sex"
     assert response.json()["age_of_onset_month"] == 20
     assert response.json()["ethnicity"] == "reev:unknown_ethnicity"
     assert response.json()["zygosity"] == "reev:unknown_zygosity"
-    assert response.json()["family_segregation"] == True
+    assert response.json()["family_segregation"] is True
 
 
 @pytest.mark.anyio

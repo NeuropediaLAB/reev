@@ -14,7 +14,6 @@ from fastapi_users_db_sqlalchemy.generics import GUID  # noqa
 from sqlalchemy import (
     JSON,
     Boolean,
-    Column,
     DateTime,
     ForeignKey,
     Integer,
@@ -32,9 +31,7 @@ class CaseVariant(Base):
     """A variant followed within a case."""
 
     __tablename__ = "case_variant"
-    __table_args__ = (
-        UniqueConstraint("case_info", "obj_type", "obj_id", name="uq_case_variant"),
-    )
+    __table_args__ = (UniqueConstraint("case_info", "obj_type", "obj_id", name="uq_case_variant"),)
 
     #: UUID of the case variant.
     id: Mapped[uuid_module.UUID] = mapped_column(
@@ -97,9 +94,7 @@ class AcmgAssessment(Base):
     #: ``auto-acmg``, ``intervar``, ``wintervar`` or ``manual``.
     source: Mapped[str] = mapped_column(String(32), nullable=False, default="auto-acmg")
     #: Version of the classification engine / criteria set.
-    engine_version: Mapped[str] = mapped_column(
-        String(64), nullable=False, default="reev-acmg-1"
-    )
+    engine_version: Mapped[str] = mapped_column(String(64), nullable=False, default="reev-acmg-1")
     #: Signature of the reference data used for this assessment.
     data_signature: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     #: Per-database versions (``{"clinvar": "2024-12-20", ...}``).
@@ -135,9 +130,7 @@ class ReanalysisRun(Base):
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=datetime.utcnow
     )
-    finished_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class ReanalysisAlert(Base):

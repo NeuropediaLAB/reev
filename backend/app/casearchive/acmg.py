@@ -144,10 +144,29 @@ def classify(criteria: dict[str, bool]) -> tuple[str, bool]:
 
 def is_conflicting(criteria: dict[str, bool]) -> bool:
     """Whether pathogenic and benign criteria are both present."""
-    has_path = any(criteria.get(k) for k in ("pvs1", "ps1", "ps2", "ps3", "ps4", "pm1", "pm3",
-                                            "pm4", "pm5", "pm6", "pp1", "pp2", "pp3", "pp4"))
-    has_benign = any(criteria.get(k) for k in ("ba1", "bs1", "bs2", "bs3", "bs4", "bp1", "bp2",
-                                              "bp3", "bp4", "bp5", "bp7"))
+    has_path = any(
+        criteria.get(k)
+        for k in (
+            "pvs1",
+            "ps1",
+            "ps2",
+            "ps3",
+            "ps4",
+            "pm1",
+            "pm3",
+            "pm4",
+            "pm5",
+            "pm6",
+            "pp1",
+            "pp2",
+            "pp3",
+            "pp4",
+        )
+    )
+    has_benign = any(
+        criteria.get(k)
+        for k in ("ba1", "bs1", "bs2", "bs3", "bs4", "bp1", "bp2", "bp3", "bp4", "bp5", "bp7")
+    )
     return bool(has_path and has_benign)
 
 

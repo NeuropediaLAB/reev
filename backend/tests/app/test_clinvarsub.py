@@ -42,13 +42,11 @@ from app.clinvarsub import (
     _RetrieveHandler,
 )
 from app.models.clinvarsub import (
-    ResponseMessage,
     SubmissionActivity,
     SubmissionActivityKind,
     SubmissionActivityStatus,
     SubmissionThread,
     SubmissionThreadStatus,
-    SubmittingOrg,
 )
 from tests.utils import FREEZE_TIME, FREEZE_TIME_1SEC, FREEZE_TIME_2SEC, async_return
 
@@ -83,8 +81,8 @@ async def test_handler_with_session_update_status_in_progress(
     assert submissionthread.status == SubmissionThreadStatus.IN_PROGRESS
     await db_session.refresh(submissionactivity)
     assert submissionactivity.status == SubmissionActivityStatus.IN_PROGRESS
-    assert submissionactivity.response_timestamp == None
-    assert submissionactivity.response_payload == None
+    assert submissionactivity.response_timestamp is None
+    assert submissionactivity.response_payload is None
 
 
 @pytest.mark.anyio

@@ -142,9 +142,7 @@ async def _criteria_for_variant(
         return None
     import re
 
-    match = re.match(
-        r"^(grch37|grch38)-([^-]+)-(\d+)-([CGAT]+)-([CGAT]+)$", variant.obj_id
-    )
+    match = re.match(r"^(grch37|grch38)-([^-]+)-(\d+)-([CGAT]+)-([CGAT]+)$", variant.obj_id)
     if not match:
         return None
     build, chrom, pos, ref, alt = match.groups()
@@ -178,13 +176,17 @@ async def assess_variant(
     new_class, conflicting = classify(criteria)
 
     previous = (
-        await session.execute(
-            select(AcmgAssessment)
-            .where(AcmgAssessment.case_variant == variant.id)
-            .order_by(AcmgAssessment.created_at.desc())
-            .limit(1)
+        (
+            await session.execute(
+                select(AcmgAssessment)
+                .where(AcmgAssessment.case_variant == variant.id)
+                .order_by(AcmgAssessment.created_at.desc())
+                .limit(1)
+            )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
 
     assessment = AcmgAssessment(
         case_variant=variant.id,
@@ -284,13 +286,17 @@ async def poll_and_maybe_reanalyze(
     new_versions = await record_data_versions(session, versions)
 
     last_run = (
-        await session.execute(
-            select(ReanalysisRun)
-            .where(ReanalysisRun.status.in_(("success", "partial")))
-            .order_by(ReanalysisRun.started_at.desc())
-            .limit(1)
+        (
+            await session.execute(
+                select(ReanalysisRun)
+                .where(ReanalysisRun.status.in_(("success", "partial")))
+                .order_by(ReanalysisRun.started_at.desc())
+                .limit(1)
+            )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
 
     if last_run is not None and last_run.data_signature == signature:
         return {

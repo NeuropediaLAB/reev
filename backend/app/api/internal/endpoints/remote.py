@@ -220,7 +220,9 @@ async def acmg(request: Request):
     client = httpx_client_wrapper()
 
     # Try auto-acmg first (handles all variant types: SNVs, indels, etc.)
-    auto_acmg_rating = await _call_auto_acmg(client, chromosome, position, reference, alternative, build)
+    auto_acmg_rating = await _call_auto_acmg(
+        client, chromosome, position, reference, alternative, build
+    )
     if auto_acmg_rating is not None:
         return JSONResponse(auto_acmg_rating)
 
@@ -267,7 +269,10 @@ async def acmg_strucvar(request: Request):
     genome_release = query_params.get("genome_release", "GRCh38")
 
     if not sv_type or not chromosome or not start or not end:
-        return Response(status_code=400, content="Missing query parameters (sv_type, chromosome, start, end required)")
+        return Response(
+            status_code=400,
+            content="Missing query parameters (sv_type, chromosome, start, end required)",
+        )
 
     client = httpx_client_wrapper()
     result = await _call_auto_acmg_strucvar(client, sv_type, chromosome, start, end, genome_release)

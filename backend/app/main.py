@@ -56,7 +56,7 @@ if settings.SENTRY_DSN and settings.DEBUG:  # pragma: no cover
 
     @app.get("/sentry-debug")
     async def trigger_error():
-        division_by_zero = 1 / 0
+        division_by_zero = 1 / 0  # noqa: F841
 
 
 # Set all CORS enabled origins

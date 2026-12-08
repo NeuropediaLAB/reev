@@ -25,7 +25,7 @@ StrucvarName: TypeAlias = constr(  # type: ignore
 
 #: Type for either a sequence or a structural variant name.
 VarName: TypeAlias = constr(  # type: ignore
-    min_length=1, strip_whitespace=True, pattern=f"{RE_SEQVAR}|{RE_STRUCVAR}"
+    min_length=1, strip_whitespace=True, pattern=f"{RE_SEQVAR}|{RE_STRUCVAR}"  # noqa: F722
 )
 
 #: Type for a HGNC ID.

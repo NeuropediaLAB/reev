@@ -31,8 +31,10 @@ async def _get_case_or_403(
     db: AsyncSession, case_id: uuid.UUID, user: User, *, superuser_ok: bool = False
 ) -> CaseInfo:
     case = (
-        await db.execute(select(CaseInfo).where(CaseInfo.id == case_id))
-    ).scalars().first()
+        (await db.execute(select(CaseInfo).where(CaseInfo.id == case_id)))  # type: ignore[arg-type]
+        .scalars()
+        .first()
+    )
     if case is None:
         raise HTTPException(status_code=404, detail="Case not found")
     if case.user != user.id and not (superuser_ok and user.is_superuser):
@@ -42,20 +44,22 @@ async def _get_case_or_403(
 
 async def _latest_assessment(db: AsyncSession, variant_id: uuid.UUID):
     return (
-        await db.execute(
-            select(AcmgAssessment)
-            .where(AcmgAssessment.case_variant == variant_id)
-            .order_by(AcmgAssessment.created_at.desc())
-            .limit(1)
+        (
+            await db.execute(
+                select(AcmgAssessment)
+                .where(AcmgAssessment.case_variant == variant_id)
+                .order_by(AcmgAssessment.created_at.desc())
+                .limit(1)
+            )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
 
 
 def _variant_read(variant: CaseVariant, latest) -> schemas.CaseVariantRead:
     out = schemas.CaseVariantRead.model_validate(variant)
-    out.latest = (
-        schemas.AcmgAssessmentRead.model_validate(latest) if latest is not None else None
-    )
+    out.latest = schemas.AcmgAssessmentRead.model_validate(latest) if latest is not None else None
     return out
 
 
@@ -68,12 +72,16 @@ async def list_case_variants(
     """List the variants followed in a case, with their latest classification."""
     await _get_case_or_403(db, case_id, user)
     variants = (
-        await db.execute(
-            select(CaseVariant)
-            .where(CaseVariant.case_info == case_id)
-            .order_by(CaseVariant.added_at.desc())
+        (
+            await db.execute(
+                select(CaseVariant)
+                .where(CaseVariant.case_info == case_id)
+                .order_by(CaseVariant.added_at.desc())
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     out = []
     for variant in variants:
         out.append(_variant_read(variant, await _latest_assessment(db, variant.id)))
@@ -90,14 +98,18 @@ async def add_case_variant(
     """Follow a variant in a case."""
     case = await _get_case_or_403(db, case_id, user)
     exists = (
-        await db.execute(
-            select(CaseVariant).where(
-                CaseVariant.case_info == case_id,
-                CaseVariant.obj_type == payload.obj_type.value,
-                CaseVariant.obj_id == payload.obj_id,
+        (
+            await db.execute(
+                select(CaseVariant).where(
+                    CaseVariant.case_info == case_id,
+                    CaseVariant.obj_type == payload.obj_type.value,
+                    CaseVariant.obj_id == payload.obj_id,
+                )
             )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
     if exists is not None:
         raise HTTPException(status_code=409, detail="Variant already followed in this case")
 
@@ -158,7 +170,11 @@ async def add_case_variant_from_hgvs(
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=502, detail=f"dotty no disponible: {exc}") from exc
     if resp.is_error:
-        detail = (resp.json() or {}).get("detail") if resp.headers.get("content-type", "").startswith("application/json") else None
+        detail = (
+            (resp.json() or {}).get("detail")
+            if resp.headers.get("content-type", "").startswith("application/json")
+            else None
+        )
         raise HTTPException(
             status_code=422,
             detail=(
@@ -229,14 +245,18 @@ async def add_case_variant_from_hgvs(
         )
 
     exists = (
-        await db.execute(
-            select(CaseVariant).where(
-                CaseVariant.case_info == case.id,
-                CaseVariant.obj_type == "seqvar",
-                CaseVariant.obj_id == obj_id,
+        (
+            await db.execute(
+                select(CaseVariant).where(
+                    CaseVariant.case_info == case.id,
+                    CaseVariant.obj_type == "seqvar",
+                    CaseVariant.obj_id == obj_id,
+                )
             )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
     if exists is not None:
         raise HTTPException(
             status_code=409,
@@ -287,12 +307,16 @@ async def update_case_variant(
     """Edit a followed variant (including whether it is re-analysed)."""
     await _get_case_or_403(db, case_id, user)
     variant = (
-        await db.execute(
-            select(CaseVariant).where(
-                CaseVariant.id == variant_id, CaseVariant.case_info == case_id
+        (
+            await db.execute(
+                select(CaseVariant).where(
+                    CaseVariant.id == variant_id, CaseVariant.case_info == case_id
+                )
             )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
     if variant is None:
         raise HTTPException(status_code=404, detail="Case variant not found")
     for field, value in payload.model_dump(exclude_unset=True).items():
@@ -316,9 +340,7 @@ async def delete_case_variant(
     """
     await _get_case_or_403(db, case_id, user)
     await db.execute(
-        delete(CaseVariant).where(
-            CaseVariant.id == variant_id, CaseVariant.case_info == case_id
-        )
+        delete(CaseVariant).where(CaseVariant.id == variant_id, CaseVariant.case_info == case_id)
     )
     await db.commit()
 
@@ -336,12 +358,16 @@ async def variant_history(
     """Full ACMG classification history of a followed variant."""
     await _get_case_or_403(db, case_id, user)
     rows = (
-        await db.execute(
-            select(AcmgAssessment)
-            .where(AcmgAssessment.case_variant == variant_id)
-            .order_by(AcmgAssessment.created_at.desc())
+        (
+            await db.execute(
+                select(AcmgAssessment)
+                .where(AcmgAssessment.case_variant == variant_id)
+                .order_by(AcmgAssessment.created_at.desc())
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     return [schemas.AcmgAssessmentRead.model_validate(r) for r in rows]
 
 
@@ -358,12 +384,16 @@ async def reanalyze_variant(
     """Re-run the ACMG classification of one variant right now."""
     await _get_case_or_403(db, case_id, user)
     variant = (
-        await db.execute(
-            select(CaseVariant).where(
-                CaseVariant.id == variant_id, CaseVariant.case_info == case_id
+        (
+            await db.execute(
+                select(CaseVariant).where(
+                    CaseVariant.id == variant_id, CaseVariant.case_info == case_id
+                )
             )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
     if variant is None:
         raise HTTPException(status_code=404, detail="Case variant not found")
 
@@ -390,9 +420,7 @@ async def reanalyze_case(
 ):
     """Re-run the ACMG classification of every followed variant of a case."""
     await _get_case_or_403(db, case_id, user)
-    run = await service.run_reanalysis(
-        db, trigger="manual", user_id=user.id, case_ids=[case_id]
-    )
+    run = await service.run_reanalysis(db, trigger="manual", user_id=user.id, case_ids=[case_id])
     return schemas.ReanalysisRunRead.model_validate(run)
 
 
@@ -408,9 +436,7 @@ async def list_alerts(
     stmt = select(ReanalysisAlert).where(ReanalysisAlert.case_info == case_id)
     if only_unread:
         stmt = stmt.where(ReanalysisAlert.read_at.is_(None))
-    rows = (
-        await db.execute(stmt.order_by(ReanalysisAlert.created_at.desc()))
-    ).scalars().all()
+    rows = (await db.execute(stmt.order_by(ReanalysisAlert.created_at.desc()))).scalars().all()
     return [schemas.ReanalysisAlertRead.model_validate(r) for r in rows]
 
 
@@ -424,12 +450,16 @@ async def mark_alert_read(
     """Mark an alert as read."""
     await _get_case_or_403(db, case_id, user)
     alert = (
-        await db.execute(
-            select(ReanalysisAlert).where(
-                ReanalysisAlert.id == alert_id, ReanalysisAlert.case_info == case_id
+        (
+            await db.execute(
+                select(ReanalysisAlert).where(
+                    ReanalysisAlert.id == alert_id, ReanalysisAlert.case_info == case_id
+                )
             )
         )
-    ).scalars().first()
+        .scalars()
+        .first()
+    )
     if alert is None:
         raise HTTPException(status_code=404, detail="Alert not found")
     if alert.read_at is None:
@@ -448,8 +478,10 @@ async def case_summary(
     """Counters for the case view: variants, followed, unread alerts, last run."""
     await _get_case_or_403(db, case_id, user)
     variants = (
-        await db.execute(select(CaseVariant).where(CaseVariant.case_info == case_id))
-    ).scalars().all()
+        (await db.execute(select(CaseVariant).where(CaseVariant.case_info == case_id)))
+        .scalars()
+        .all()
+    )
     by_class: dict[str, int] = {}
     for variant in variants:
         latest = await _latest_assessment(db, variant.id)
@@ -464,10 +496,10 @@ async def case_summary(
         )
     ).scalar_one()
     last_run = (
-        await db.execute(
-            select(ReanalysisRun).order_by(ReanalysisRun.started_at.desc()).limit(1)
-        )
-    ).scalars().first()
+        (await db.execute(select(ReanalysisRun).order_by(ReanalysisRun.started_at.desc()).limit(1)))
+        .scalars()
+        .first()
+    )
     return schemas.CaseArchiveSummary(
         n_variants=len(variants),
         n_followed=sum(1 for v in variants if v.follow),
@@ -486,8 +518,12 @@ async def list_data_versions(
 ):
     """Versions of the reference databases seen by the instance."""
     rows = (
-        await db.execute(
-            select(DataVersion).order_by(DataVersion.source, DataVersion.first_seen_at.desc())
+        (
+            await db.execute(
+                select(DataVersion).order_by(DataVersion.source, DataVersion.first_seen_at.desc())
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     return [schemas.DataVersionRead.model_validate(r) for r in rows]

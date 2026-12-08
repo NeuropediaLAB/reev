@@ -37,24 +37,22 @@ async def test_list_submittingorg(
     test_user: User,
 ):
     # create new submitting org
-    orgs = [
-        await crud.submittingorg.create(
-            db_session,
-            obj_in=SubmittingOrgCreate(
-                owner=test_user.id,
-                label="my-org-1",
-                clinvar_api_token="my-token",
-            ),
+    await crud.submittingorg.create(
+        db_session,
+        obj_in=SubmittingOrgCreate(
+            owner=test_user.id,
+            label="my-org-1",
+            clinvar_api_token="my-token",
         ),
-        await crud.submittingorg.create(
-            db_session,
-            obj_in=SubmittingOrgCreate(
-                owner=test_user.id,
-                label="my-org-2",
-                clinvar_api_token="my-token",
-            ),
+    )
+    await crud.submittingorg.create(
+        db_session,
+        obj_in=SubmittingOrgCreate(
+            owner=test_user.id,
+            label="my-org-2",
+            clinvar_api_token="my-token",
         ),
-    ]
+    )
     # run the tests
     response = client_user.get(
         f"{settings.API_V1_STR}/clinvarsub/submittingorgs/",

@@ -1,11 +1,9 @@
-import logging
-
 import pytest
 from faker.providers.lorem import Provider as LoremProvider
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import crud
-from app.models.clinvarsub import SubmissionActivityStatus, SubmissionThreadStatus, VariantPresence
+from app.models.clinvarsub import SubmissionThreadStatus, VariantPresence
 from app.schemas.clinvarsub import (
     SubmissionActivityCreate,
     SubmissionThreadCreate,

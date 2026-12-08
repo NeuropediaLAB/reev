@@ -22,9 +22,7 @@ api_router.include_router(acmgseqvar.router, prefix="/acmgseqvar", tags=["acmgse
 api_router.include_router(adminmsgs.router, prefix="/adminmsgs", tags=["adminmsgs"])
 api_router.include_router(utils.router, prefix="/utils", tags=["utils"])
 api_router.include_router(caseinfo.router, prefix="/caseinfo", tags=["caseinfo"])
-api_router.include_router(
-    casearchive.router, prefix="/casearchive", tags=["casearchive"]
-)
+api_router.include_router(casearchive.router, prefix="/casearchive", tags=["casearchive"])
 api_router.include_router(clinvarsub.router, prefix="/clinvarsub", tags=["clinvarsub"])
 
 api_router.include_router(
