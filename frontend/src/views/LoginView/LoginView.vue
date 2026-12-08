@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
-import { useI18n } from 'vue-i18n'
 
 import { AuthClient, type OAuth2Provider } from '@/api/auth'
 import { useUserStore } from '@/stores/user'

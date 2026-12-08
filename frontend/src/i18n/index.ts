@@ -28,7 +28,7 @@ const i18n = createI18n({
   // Messages are loosely typed so the translation trees can grow freely without
   // breaking `vue-tsc` as new keys are added.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  messages: { en, es } as any,
+  messages: { en, es } as any
 })
 
 /** Switch the active language and persist the choice. */

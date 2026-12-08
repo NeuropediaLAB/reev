@@ -31,10 +31,7 @@ export function normalizeQueryTerm(queryTerm: string): string {
   const term = queryTerm.trim().replace(/\s+/g, ' ')
   // "NM_006767.4 c.1199T>C" -> "NM_006767.4:c.1199T>C"
   // "ENST00000333634.12 c.1199T>C" -> "ENST00000333634.12:c.1199T>C"
-  return term.replace(
-    /^((?:[NX][MRGCTW]_|ENS[A-Z]*[GT])\d+\.\d+)\s+([cngm]\.)/i,
-    '$1:$2'
-  )
+  return term.replace(/^((?:[NX][MRGCTW]_|ENS[A-Z]*[GT])\d+\.\d+)\s+([cngm]\.)/i, '$1:$2')
 }
 
 /**

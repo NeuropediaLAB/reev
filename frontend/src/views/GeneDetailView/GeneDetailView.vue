@@ -19,9 +19,9 @@ import { type GenomeBuild, guessGenomeBuild } from '@bihealth/reev-frontend-lib/
 import { StoreState } from '@bihealth/reev-frontend-lib/stores'
 import { useGeneInfoStore } from '@bihealth/reev-frontend-lib/stores/geneInfo'
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
-import { useI18n } from 'vue-i18n'
 
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
@@ -158,7 +158,11 @@ const SECTIONS = computed<Section[]>(() => [
 
                 <v-list-group value="gene">
                   <template #activator="{ props: vProps }">
-                    <v-list-item v-bind="vProps" prepend-icon="mdi-dna" :title="$t('geneDetail.gene')" />
+                    <v-list-item
+                      v-bind="vProps"
+                      prepend-icon="mdi-dna"
+                      :title="$t('geneDetail.gene')"
+                    />
                   </template>
 
                   <v-list-item

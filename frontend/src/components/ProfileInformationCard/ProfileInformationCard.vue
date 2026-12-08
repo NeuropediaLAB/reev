@@ -117,7 +117,9 @@ onMounted(async () => {
 
               <div class="text-center">
                 <v-btn color="primary" class="text-center">
-                  <template v-if="userStore.currentUser.is_verified"> {{ $t('profileInfo.updateEmail') }} </template>
+                  <template v-if="userStore.currentUser.is_verified">
+                    {{ $t('profileInfo.updateEmail') }}
+                  </template>
                   <template v-else> {{ $t('profileInfo.verifyEmail') }} </template>
 
                   <v-dialog v-model="updateEmailShowDialog" activator="parent" width="auto">
@@ -236,7 +238,9 @@ onMounted(async () => {
         <v-spacer></v-spacer>
       </v-row>
       <v-row class="mt-3 mb-0" justify="center">
-        <v-btn id="login" prepend-icon="mdi-key-variant" @click="logout"> {{ $t('nav.logout') }} </v-btn>
+        <v-btn id="login" prepend-icon="mdi-key-variant" @click="logout">
+          {{ $t('nav.logout') }}
+        </v-btn>
       </v-row>
     </v-card>
   </div>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
-import { useI18n } from 'vue-i18n'
 
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { useUserStore } from '@/stores/user'
@@ -83,7 +83,9 @@ enum AdminSection {
   SendTestEmail = 'admin-email-test'
 }
 
-const ADMIN_PAGES = computed(() => [{ id: AdminSection.SendTestEmail, title: t('profileView.testEmail') }])
+const ADMIN_PAGES = computed(() => [
+  { id: AdminSection.SendTestEmail, title: t('profileView.testEmail') }
+])
 
 const currentSection = ref<ProfileSection | ClinvarsubSection | AdminSection>(
   ProfileSection.GeneralInfo

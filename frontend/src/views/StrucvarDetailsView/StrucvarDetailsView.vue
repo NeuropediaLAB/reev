@@ -20,9 +20,9 @@ import { StoreState } from '@bihealth/reev-frontend-lib/stores'
 import { useGeneInfoStore } from '@bihealth/reev-frontend-lib/stores/geneInfo'
 import { useStrucvarInfoStore } from '@bihealth/reev-frontend-lib/stores/strucvarInfo'
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
-import { useI18n } from 'vue-i18n'
 
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
@@ -166,7 +166,10 @@ const loadDataToStore = async () => {
   try {
     strucvar.value = resolveStrucvar(props.strucvarDesc, genomeBuild)
   } catch (err) {
-    errorMessage.value = t('strucvarDetails.invalidStrucvar', { desc: props.strucvarDesc, err: String(err) })
+    errorMessage.value = t('strucvarDetails.invalidStrucvar', {
+      desc: props.strucvarDesc,
+      err: String(err)
+    })
     return
   }
 
@@ -360,7 +363,9 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                 <v-list-group value="strucvar">
                   <template #activator="{ props: vProps }">
                     <v-list-item :value="vProps" prepend-icon="mdi-magnify-expand" v-bind="vProps">
-                      <v-list-item-title class="text-no-break"> {{ $t('seqvarDetails.variantDetails') }} </v-list-item-title>
+                      <v-list-item-title class="text-no-break">
+                        {{ $t('seqvarDetails.variantDetails') }}
+                      </v-list-item-title>
                     </v-list-item>
                   </template>
 
@@ -474,7 +479,9 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
         {{ errSnackbarMsg }}
 
         <template #actions>
-          <v-btn color="red" variant="text" @click="errSnackbarShow = false"> {{ $t('common.close') }} </v-btn>
+          <v-btn color="red" variant="text" @click="errSnackbarShow = false">
+            {{ $t('common.close') }}
+          </v-btn>
         </template>
       </v-snackbar>
     </v-main>

@@ -8,7 +8,9 @@ import ClinvarsubThreadList from '../ClinvarsubCard/ClinvarsubThreadList.vue'
 <template>
   <v-card>
     <v-card-title class="pb-0"> {{ $t('profileSubmissionActivity.title') }} </v-card-title>
-    <v-card-subtitle class="text-overline"> {{ $t('profileSubmissionActivity.subtitle') }} </v-card-subtitle>
+    <v-card-subtitle class="text-overline">
+      {{ $t('profileSubmissionActivity.subtitle') }}
+    </v-card-subtitle>
     <v-card-text>
       <p class="text-body-1">
         {{ $t('profileSubmissionActivity.intro') }}

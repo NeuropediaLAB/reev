@@ -52,7 +52,9 @@ watch(
     <div v-else>
       <div class="text-h2 mb-6 mt-6">#{{ separateIt(geneRank?.rank) }}</div>
       <div class="text-caption" style="font-size: 120% !important">
-        {{ $t('cadaRanking.outOf', { count: separateIt(cadaPrioStore?.geneRanking?.length ?? 0) }) }}
+        {{
+          $t('cadaRanking.outOf', { count: separateIt(cadaPrioStore?.geneRanking?.length ?? 0) })
+        }}
       </div>
       <div class="text-caption font-weight-bold mt-3" style="font-size: 120% !important">
         <!-- eslint-disable vue/no-v-html -->

@@ -26,7 +26,9 @@ onMounted(() => acmgRatingStore.listAcmgRatings())
     <v-card-title>{{ $t('profileSeqvarAcmg.title') }}</v-card-title>
 
     <v-card-text>
-      <div v-if="acmgRatingStore.acmgRatings.length === 0">{{ $t('profileSeqvarAcmg.noRatings') }}</div>
+      <div v-if="acmgRatingStore.acmgRatings.length === 0">
+        {{ $t('profileSeqvarAcmg.noRatings') }}
+      </div>
 
       <div v-else>
         <v-table density="compact">

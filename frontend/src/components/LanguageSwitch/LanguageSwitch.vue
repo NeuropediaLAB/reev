@@ -4,10 +4,10 @@ Persists the choice in localStorage and refreshes the document title.
 -->
 <script setup lang="ts">
 import { nextTick } from 'vue'
-import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
-import { SUPPORTED_LOCALES, type SupportedLocale, setLocale, currentLocale } from '@/i18n'
+import { SUPPORTED_LOCALES, type SupportedLocale, currentLocale, setLocale } from '@/i18n'
 
 const { t } = useI18n()
 const route = useRoute()

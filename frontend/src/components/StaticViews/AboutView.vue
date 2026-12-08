@@ -51,7 +51,8 @@ const Acknowledgements: AcknowledgementsType = {
       </p>
       <p>
         {{ $t('about.docsIntro') }}
-        <a href="https://reev.readthedocs.io/en/latest/">{{ $t('about.docs') }}</a>.
+        <a href="https://reev.readthedocs.io/en/latest/">{{ $t('about.docs') }}</a
+        >.
       </p>
     </v-card-text>
     <v-card-title>{{ $t('about.acknowledgements') }}</v-card-title>

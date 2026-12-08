@@ -11,8 +11,8 @@ import { defineAsyncComponent, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 
-import { performSearch } from '@/lib/utils'
 import LanguageSwitch from '@/components/LanguageSwitch/LanguageSwitch.vue'
+import { performSearch } from '@/lib/utils'
 
 // Define the async components.
 const SearchBar = defineAsyncComponent(() => import('@/components/SearchBar/SearchBar.vue'))
@@ -115,11 +115,7 @@ function toggleTheme() {
           <v-list-item id="terms" to="/info#terms-of-use">
             <v-list-item-title> {{ $t('nav.terms') }} </v-list-item-title>
           </v-list-item>
-          <v-list-item
-            id="db-monitor"
-            href="https://monitor.neuropedialab.org/"
-            target="_blank"
-          >
+          <v-list-item id="db-monitor" href="https://monitor.neuropedialab.org/" target="_blank">
             <v-list-item-title> {{ $t('nav.dbMonitor') }} </v-list-item-title>
           </v-list-item>
           <v-list-item

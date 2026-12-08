@@ -209,7 +209,9 @@ const editorCancel = () => {
         </v-btn>
       </div>
     </v-card-title>
-    <v-card-subtitle class="text-overline"> {{ $t('profileOrgs.registerSubtitle') }} </v-card-subtitle>
+    <v-card-subtitle class="text-overline">
+      {{ $t('profileOrgs.registerSubtitle') }}
+    </v-card-subtitle>
 
     <v-card-text class="mt-3">
       <v-data-table-server

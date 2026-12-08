@@ -584,21 +584,19 @@ const onSubmitRequest = async () => {
       </template>
 
       <template v-else-if="display === Display.Stepper">
-        <v-stepper
-          v-model="currentStep"
-          alt-labels
-          :items="stepItems"
-          :flat="true"
-          :elevation="0"
-        >
+        <v-stepper v-model="currentStep" alt-labels :items="stepItems" :flat="true" :elevation="0">
           <template #[`prev`]>
             <template
               v-if="v$prepareModel.$errors.length > 0 || v$createUpdateModel.$errors.length > 0"
             >
-              <v-btn color="error" @click="() => onClickNext()"> {{ $t('clinvarSub.fixErrors') }} </v-btn>
+              <v-btn color="error" @click="() => onClickNext()">
+                {{ $t('clinvarSub.fixErrors') }}
+              </v-btn>
             </template>
             <template v-else>
-              <v-btn color="primary" @click="() => onClickPrevious()"> {{ $t('clinvarSub.previous') }} </v-btn>
+              <v-btn color="primary" @click="() => onClickPrevious()">
+                {{ $t('clinvarSub.previous') }}
+              </v-btn>
             </template>
           </template>
           <template #[`next`]>
@@ -610,10 +608,14 @@ const onSubmitRequest = async () => {
                 v$prepareModel.$errors.length > 0 || v$createUpdateModel.$errors.length > 0
               "
             >
-              <v-btn color="error" @click="() => onClickNext()"> {{ $t('clinvarSub.fixErrors') }} </v-btn>
+              <v-btn color="error" @click="() => onClickNext()">
+                {{ $t('clinvarSub.fixErrors') }}
+              </v-btn>
             </template>
             <template v-else>
-              <v-btn color="primary" @click="() => onClickNext()"> {{ $t('clinvarSub.next') }} </v-btn>
+              <v-btn color="primary" @click="() => onClickNext()">
+                {{ $t('clinvarSub.next') }}
+              </v-btn>
             </template>
           </template>
 
@@ -859,7 +861,8 @@ const onSubmitRequest = async () => {
               <p class="pb-3 text-body-1">
                 {{ $t('clinvarSub.createUpdateIntro') }}
                 <template v-if="prepareModelState.hasScv"> {{ $t('clinvarSub.update') }} </template>
-                <template v-else> {{ $t('clinvarSub.creation') }} </template> {{ $t('clinvarSub.createOrUpdate') }}
+                <template v-else> {{ $t('clinvarSub.creation') }} </template>
+                {{ $t('clinvarSub.createOrUpdate') }}
                 <template v-if="prepareModelState.hasScv">
                   {{ $t('clinvarSub.originalSubmitterNote') }}
                 </template>
@@ -882,7 +885,9 @@ const onSubmitRequest = async () => {
                     <template v-if="prepareModelState.hasScv">
                       {{ prepareModelState.scv }}
                     </template>
-                    <span v-else class="text-grey-darken-2"> {{ $t('clinvarSub.assignedAfterCreation') }} </span>
+                    <span v-else class="text-grey-darken-2">
+                      {{ $t('clinvarSub.assignedAfterCreation') }}
+                    </span>
                   </div>
 
                   <div class="text-overline pt-6">{{ $t('clinvarSub.caseConditions') }}</div>
@@ -933,7 +938,9 @@ const onSubmitRequest = async () => {
                   </div>
                 </v-col>
                 <v-col v-if="strucvar" cols="4">
-                  <div class="text-overline">{{ $t('clinvarSub.structuralVariantInformation') }}</div>
+                  <div class="text-overline">
+                    {{ $t('clinvarSub.structuralVariantInformation') }}
+                  </div>
                   <div class="text-caption">{{ $t('clinvarSub.referenceCopyNumber') }}</div>
                   <div
                     class="text-body-1"
@@ -956,7 +963,9 @@ const onSubmitRequest = async () => {
                     </template>
                     <template v-else>{{ $t('clinvarSub.na') }}</template>
                   </div>
-                  <div class="pt-3 text-caption">{{ $t('clinvarSub.structVarDetectionMethod') }}</div>
+                  <div class="pt-3 text-caption">
+                    {{ $t('clinvarSub.structVarDetectionMethod') }}
+                  </div>
                   <div
                     class="text-body-1"
                     :class="{
@@ -979,7 +988,9 @@ const onSubmitRequest = async () => {
                   @click="onSubmitRequest()"
                 >
                   {{ $t('clinvarSub.submit') }}
-                  <template v-if="prepareModelState.hasScv"> {{ $t('clinvarSub.update') }} </template>
+                  <template v-if="prepareModelState.hasScv">
+                    {{ $t('clinvarSub.update') }}
+                  </template>
                   <template v-else> {{ $t('clinvarSub.creation') }} </template>
                   {{ $t('clinvarSub.request') }}
                 </v-btn>

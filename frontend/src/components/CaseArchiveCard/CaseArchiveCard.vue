@@ -149,7 +149,11 @@ onMounted(async () => {
             }}
           </v-chip>
           <v-chip variant="tonal" prepend-icon="mdi-eye">
-            {{ $t('caseArchiveCard.summary.followed', { count: caseArchiveStore.summary?.n_followed ?? '–' }) }}
+            {{
+              $t('caseArchiveCard.summary.followed', {
+                count: caseArchiveStore.summary?.n_followed ?? '–'
+              })
+            }}
           </v-chip>
           <v-chip
             v-for="(count, acmgClass) in caseArchiveStore.summary?.by_class ?? {}"
@@ -165,7 +169,9 @@ onMounted(async () => {
             color="warning"
             prepend-icon="mdi-bell"
           >
-            {{ $t('caseArchiveCard.summary.unreadAlerts', { count: caseArchiveStore.nAlertsUnread }) }}
+            {{
+              $t('caseArchiveCard.summary.unreadAlerts', { count: caseArchiveStore.nAlertsUnread })
+            }}
           </v-chip>
           <v-chip
             v-if="caseArchiveStore.summary?.last_run"
@@ -257,7 +263,9 @@ onMounted(async () => {
 
         <!-- Unread alerts -->
         <v-card v-if="unreadAlerts.length" variant="tonal" color="warning" class="mb-4">
-          <v-card-title class="text-subtitle-1">{{ $t('caseArchiveCard.alerts.title') }}</v-card-title>
+          <v-card-title class="text-subtitle-1">{{
+            $t('caseArchiveCard.alerts.title')
+          }}</v-card-title>
           <v-list density="compact" bg-color="transparent">
             <v-list-item v-for="alert in unreadAlerts" :key="alert.id">
               <template #prepend>
@@ -400,8 +408,12 @@ onMounted(async () => {
       <v-card-actions>
         <v-spacer />
         <v-btn @click="showImportDialog = false">{{ $t('common.cancel') }}</v-btn>
-        <v-btn color="primary" @click="doImport(false)">{{ $t('caseArchiveCard.importDialog.import') }}</v-btn>
-        <v-btn color="secondary" @click="doImport(true)">{{ $t('caseArchiveCard.importDialog.importOverwrite') }}</v-btn>
+        <v-btn color="primary" @click="doImport(false)">{{
+          $t('caseArchiveCard.importDialog.import')
+        }}</v-btn>
+        <v-btn color="secondary" @click="doImport(true)">{{
+          $t('caseArchiveCard.importDialog.importOverwrite')
+        }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

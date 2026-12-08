@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
+
 import { resolveSeqvar } from './query'
 
 describe('resolveSeqvar con obj_id real de casearchive', () => {

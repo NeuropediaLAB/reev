@@ -162,8 +162,12 @@ watch(
       {{ item.effective_scv ?? 'N/A' }}
     </template>
     <template #[`item.operation`]="{ item }">
-      <template v-if="item.desired_presence == VariantPresence.Absent">{{ $t('clinvarThreadList.opDelete') }}</template>
-      <template v-else-if="item.desired_presence == VariantPresence.Present">{{ $t('clinvarThreadList.opCreate') }}</template>
+      <template v-if="item.desired_presence == VariantPresence.Absent">{{
+        $t('clinvarThreadList.opDelete')
+      }}</template>
+      <template v-else-if="item.desired_presence == VariantPresence.Present">{{
+        $t('clinvarThreadList.opCreate')
+      }}</template>
       <template v-else>{{ $t('clinvarThreadList.opUpdate') }}</template>
     </template>
     <template #[`item.status`]="{ item }">

@@ -22,6 +22,8 @@ describe.concurrent('TermsView', async () => {
     expect(wrapper.text()).toContain(
       'neuropediaLAB-REEV es un software solo para uso en investigación'
     )
-    expect(wrapper.text()).toContain('El software se proporciona "tal cual", sin garantía de ningún tipo')
+    expect(wrapper.text()).toContain(
+      'El software se proporciona "tal cual", sin garantía de ningún tipo'
+    )
   })
 })
