@@ -13,18 +13,50 @@ import { Events as UserStoreEvents, useUserStore } from '@/stores/user'
 
 import { DEFAULT_CASE_INFO, LOCAL_STORAGE_PREFIX } from './constants'
 
+/** True if the given case id belongs to a real (server) case, not the placeholder. */
+const isRealCaseId = (id: string | undefined): id is string => !!id && id !== DEFAULT_CASE_INFO.id
+
 export const useCaseInfoStore = defineStore('caseInfo', () => {
   /** Current storage mode, set on initialization. */
   const storageMode = ref<StorageMode>(StorageMode.Local)
   /** The current store state. */
   const storeState = ref<StoreState>(StoreState.Initial)
 
-  /** Currently stored case information. */
+  /** Currently stored case information (the active case). */
   const caseInfo = ref<CaseInfo>(structuredClone(DEFAULT_CASE_INFO))
+  /** All case information records of the current user (server mode only). */
+  const caseList = ref<CaseInfo[]>([])
+  /** The id of the currently active case, persisted across reloads. */
+  const activeCaseId = ref<string | null>(null)
 
   /** Clear all data from store. */
   const clearData = () => {
     caseInfo.value = structuredClone(DEFAULT_CASE_INFO)
+  }
+
+  /** Persist the id of the active case in the local storage. */
+  const persistActiveCaseId = (id: string | null) => {
+    activeCaseId.value = id
+    if (id) {
+      localStorage.setItem(`${LOCAL_STORAGE_PREFIX}.activeCaseId`, id)
+    } else {
+      localStorage.removeItem(`${LOCAL_STORAGE_PREFIX}.activeCaseId`)
+    }
+  }
+
+  /**
+   * Make the given case the active one: update `caseInfo`, the persisted active
+   * id, and the matching entry in `caseList`.
+   *
+   * @param caseData the case to activate
+   */
+  const setActiveCase = (caseData: CaseInfo) => {
+    caseInfo.value = caseData
+    persistActiveCaseId(isRealCaseId(caseData.id) ? caseData.id : null)
+    const idx = caseList.value.findIndex((item) => item.id === caseData.id)
+    if (idx >= 0) {
+      caseList.value[idx] = caseData
+    }
   }
 
   /** Refresh the `cadaPrioStore` when the current case's terms change. */
@@ -107,17 +139,27 @@ export const useCaseInfoStore = defineStore('caseInfo', () => {
         const client = new CaseInfoClient()
         // `/caseinfo/list` instead of `/caseinfo/get`: the latter answers 404 when
         // the user has no case yet, which shows up as a console network error.
-        const result = await client.fetchExistingCaseInfo()
-        if (result === null) {
-          // no case stored on the server yet, keep the defaults
+        const result = await client.fetchCaseInfoList()
+        if (!Array.isArray(result)) {
+          // request failed (e.g. not authorized): keep the defaults
           clearData()
+          caseList.value = []
+          persistActiveCaseId(null)
           storeState.value = StoreState.Active
           return
         }
-        if (!isCaseInfo$Api(result)) {
-          throw new Error('Response is not a valid case info')
+        caseList.value = result.map((item) => CaseInfo.fromJson(item))
+        if (caseList.value.length === 0) {
+          // no case stored on the server yet, keep the defaults
+          clearData()
+          persistActiveCaseId(null)
+          storeState.value = StoreState.Active
+          return
         }
-        caseInfo.value = CaseInfo.fromJson(result)
+        // select the persisted active case, falling back to the first one
+        const persistedId = localStorage.getItem(`${LOCAL_STORAGE_PREFIX}.activeCaseId`)
+        const selected = caseList.value.find((item) => item.id === persistedId) ?? caseList.value[0]
+        setActiveCase(selected)
 
         // refresh CADA prio store after loading case
         await refreshCadaPrioStore()
@@ -127,6 +169,49 @@ export const useCaseInfoStore = defineStore('caseInfo', () => {
         clearData()
         storeState.value = StoreState.Active
       }
+    }
+  }
+
+  /**
+   * Switch the active case to the one with the given id.
+   *
+   * @param id the case information id to activate
+   */
+  const selectCase = async (id: string) => {
+    const caseData = caseList.value.find((item) => item.id === id)
+    if (!caseData) {
+      return
+    }
+    setActiveCase(caseData)
+    await refreshCadaPrioStore()
+  }
+
+  /**
+   * Create a new case on the server and make it the active one.
+   *
+   * @param caseData the case data to create
+   */
+  const createCase = async (caseData: CaseInfo) => {
+    if (storageMode.value !== StorageMode.Server) {
+      return
+    }
+    storeState.value = StoreState.Loading
+    try {
+      const client = new CaseInfoClient()
+      const result = await client.createCaseInfo(caseData)
+      if (!isCaseInfo$Api(result)) {
+        throw new Error('Response is not a valid case info')
+      }
+      const created = CaseInfo.fromJson(result)
+      caseList.value = [...caseList.value, created]
+      setActiveCase(created)
+
+      // refresh CADA prio store after creating the case
+      await refreshCadaPrioStore()
+
+      storeState.value = StoreState.Active
+    } catch (e) {
+      storeState.value = StoreState.Error
     }
   }
 
@@ -144,60 +229,77 @@ export const useCaseInfoStore = defineStore('caseInfo', () => {
         JSON.stringify(CaseInfo.toJson(caseData))
       )
       storeState.value = StoreState.Active
-    } else {
-      storeState.value = StoreState.Loading
-      try {
-        const client = new CaseInfoClient()
-        const result: any = await client.fetchExistingCaseInfo()
-        if (result && result.detail === 'Unauthorized') {
-          storeState.value = StoreState.Error
-          return
-        } else if (result === null) {
-          // no case stored on the server yet, create it now
-          await client.createCaseInfo(caseData)
-        } else {
-          const updatedCase = await client.updateCaseInfo(caseData)
-          if (!isCaseInfo$Api(updatedCase)) {
-            throw new Error(`Response is not a valid case info: ${result.message}`)
-          }
-          caseInfo.value = CaseInfo.fromJson(updatedCase)
+      return
+    }
+    storeState.value = StoreState.Loading
+    try {
+      const client = new CaseInfoClient()
+      const id = isRealCaseId(caseData.id) ? caseData.id : undefined
+      if (id) {
+        const updatedCase = await client.updateCaseInfo(caseData, id)
+        if (!isCaseInfo$Api(updatedCase)) {
+          throw new Error('Response is not a valid case info')
         }
-
-        // refresh CADA prio store after loading case
-        await refreshCadaPrioStore()
-
-        storeState.value = StoreState.Active
-      } catch (e) {
-        storeState.value = StoreState.Error
+        setActiveCase(CaseInfo.fromJson(updatedCase))
+      } else {
+        // no case stored on the server yet, create it now
+        const created = await client.createCaseInfo(caseData)
+        if (!isCaseInfo$Api(created)) {
+          throw new Error('Response is not a valid case info')
+        }
+        const createdCase = CaseInfo.fromJson(created)
+        caseList.value = [...caseList.value, createdCase]
+        setActiveCase(createdCase)
       }
+
+      // refresh CADA prio store after loading case
+      await refreshCadaPrioStore()
+
+      storeState.value = StoreState.Active
+    } catch (e) {
+      storeState.value = StoreState.Error
     }
   }
 
-  /** Delete the case in the server or local storage. */
+  /** Delete the active case in the server or local storage. */
   const deleteCase = async () => {
     if (storageMode.value === StorageMode.Local) {
       storeState.value = StoreState.Loading
       localStorage.removeItem(`${LOCAL_STORAGE_PREFIX}.caseInfo`)
       clearData()
       storeState.value = StoreState.Active
-    } else {
-      storeState.value = StoreState.Loading
-      try {
-        const client = new CaseInfoClient()
-        const result = await client.deleteCaseInfo()
-        if (isFailureInfo(result) && result.message === 'Unauthorized') {
-          storeState.value = StoreState.Error
-          return
-        }
+      return
+    }
+    storeState.value = StoreState.Loading
+    try {
+      const client = new CaseInfoClient()
+      const id = isRealCaseId(caseInfo.value.id) ? caseInfo.value.id : undefined
+      if (!id) {
+        // no case to delete
         clearData()
-
-        // refresh CADA prio store after clearing the case
-        await refreshCadaPrioStore()
-
         storeState.value = StoreState.Active
-      } catch (e) {
-        storeState.value = StoreState.Error
+        return
       }
+      const result = await client.deleteCaseInfo(id)
+      if (isFailureInfo(result) && result.message === 'Unauthorized') {
+        storeState.value = StoreState.Error
+        return
+      }
+      // drop the case from the list and activate the next one (if any)
+      caseList.value = caseList.value.filter((item) => item.id !== id)
+      if (caseList.value.length > 0) {
+        setActiveCase(caseList.value[0])
+      } else {
+        clearData()
+        persistActiveCaseId(null)
+      }
+
+      // refresh CADA prio store after clearing the case
+      await refreshCadaPrioStore()
+
+      storeState.value = StoreState.Active
+    } catch (e) {
+      storeState.value = StoreState.Error
     }
   }
 
@@ -205,9 +307,13 @@ export const useCaseInfoStore = defineStore('caseInfo', () => {
     storageMode,
     storeState,
     caseInfo,
+    caseList,
+    activeCaseId,
     initialize,
     clearData,
     updateCase,
-    deleteCase
+    deleteCase,
+    selectCase,
+    createCase
   }
 })

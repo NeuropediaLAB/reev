@@ -815,3 +815,129 @@ async def test_delete_no_caseinfo(
     # assert:
     assert response.status_code == 404
     assert response.json() == {"detail": "Case Information not found"}
+
+
+# ------------------------------------------------------------------------------
+# api/v1/caseinfo multi-case: id-aware /get, /update, /delete for regular users
+# ------------------------------------------------------------------------------
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("test_user, client_user", [(REGUL, REGUL)], indirect=True)
+async def test_get_caseinfo_by_id_for_user(
+    db_session: AsyncSession,
+    client_user: TestClient,
+    test_user: User,
+):
+    """Test getting a specific caseinfo by id as regular user."""
+    _ = db_session
+    _ = test_user
+    # arrange: create two cases
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case1", "age_of_onset_month": 20},
+    )
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case2", "age_of_onset_month": 21},
+    )
+    response_list = client_user.get(f"{settings.API_V1_STR}/caseinfo/list/")
+    cases = {c["pseudonym"]: c["id"] for c in response_list.json()}
+    # act:
+    response = client_user.get(f"{settings.API_V1_STR}/caseinfo/get?id={cases['case2']}")
+    # assert:
+    assert response.status_code == 200
+    assert response.json()["id"] == cases["case2"]
+    assert response.json()["pseudonym"] == "case2"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("test_user, client_user", [(REGUL, REGUL)], indirect=True)
+async def test_update_caseinfo_by_id_for_user(
+    db_session: AsyncSession,
+    client_user: TestClient,
+    test_user: User,
+):
+    """Test updating a specific caseinfo by id as regular user."""
+    _ = db_session
+    _ = test_user
+    # arrange: create two cases
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case1", "age_of_onset_month": 20},
+    )
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case2", "age_of_onset_month": 21},
+    )
+    response_list = client_user.get(f"{settings.API_V1_STR}/caseinfo/list/")
+    cases = {c["pseudonym"]: c["id"] for c in response_list.json()}
+    # act: update case2 by id
+    response_update = client_user.put(
+        f"{settings.API_V1_STR}/caseinfo/update?id={cases['case2']}",
+        json={"pseudonym": "case2-updated", "age_of_onset_month": 22},
+    )
+    # assert: case2 is updated
+    assert response_update.status_code == 200
+    assert response_update.json()["id"] == cases["case2"]
+    assert response_update.json()["pseudonym"] == "case2-updated"
+    # case1 is untouched
+    response_get1 = client_user.get(f"{settings.API_V1_STR}/caseinfo/get?id={cases['case1']}")
+    assert response_get1.json()["pseudonym"] == "case1"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("test_user, client_user", [(REGUL, REGUL)], indirect=True)
+async def test_delete_caseinfo_by_id_for_user(
+    db_session: AsyncSession,
+    client_user: TestClient,
+    test_user: User,
+):
+    """Test deleting a specific caseinfo by id as regular user."""
+    _ = db_session
+    _ = test_user
+    # arrange: create two cases
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case1", "age_of_onset_month": 20},
+    )
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case2", "age_of_onset_month": 21},
+    )
+    response_list = client_user.get(f"{settings.API_V1_STR}/caseinfo/list/")
+    cases = {c["pseudonym"]: c["id"] for c in response_list.json()}
+    # act: delete case2 by id
+    response_delete = client_user.delete(
+        f"{settings.API_V1_STR}/caseinfo/delete?id={cases['case2']}"
+    )
+    # assert: case2 is deleted, case1 remains
+    assert response_delete.status_code == 200
+    assert response_delete.json()["id"] == cases["case2"]
+    response_list2 = client_user.get(f"{settings.API_V1_STR}/caseinfo/list/")
+    assert [c["pseudonym"] for c in response_list2.json()] == ["case1"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("test_user, client_user", [(REGUL, REGUL)], indirect=True)
+async def test_update_caseinfo_random_id_for_user(
+    db_session: AsyncSession,
+    client_user: TestClient,
+    test_user: User,
+):
+    """Test updating a caseinfo with a random id the user does not own."""
+    _ = db_session
+    _ = test_user
+    # arrange: create one case so the user is authenticated
+    client_user.post(
+        f"{settings.API_V1_STR}/caseinfo/create/",
+        json={"pseudonym": "case1", "age_of_onset_month": 20},
+    )
+    # act: update with a random id
+    response = client_user.put(
+        f"{settings.API_V1_STR}/caseinfo/update?id={uuid.uuid4()}",
+        json={"pseudonym": "nope", "age_of_onset_month": 20},
+    )
+    # assert:
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Case Information not found"}

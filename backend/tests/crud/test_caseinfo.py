@@ -108,3 +108,25 @@ async def test_get_by_user(db_session: AsyncSession, case_create: CaseInfoCreate
     assert caseinfo_postcreate.ethnicity == stored_item.ethnicity
     assert caseinfo_postcreate.zygosity == stored_item.zygosity
     assert caseinfo_postcreate.family_segregation == stored_item.family_segregation
+
+
+@pytest.mark.anyio
+async def test_get_by_user_and_id(db_session: AsyncSession, case_create: CaseInfoCreate):
+    """Test retrieving a caseinfo by user and id, including the ownership filter."""
+    # act:
+    caseinfo_postcreate = await crud.caseinfo.create(session=db_session, obj_in=case_create)
+    stored_item = await crud.caseinfo.get_by_user_and_id(
+        session=db_session,
+        user_id=caseinfo_postcreate.user,
+        id=caseinfo_postcreate.id,
+    )
+    # assert:
+    assert stored_item
+    assert caseinfo_postcreate.id == stored_item.id
+    # a different user must not retrieve the case (ownership filter)
+    other_user_item = await crud.caseinfo.get_by_user_and_id(
+        session=db_session,
+        user_id=uuid.uuid4(),
+        id=caseinfo_postcreate.id,
+    )
+    assert other_user_item is None

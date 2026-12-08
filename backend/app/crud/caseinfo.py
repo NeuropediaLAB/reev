@@ -18,3 +18,10 @@ class CrudCaseInfo(CrudBase[CaseInfo, CaseInfoCreate, CaseInfoUpdate]):
         query = select(self.model).filter(self.model.user == user_id)
         result = await session.execute(query)
         return result.scalars().first()
+
+    async def get_by_user_and_id(
+        self, session: AsyncSession, *, user_id: Any, id: Any
+    ) -> CaseInfo | None:
+        query = select(self.model).filter(self.model.user == user_id, self.model.id == id)
+        result = await session.execute(query)
+        return result.scalars().first()

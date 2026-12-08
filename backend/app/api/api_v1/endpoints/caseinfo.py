@@ -83,15 +83,22 @@ async def list_caseinfos_for_user(
 
 @router.get("/get", response_model=schemas.CaseInfoRead)
 async def get_caseinfo_for_user(
-    db: AsyncSession = Depends(deps.get_db), user: User = Depends(current_active_user)
+    id: str | None = None,
+    db: AsyncSession = Depends(deps.get_db),
+    user: User = Depends(current_active_user),
 ):
     """
     Get a Case Information for a current user.
 
+    :param id: optional Case Information id; defaults to the user's first case
+    :type id: str or None
     :return: Case Information
     :rtype: dict
     """
-    caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
+    if id:
+        caseinfo = await crud.caseinfo.get_by_user_and_id(db, user_id=user.id, id=id)
+    else:
+        caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
     if not caseinfo:  # pragma: no cover
         raise HTTPException(status_code=404, detail="Case Information not found")
     return caseinfo
@@ -101,6 +108,7 @@ async def get_caseinfo_for_user(
 @router.patch("/update", response_model=schemas.CaseInfoRead)
 async def update_caseinfo_for_user(
     caseinfoupdate: schemas.CaseInfoUpdate,
+    id: str | None = None,
     db: AsyncSession = Depends(deps.get_db),
     user: User = Depends(current_active_user),
 ):
@@ -109,12 +117,17 @@ async def update_caseinfo_for_user(
 
     :param caseinfo: Case Information to update
     :type caseinfo: dict or :class:`.schemas.CaseInfoUpdate`
+    :param id: optional Case Information id; defaults to the user's first case
+    :type id: str or None
     :return: Case Information
     :rtype: dict
     """
     caseinfoupdate.user = user.id
-    caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
-    if not caseinfo:  # pragma: no cover  # pragma: no cover
+    if id:
+        caseinfo = await crud.caseinfo.get_by_user_and_id(db, user_id=user.id, id=id)
+    else:
+        caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
+    if not caseinfo:  # pragma: no cover
         raise HTTPException(status_code=404, detail="Case Information not found")
     return await crud.caseinfo.update(db, db_obj=caseinfo, obj_in=caseinfoupdate)
 
@@ -142,15 +155,22 @@ async def delete_caseinfo(id: str, db: AsyncSession = Depends(deps.get_db)):
 
 @router.delete("/delete", response_model=schemas.CaseInfoRead)
 async def delete_caseinfo_for_user(
-    db: AsyncSession = Depends(deps.get_db), user: User = Depends(current_active_user)
+    id: str | None = None,
+    db: AsyncSession = Depends(deps.get_db),
+    user: User = Depends(current_active_user),
 ):
     """
     Delete a Case Information for a current user.
 
+    :param id: optional Case Information id; defaults to the user's first case
+    :type id: str or None
     :return: Case Information
     :rtype: dict
     """
-    caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
+    if id:
+        caseinfo = await crud.caseinfo.get_by_user_and_id(db, user_id=user.id, id=id)
+    else:
+        caseinfo = await crud.caseinfo.get_by_user(db, user_id=user.id)
     if not caseinfo:  # pragma: no cover
         raise HTTPException(status_code=404, detail="Case Information not found")
     return await crud.caseinfo.remove(db, id=caseinfo.id)

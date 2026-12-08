@@ -99,9 +99,10 @@ export class CaseInfoClient {
    * Updates the case information.
    *
    * @param caseInfo case information
+   * @param id optional case information id; defaults to the user's first case
    * @returns updated case information
    */
-  async updateCaseInfo(caseInfo: CaseInfo): Promise<ApiResponse> {
+  async updateCaseInfo(caseInfo: CaseInfo, id?: string): Promise<ApiResponse> {
     const postData = `{
       "pseudonym": "${caseInfo.pseudonym}",
       "diseases": ${JSON.stringify(caseInfo.diseases)},
@@ -114,7 +115,10 @@ export class CaseInfoClient {
       "zygosity": "${caseInfo.zygosity}",
       "family_segregation": ${caseInfo.familySegregation}
     }`
-    const response = await fetch(`${this.apiBaseUrl}caseinfo/update`, {
+    const url = id
+      ? `${this.apiBaseUrl}caseinfo/update?id=${encodeURIComponent(id)}`
+      : `${this.apiBaseUrl}caseinfo/update`
+    const response = await fetch(url, {
       method: 'PATCH',
       mode: 'cors',
       credentials: 'include',
@@ -130,10 +134,14 @@ export class CaseInfoClient {
   /**
    * Deletes the case information.
    *
+   * @param id optional case information id; defaults to the user's first case
    * @returns deleted case information
    */
-  async deleteCaseInfo(): Promise<ApiResponse> {
-    const response = await fetch(`${this.apiBaseUrl}caseinfo/delete`, {
+  async deleteCaseInfo(id?: string): Promise<ApiResponse> {
+    const url = id
+      ? `${this.apiBaseUrl}caseinfo/delete?id=${encodeURIComponent(id)}`
+      : `${this.apiBaseUrl}caseinfo/delete`
+    const response = await fetch(url, {
       method: 'DELETE',
       mode: 'cors',
       credentials: 'include',

@@ -32,6 +32,9 @@ const fetchMocker = createFetchMock(vi)
 /** Example item key */
 const ITEM_KEY = `${LOCAL_STORAGE_PREFIX}.caseInfo`
 
+/** Key under which the active case id is persisted. */
+const ACTIVE_CASE_ID_ITEM_KEY = `${LOCAL_STORAGE_PREFIX}.activeCaseId`
+
 describe('case store with logged in user', () => {
   beforeEach(() => {
     setActivePinia(
@@ -62,6 +65,7 @@ describe('case store with logged in user', () => {
     )
     fetchMocker.enableMocks()
     fetchMocker.resetMocks()
+    localStorage.clear()
   })
 
   it('clearData() should clear data', () => {
@@ -137,47 +141,142 @@ describe('case store with logged in user', () => {
     expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO)
   })
 
-  it('initialize() should handle unauthorized access when updating case', async () => {
+  it('initialize() should load the case list and select the persisted active case', async () => {
     // arrange:
     const store = useCaseInfoStore()
+    const case1 = { ...MOCK_RESPONSE, id: 'case-1', pseudonym: 'first' }
+    const case2 = { ...MOCK_RESPONSE, id: 'case-2', pseudonym: 'second' }
+    fetchMocker.mockResponseOnce(JSON.stringify([case1, case2]))
+    localStorage.setItem(ACTIVE_CASE_ID_ITEM_KEY, 'case-2')
+
+    // act:
+    await store.initialize()
+
+    // assert:
+    expect(fetchMocker).toBeCalledTimes(1)
+    expect(store.caseList).toHaveLength(2)
+    expect(store.caseInfo.pseudonym).toBe('second')
+    expect(store.activeCaseId).toBe('case-2')
+    expect(store.storeState).toBe(StoreState.Active)
+  })
+
+  it('initialize() should fall back to the first case when none is persisted', async () => {
+    // arrange:
+    const store = useCaseInfoStore()
+    const case1 = { ...MOCK_RESPONSE, id: 'case-1', pseudonym: 'first' }
+    const case2 = { ...MOCK_RESPONSE, id: 'case-2', pseudonym: 'second' }
+    fetchMocker.mockResponseOnce(JSON.stringify([case1, case2]))
+
+    // act:
+    await store.initialize()
+
+    // assert:
+    expect(store.caseList).toHaveLength(2)
+    expect(store.caseInfo.pseudonym).toBe('first')
+    expect(store.activeCaseId).toBe('case-1')
+  })
+
+  it('selectCase() should switch the active case', async () => {
+    // arrange:
+    const store = useCaseInfoStore()
+    const case1 = { ...DEFAULT_CASE_INFO, id: 'case-1', pseudonym: 'first' }
+    const case2 = { ...DEFAULT_CASE_INFO, id: 'case-2', pseudonym: 'second' }
+    store.caseList = [case1, case2]
+    store.caseInfo = case1
+
+    // act:
+    await store.selectCase('case-2')
+
+    // assert:
+    expect(store.caseInfo).toStrictEqual(case2)
+    expect(store.activeCaseId).toBe('case-2')
+  })
+
+  it('createCase() should create and activate a new case', async () => {
+    // arrange:
+    const store = useCaseInfoStore()
+    const newCase = { ...DEFAULT_CASE_INFO, pseudonym: 'new' }
+    fetchMocker.mockResponseOnce(
+      JSON.stringify({ ...MOCK_RESPONSE, id: 'case-new', pseudonym: 'new' })
+    )
+
+    // act:
+    await store.createCase(newCase)
+
+    // assert:
+    expect(fetchMocker).toBeCalledTimes(1)
+    expect(fetchMock).toBeCalledWith(
+      '/api/v1/caseinfo/create',
+      expect.objectContaining({
+        method: 'POST',
+        credentials: 'include',
+        mode: 'cors'
+      })
+    )
+    expect(store.caseList).toHaveLength(1)
+    expect(store.caseInfo.id).toBe('case-new')
+    expect(store.activeCaseId).toBe('case-new')
+    expect(store.storeState).toBe(StoreState.Active)
+  })
+
+  it('updateCase() should handle unauthorized access when updating case', async () => {
+    // arrange:
+    const store = useCaseInfoStore()
+    store.caseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'test' }
     fetchMocker.mockResponseOnce(JSON.stringify({ detail: 'Unauthorized' }), { status: 401 })
 
     // act:
-    await store.updateCase(DEFAULT_CASE_INFO)
+    await store.updateCase(store.caseInfo)
 
     // assert:
     expect(fetchMocker).toBeCalledTimes(1)
-    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/list', {
-      method: 'GET',
-      credentials: 'include',
-      mode: 'cors'
-    })
+    expect(fetchMock).toBeCalledWith(
+      '/api/v1/caseinfo/update?id=case-uuid-1',
+      expect.objectContaining({
+        method: 'PATCH',
+        credentials: 'include',
+        mode: 'cors'
+      })
+    )
     expect(store.storeState).toBe(StoreState.Error)
-    expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO)
+    expect(store.caseInfo).toStrictEqual({
+      ...DEFAULT_CASE_INFO,
+      id: 'case-uuid-1',
+      pseudonym: 'test'
+    })
   })
 
-  it('initialize() should handle server error when updating case', async () => {
+  it('updateCase() should handle server error when updating case', async () => {
     // arrange:
     const store = useCaseInfoStore()
+    store.caseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'test' }
     fetchMocker.mockReject(new Error('Internal Server Error'))
 
     // act:
-    await store.updateCase(DEFAULT_CASE_INFO)
+    await store.updateCase(store.caseInfo)
 
     // assert:
     expect(fetchMocker).toBeCalledTimes(1)
-    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/list', {
-      method: 'GET',
-      credentials: 'include',
-      mode: 'cors'
-    })
+    expect(fetchMock).toBeCalledWith(
+      '/api/v1/caseinfo/update?id=case-uuid-1',
+      expect.objectContaining({
+        method: 'PATCH',
+        credentials: 'include',
+        mode: 'cors'
+      })
+    )
     expect(store.storeState).toBe(StoreState.Error)
-    expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO)
+    expect(store.caseInfo).toStrictEqual({
+      ...DEFAULT_CASE_INFO,
+      id: 'case-uuid-1',
+      pseudonym: 'test'
+    })
   })
 
   it('deleteCase() should delete case information', async () => {
     // arrange:
     const store = useCaseInfoStore()
+    store.caseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'test' }
     fetchMocker.mockResponseOnce(JSON.stringify(MOCK_RESPONSE))
 
     // act:
@@ -185,7 +284,7 @@ describe('case store with logged in user', () => {
 
     // assert:
     expect(fetchMocker).toBeCalledTimes(1)
-    expect(fetchMock).toHaveBeenCalledWith('/api/v1/caseinfo/delete', {
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/caseinfo/delete?id=case-uuid-1', {
       method: 'DELETE',
       credentials: 'include',
       mode: 'cors',
@@ -195,13 +294,13 @@ describe('case store with logged in user', () => {
       }
     })
     expect(store.storeState).toBe(StoreState.Active)
-    expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO) // assuming clearData is called in deleteCase
+    expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO) // clearData runs when no cases remain
   })
 
   it('deleteCase() should handle unauthorized access when deleting case', async () => {
     // arrange:
     const store = useCaseInfoStore()
-    store.caseInfo = { ...DEFAULT_CASE_INFO, pseudonym: 'TestPseudonym' }
+    store.caseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'TestPseudonym' }
     fetchMocker.mockRejectOnce(new Error('Unauthorized'))
 
     // act:
@@ -209,7 +308,7 @@ describe('case store with logged in user', () => {
 
     // assert:
     expect(fetchMocker).toBeCalledTimes(1)
-    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/delete', {
+    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/delete?id=case-uuid-1', {
       method: 'DELETE',
       credentials: 'include',
       mode: 'cors',
@@ -219,13 +318,17 @@ describe('case store with logged in user', () => {
       }
     })
     expect(store.storeState).toBe(StoreState.Error)
-    expect(store.caseInfo).toStrictEqual({ ...DEFAULT_CASE_INFO, pseudonym: 'TestPseudonym' })
+    expect(store.caseInfo).toStrictEqual({
+      ...DEFAULT_CASE_INFO,
+      id: 'case-uuid-1',
+      pseudonym: 'TestPseudonym'
+    })
   })
 
   it('should handle server error when deleting case', async () => {
     // arrange:
     const store = useCaseInfoStore()
-    store.caseInfo = { ...DEFAULT_CASE_INFO, pseudonym: 'TestPseudonym' }
+    store.caseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'TestPseudonym' }
     fetchMocker.mockReject(new Error('Internal Server Error'))
 
     // act:
@@ -233,7 +336,7 @@ describe('case store with logged in user', () => {
 
     // assert:
     expect(fetchMocker).toBeCalledTimes(1)
-    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/delete', {
+    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/delete?id=case-uuid-1', {
       method: 'DELETE',
       credentials: 'include',
       mode: 'cors',
@@ -243,7 +346,11 @@ describe('case store with logged in user', () => {
       }
     })
     expect(store.storeState).toBe(StoreState.Error)
-    expect(store.caseInfo).toStrictEqual({ ...DEFAULT_CASE_INFO, pseudonym: 'TestPseudonym' })
+    expect(store.caseInfo).toStrictEqual({
+      ...DEFAULT_CASE_INFO,
+      id: 'case-uuid-1',
+      pseudonym: 'TestPseudonym'
+    })
   })
 
   it('should load case information', async () => {
@@ -268,23 +375,20 @@ describe('case store with logged in user', () => {
   it('should update case information', async () => {
     // arrange:
     const store = useCaseInfoStore()
-    const updatedCaseInfo = { ...DEFAULT_CASE_INFO, pseudonym: 'test' }
+    const updatedCaseInfo = { ...DEFAULT_CASE_INFO, id: 'case-uuid-1', pseudonym: 'test' }
+    store.caseInfo = updatedCaseInfo
     expect(store.storeState).toBe(StoreState.Initial)
-    expect(store.caseInfo).toStrictEqual(DEFAULT_CASE_INFO)
-    fetchMocker.mockResponseOnce(JSON.stringify([{ ...MOCK_RESPONSE, pseudonym: 'test' }]))
-    fetchMocker.mockResponseOnce(JSON.stringify({ ...MOCK_RESPONSE, pseudonym: 'test' }))
+    expect(store.caseInfo).toStrictEqual(updatedCaseInfo)
+    fetchMocker.mockResponseOnce(
+      JSON.stringify({ ...MOCK_RESPONSE, id: 'case-uuid-1', pseudonym: 'test' })
+    )
 
     // act:
     await store.updateCase(updatedCaseInfo)
 
     // assert:
-    expect(fetchMocker).toBeCalledTimes(2)
-    expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/v1/caseinfo/list', {
-      method: 'GET',
-      credentials: 'include',
-      mode: 'cors'
-    })
-    expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/v1/caseinfo/update', {
+    expect(fetchMocker).toBeCalledTimes(1)
+    expect(fetchMock).toBeCalledWith('/api/v1/caseinfo/update?id=case-uuid-1', {
       headers: {
         'Content-Type': 'application/json',
         accept: 'application/json'
