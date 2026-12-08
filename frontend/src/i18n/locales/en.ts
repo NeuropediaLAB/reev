@@ -43,9 +43,12 @@ const en: Record<string, unknown> = {
     placeholder: 'Search for variant or gene',
     go: 'Go'
   },
-  bookmarkListItem: {
-    loginHint: 'Bookmarks available after login',
-    bookmark: 'Bookmark'
+  followVariantButton: {
+    follow: 'Follow variant',
+    following: 'Following',
+    loginHint: 'Log in to follow variants',
+    noCaseHint: 'Create a case to follow variants',
+    errorHint: 'Could not load the case archive'
   },
   caseInfo: {
     title: 'Case Information',
@@ -263,10 +266,6 @@ const en: Record<string, unknown> = {
     lsriConnected: 'Your LifeScience RI Account has been connected successfully.',
     lsriNotConnected: 'LifeScience RI not connected yet. Click here to connect.'
   },
-  profileBookmarks: {
-    title: 'Your bookmarks',
-    empty: 'You have no bookmarks yet.'
-  },
   profileCase: {
     selectDiseases: 'Select one or more diseases',
     selectHpo: 'Select one or more HPO terms',
@@ -335,7 +334,6 @@ const en: Record<string, unknown> = {
     subheaderClinvar: 'CLINVAR SUBMISSIONS',
     subheaderAdmin: 'ADMIN OPTIONS',
     overview: 'Overview',
-    bookmarks: 'Bookmarks',
     caseArchive: 'Case archive',
     acmgSeqvar: 'ACMG Sequence Variant',
     acmgStrucvar: 'ACMG Structure Variant',
@@ -351,7 +349,6 @@ const en: Record<string, unknown> = {
       unreadAlerts: '{count} unread alerts',
       lastRun: 'last run: {date} ({changed} changed)'
     },
-    importBookmarks: 'Import bookmarks',
     reanalyzeCase: 'Re-analyse case',
     dataVersions: 'Data versions',
     hgvs: {
@@ -375,14 +372,8 @@ const en: Record<string, unknown> = {
       conflicting: 'conflicting',
       empty: 'No classification history yet.'
     },
-    emptyState:
-      'No variants followed yet. Use "Import bookmarks" to add the variants you bookmarked, or follow a variant from its detail page.',
+    emptyState: 'No variants followed yet. Follow a variant from its detail page.',
     loading: 'Loading case archive…',
-    importDialog: {
-      body: 'Import all bookmarked sequence variants of this user into the case archive. Existing followed variants are never duplicated; with "overwrite", variants already followed but currently unfollowed are re-enabled.',
-      import: 'Import',
-      importOverwrite: 'Import + overwrite'
-    },
     dataVersionsDialog: {
       title: 'Reference data versions',
       source: 'Source',

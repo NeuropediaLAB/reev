@@ -2,17 +2,24 @@
 
 import uuid
 from datetime import datetime
+from enum import Enum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.bookmark import BookmarkTypes
+
+class VariantObjType(Enum):
+    """Object type of a followed case variant."""
+
+    seqvar = "seqvar"
+    strucvar = "strucvar"
+    gene = "gene"
 
 
 class CaseVariantCreate(BaseModel):
     """Payload to follow a variant within a case."""
 
-    obj_type: BookmarkTypes = BookmarkTypes.seqvar
+    obj_type: VariantObjType = VariantObjType.seqvar
     obj_id: str = Field(min_length=1, max_length=512)
     genome_build: str | None = Field(default=None, pattern="^(grch37|grch38)$")
     gene_symbol: str | None = None
@@ -47,15 +54,6 @@ class CaseVariantUpdate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
 
-class CaseVariantImport(BaseModel):
-    """Import the bookmarks of the current user into a case."""
-
-    obj_types: list[BookmarkTypes] = Field(
-        default_factory=lambda: [BookmarkTypes.seqvar], description="Bookmark types to import"
-    )
-    overwrite: bool = False
-
-
 class AcmgAssessmentRead(BaseModel):
     """One stored ACMG classification."""
 
@@ -79,7 +77,6 @@ class CaseVariantRead(BaseModel):
 
     id: uuid.UUID
     case_info: uuid.UUID
-    bookmark: uuid.UUID | None = None
     obj_type: str
     obj_id: str
     genome_build: str

@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 
-import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
+import FollowVariantButton from '@/components/FollowVariantButton/FollowVariantButton.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { resolveSeqvar } from '@/lib/query'
 import { scrollToSection } from '@/lib/utils'
@@ -122,8 +122,8 @@ const caseStore = useCaseInfoStore()
 
 /** The user's original input from the query, if given. */
 const orig = computed<string | undefined>(() => (route.query.orig as string) || undefined)
-/** The variant identifier for the bookmark. */
-const idForBookmark = computed<string | undefined>(() => {
+/** The variant identifier (obj_id) passed to the follow-variant button. */
+const objId = computed<string | undefined>(() => {
   const seqvar$ = seqvar.value
   if (seqvar$) {
     return `${seqvar$.genomeBuild}-${seqvar$.chrom}-${seqvar$.pos}-${seqvar$.del}-${seqvar$.ins}`
@@ -286,7 +286,13 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
               style="position: sticky; top: 20px"
             >
               <v-list v-model:opened="openedSection" density="compact" rounded="lg">
-                <BookmarkListItem :id="idForBookmark" type="seqvar" />
+                <FollowVariantButton
+                  obj-type="seqvar"
+                  :obj-id="objId"
+                  :genome-build="seqvar?.genomeBuild"
+                  :gene-symbol="seqvarInfoStore?.geneInfo?.hgnc?.symbol"
+                  :hgnc-id="geneInfoStore.hgncId"
+                />
 
                 <!-- Jump to IGV -->
                 <v-btn

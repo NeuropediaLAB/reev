@@ -208,25 +208,6 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     return false
   }
 
-  /** Import the current user's bookmarks into the case. */
-  const importBookmarks = async (
-    objTypes: string[] = ['seqvar'],
-    overwrite: boolean = false
-  ): Promise<number> => {
-    const caseId = await currentCaseId()
-    if (caseId === null) {
-      return 0
-    }
-    const response = await client.importBookmarks(caseId, objTypes, overwrite)
-    if (response.ok && Array.isArray(response.data)) {
-      await loadVariants()
-      await loadSummary()
-      return response.data.length
-    }
-    handleFailure(response.data as FailureInfo)
-    return 0
-  }
-
   /** Load (and cache) the ACMG history of a variant. */
   const loadHistory = async (variantId: string): Promise<AcmgAssessment[]> => {
     const caseId = await currentCaseId()
@@ -316,7 +297,6 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     followHgvs,
     updateVariant,
     unfollowVariant,
-    importBookmarks,
     reanalyzeVariant,
     reanalyzeCase,
     markAlertRead,

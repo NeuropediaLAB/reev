@@ -42,9 +42,12 @@ const es: Record<string, unknown> = {
     placeholder: 'Busca variante o gen',
     go: 'Ir'
   },
-  bookmarkListItem: {
-    loginHint: 'Marcadores disponibles tras iniciar sesión',
-    bookmark: 'Marcador'
+  followVariantButton: {
+    follow: 'Seguir variante',
+    following: 'Siguiendo',
+    loginHint: 'Inicia sesión para seguir variantes',
+    noCaseHint: 'Crea un caso para seguir variantes',
+    errorHint: 'No se pudo cargar el archivo del caso'
   },
   caseInfo: {
     title: 'Información del caso',
@@ -262,10 +265,6 @@ const es: Record<string, unknown> = {
     lsriConnected: 'Tu cuenta de LifeScience RI se ha conectado correctamente.',
     lsriNotConnected: 'LifeScience RI aún no está conectado. Haz clic para conectar.'
   },
-  profileBookmarks: {
-    title: 'Tus marcadores',
-    empty: 'Aún no tienes marcadores.'
-  },
   profileCase: {
     selectDiseases: 'Selecciona una o varias enfermedades',
     selectHpo: 'Selecciona uno o varios términos HPO',
@@ -334,7 +333,6 @@ const es: Record<string, unknown> = {
     subheaderClinvar: 'ENVÍOS CLINVAR',
     subheaderAdmin: 'OPCIONES DE ADMINISTRADOR',
     overview: 'Resumen',
-    bookmarks: 'Marcadores',
     caseArchive: 'Archivo de casos',
     acmgSeqvar: 'Variante de secuencia ACMG',
     acmgStrucvar: 'Variante estructural ACMG',
@@ -350,7 +348,6 @@ const es: Record<string, unknown> = {
       unreadAlerts: '{count} alertas sin leer',
       lastRun: 'última ejecución: {date} ({changed} modificadas)'
     },
-    importBookmarks: 'Importar marcadores',
     reanalyzeCase: 'Reanalizar caso',
     dataVersions: 'Versiones de datos',
     hgvs: {
@@ -374,14 +371,8 @@ const es: Record<string, unknown> = {
       conflicting: 'en conflicto',
       empty: 'Aún no hay historial de clasificación.'
     },
-    emptyState:
-      'Aún no sigues variantes. Usa «Importar marcadores» para añadir las variantes que marcaste, o sigue una variante desde su página de detalle.',
+    emptyState: 'Aún no sigues variantes. Sigue una variante desde su página de detalle.',
     loading: 'Cargando archivo de casos…',
-    importDialog: {
-      body: 'Importa todas las variantes de secuencia marcadas de este usuario al archivo de casos. Las variantes ya seguidas nunca se duplican; con «sobrescribir», las variantes ya seguidas pero actualmente no seguidas se reactivan.',
-      import: 'Importar',
-      importOverwrite: 'Importar + sobrescribir'
-    },
     dataVersionsDialog: {
       title: 'Versiones de datos de referencia',
       source: 'Fuente',

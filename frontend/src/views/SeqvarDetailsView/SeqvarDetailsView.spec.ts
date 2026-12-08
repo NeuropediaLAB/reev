@@ -75,8 +75,8 @@ const makeWrapper = (seqvarDetailsStoreState: StoreState) => {
 
 describe.concurrent('SeqvarDetailsView', async () => {
   beforeEach(() => {
-    // Disable Vue warn. This warning is caused by BookmarkListItem.vue due to
-    // unproper mocking of the store and props passed to the component.
+    // Disable Vue warn. This warning is caused by stubbed child components (e.g.
+    // FollowVariantButton.vue) due to unproper mocking of the store and props.
     const spy = vi.spyOn(console, 'warn')
     spy.mockImplementation(() => {})
     // Disable Vue error.

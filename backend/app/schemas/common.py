@@ -30,8 +30,3 @@ VarName: TypeAlias = constr(  # type: ignore
 
 #: Type for a HGNC ID.
 HgncId: TypeAlias = constr(min_length=1, strip_whitespace=True, pattern=RE_HGNCID)  # type: ignore
-
-#: Type for a bookmarkable object.
-BookmarkableId: TypeAlias = constr(  # type: ignore
-    min_length=1, strip_whitespace=True, pattern=f"{RE_SEQVAR}|{RE_STRUCVAR}|{RE_HGNCID}"
-)

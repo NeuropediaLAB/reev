@@ -14,7 +14,6 @@ from app.api import deps
 from app.api.deps import current_active_user
 from app.casearchive import service
 from app.core.config import settings
-from app.models.bookmark import Bookmark
 from app.models.casearchive import (
     AcmgAssessment,
     CaseVariant,
@@ -103,20 +102,10 @@ async def add_case_variant(
         raise HTTPException(status_code=409, detail="Variant already followed in this case")
 
     build = payload.genome_build or _build_from_obj_id(payload.obj_id) or "grch37"
-    bookmark = (
-        await db.execute(
-            select(Bookmark).where(
-                Bookmark.user == user.id,
-                Bookmark.obj_type == payload.obj_type.value,
-                Bookmark.obj_id == payload.obj_id,
-            )
-        )
-    ).scalars().first()
 
     variant = CaseVariant(
         case_info=case.id,
         user=user.id,
-        bookmark=bookmark.id if bookmark is not None else None,
         obj_type=payload.obj_type.value,
         obj_id=payload.obj_id,
         genome_build=build,
@@ -261,7 +250,6 @@ async def add_case_variant_from_hgvs(
     variant = CaseVariant(
         case_info=case.id,
         user=user.id,
-        bookmark=None,
         obj_type="seqvar",
         obj_id=obj_id,
         genome_build=payload.genome_build,
@@ -286,63 +274,6 @@ def _build_from_obj_id(obj_id: str) -> str | None:
     if lowered.startswith("grch38"):
         return "grch38"
     return None
-
-
-@router.post(
-    "/{case_id}/variants/import-bookmarks",
-    response_model=list[schemas.CaseVariantRead],
-)
-async def import_bookmarks(
-    case_id: uuid.UUID,
-    payload: schemas.CaseVariantImport,
-    db: AsyncSession = Depends(deps.get_db),
-    user: User = Depends(current_active_user),
-):
-    """Follow every matching bookmark of the current user in this case."""
-    case = await _get_case_or_403(db, case_id, user)
-    types = [t.value for t in payload.obj_types]
-    bookmarks = (
-        await db.execute(
-            select(Bookmark).where(Bookmark.user == user.id, Bookmark.obj_type.in_(types))
-        )
-    ).scalars().all()
-
-    existing = {
-        (v.obj_type, v.obj_id): v
-        for v in (
-            await db.execute(select(CaseVariant).where(CaseVariant.case_info == case_id))
-        ).scalars().all()
-    }
-    out = []
-    for bookmark in bookmarks:
-        obj_type = (
-            bookmark.obj_type.value
-            if hasattr(bookmark.obj_type, "value")
-            else str(bookmark.obj_type)
-        )
-        key = (obj_type, bookmark.obj_id)
-        if key in existing:
-            # Already followed: never insert a duplicate (uq_case_variant), just
-            # re-enable the follow flag when overwrite was requested.
-            if payload.overwrite:
-                existing[key].follow = True
-                out.append(existing[key])
-            continue
-        variant = CaseVariant(
-            case_info=case.id,
-            user=user.id,
-            bookmark=bookmark.id,
-            obj_type=obj_type,
-            obj_id=bookmark.obj_id,
-            genome_build=_build_from_obj_id(bookmark.obj_id) or "grch37",
-            follow=True,
-            added_at=datetime.utcnow(),
-        )
-        db.add(variant)
-        out.append(variant)
-        existing[key] = variant
-    await db.commit()
-    return [_variant_read(v, None) for v in out]
 
 
 @router.patch("/{case_id}/variants/{variant_id}", response_model=schemas.CaseVariantRead)

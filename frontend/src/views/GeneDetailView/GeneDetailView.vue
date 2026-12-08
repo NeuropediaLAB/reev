@@ -23,7 +23,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 
-import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
+import FollowVariantButton from '@/components/FollowVariantButton/FollowVariantButton.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { lookupGene } from '@/lib/query'
 import { scrollToSection } from '@/lib/utils'
@@ -154,7 +154,12 @@ const SECTIONS = computed<Section[]>(() => [
               style="position: sticky; top: 20px"
             >
               <v-list v-model:opened="openedSection" rounded="lg">
-                <BookmarkListItem :id="geneInfoStore.hgncId ?? ''" :type="'gene'" />
+                <FollowVariantButton
+                  obj-type="gene"
+                  :obj-id="geneInfoStore.hgncId"
+                  :gene-symbol="geneInfoStore.geneInfo?.hgnc?.symbol"
+                  :hgnc-id="geneInfoStore.geneInfo?.hgnc?.hgncId"
+                />
 
                 <v-list-group value="gene">
                   <template #activator="{ props: vProps }">

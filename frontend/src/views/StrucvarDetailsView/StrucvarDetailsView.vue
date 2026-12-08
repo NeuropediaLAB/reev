@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 
-import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
+import FollowVariantButton from '@/components/FollowVariantButton/FollowVariantButton.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { resolveStrucvar } from '@/lib/query'
 import { scrollToSection, strucvarEnd } from '@/lib/utils'
@@ -129,8 +129,8 @@ const mainBackgroundColor = computed(() => {
 
 /** The user's original input from the query, if given. */
 const orig = computed<string | undefined>(() => (route.query.orig as string) || undefined)
-/** The variant identifier for the bookmark. */
-const idForBookmark = computed<string | undefined>(() => {
+/** The variant identifier (obj_id) passed to the follow-variant button. */
+const objId = computed<string | undefined>(() => {
   const strucvar = strucvarInfoStore.strucvar
   if (strucvar) {
     return `${strucvar.svType}-${strucvar.genomeBuild}-${strucvar.chrom}-${
@@ -313,7 +313,13 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
               style="position: sticky; top: 20px"
             >
               <v-list v-model:opened="openedSection" density="compact" rounded="lg">
-                <BookmarkListItem :id="idForBookmark" type="strucvar" />
+                <FollowVariantButton
+                  obj-type="strucvar"
+                  :obj-id="objId"
+                  :genome-build="strucvarInfoStore.strucvar?.genomeBuild"
+                  :gene-symbol="selectedGeneInfo?.hgnc?.symbol"
+                  :hgnc-id="selectedGeneInfo?.hgnc?.hgncId"
+                />
 
                 <!-- Jump to IGV -->
                 <v-btn

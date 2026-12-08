@@ -1,4 +1,4 @@
-"""Models for the case archive built on top of case info and bookmarks.
+"""Models for the case archive built on top of case info.
 
 A case (``CaseInfo``) keeps its phenotype (HPO terms), and gains a set of
 followed variants plus a history of ACMG classifications.  When the underlying
@@ -44,17 +44,13 @@ class CaseVariant(Base):
     case_info: Mapped[uuid_module.UUID] = mapped_column(
         Uuid, ForeignKey("caseinfo.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    #: Optional bookmark this entry was created from.
-    bookmark: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("bookmarks.id", ondelete="SET NULL"), nullable=True
-    )
     #: Owner of the entry (denormalised for permission checks).
     user: Mapped[uuid_module.UUID] = mapped_column(
         Uuid, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True
     )
     #: ``seqvar``, ``strucvar`` or ``gene``.
     obj_type: Mapped[str] = mapped_column(String(32), nullable=False)
-    #: Identifier of the object, as used by the bookmarks.
+    #: Identifier of the object (seqvar/strucvar key or HGNC id).
     obj_id: Mapped[str] = mapped_column(String(512), nullable=False)
     #: ``grch37`` or ``grch38``.
     genome_build: Mapped[str] = mapped_column(String(16), nullable=False, default="grch37")

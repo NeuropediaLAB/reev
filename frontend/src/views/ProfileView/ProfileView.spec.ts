@@ -74,7 +74,7 @@ describe.concurrent('Profile view', async () => {
 
     // assert:
     expect(wrapper.html()).toMatch('Perfil de usuario')
-    expect(wrapper.text()).toMatch('Marcadores')
+    expect(wrapper.text()).toMatch('Archivo de casos')
     const profileInformationCard = wrapper.findComponent({ name: 'ProfileInformationCard' })
     expect(profileInformationCard.exists()).toBe(true)
   })

@@ -79,7 +79,7 @@ describe.concurrent('GeneDetailView', async () => {
     await nextTick()
 
     // assert:
-    expect(wrapper.html()).toContain('<bookmark-list-item-stub id="HGNC:1100" type="gene">')
+    expect(wrapper.html()).toContain('<follow-variant-button-stub')
     expect(wrapper.html()).toContain(
       '<gene-overview-card-stub gene-info="[object Object]" show-gene-details-link="false"'
     )

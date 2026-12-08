@@ -12,7 +12,6 @@ const fetchMocker = createFetchMock(vi)
 const MOCK_VARIANT = {
   id: 'variant-uuid',
   case_info: 'case-uuid',
-  bookmark: null,
   obj_type: 'seqvar',
   obj_id: 'grch38-17-41195937-C-T',
   genome_build: 'grch38',

@@ -8,7 +8,6 @@ from app.api.api_v1.endpoints import (
     acmgseqvar,
     adminmsgs,
     auth,
-    bookmarks,
     casearchive,
     caseinfo,
     clinvarsub,
@@ -21,7 +20,6 @@ from app.schemas.user import UserRead, UserUpdate
 api_router = APIRouter()
 api_router.include_router(acmgseqvar.router, prefix="/acmgseqvar", tags=["acmgseqvar"])
 api_router.include_router(adminmsgs.router, prefix="/adminmsgs", tags=["adminmsgs"])
-api_router.include_router(bookmarks.router, prefix="/bookmarks", tags=["bookmarks"])
 api_router.include_router(utils.router, prefix="/utils", tags=["utils"])
 api_router.include_router(caseinfo.router, prefix="/caseinfo", tags=["caseinfo"])
 api_router.include_router(

@@ -3,8 +3,6 @@ import { type Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import mitt from 'mitt'
 import { type RouteLocationNormalizedLoaded, type RouteLocationRaw, type Router } from 'vue-router'
 
-import { type BookmarkData } from '@/stores/bookmarks'
-
 /**
  * Removes commas from numbers within a string without affecting words.
  * For example, it'll convert "chr17:41,197,708:T:G" to "chr17:41197708:T:G".
@@ -138,32 +136,6 @@ export const classColor = (patho: string) => {
       return 'green-darken-3'
     default:
       return 'grey-lighten-2'
-  }
-}
-
-/**
- * Convert a {BoookmarkData} to a route location.
- *
- * @param bookmark Bookmark to convert
- * @returns Route location
- */
-export const bookmarkTo = (bookmark: BookmarkData): RouteLocationRaw => {
-  switch (bookmark.obj_type) {
-    case 'gene':
-      return {
-        name: 'gene-details',
-        params: { gene: bookmark.obj_id }
-      }
-    case 'seqvar':
-      return {
-        name: 'seqvar-details',
-        params: { seqvar: bookmark.obj_id }
-      }
-    case 'strucvar':
-      return {
-        name: 'strucvar-details',
-        params: { strucvar: bookmark.obj_id }
-      }
   }
 }
 

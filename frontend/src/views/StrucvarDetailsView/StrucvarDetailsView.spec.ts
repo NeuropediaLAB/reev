@@ -70,9 +70,7 @@ describe.concurrent('StrucvarDetailsView', async () => {
     await flushPromises()
 
     // assert:
-    expect(wrapper.html()).toContain(
-      '<bookmark-list-item-stub type="strucvar"></bookmark-list-item-stub>'
-    )
+    expect(wrapper.html()).toContain('<follow-variant-button-stub')
     expect(wrapper.html()).toContain(
       'strucvar-gene-list-card-stub csq="[object Object],[object Object],[object Object],[object Object]" genes-infos="[object Object]" store-state="active"></strucvar-gene-list-card-stub>'
     )

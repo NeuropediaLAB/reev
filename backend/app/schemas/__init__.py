@@ -1,12 +1,10 @@
 from app.schemas.acmgseqvar import AcmgSeqVarCreate, AcmgSeqVarRead, AcmgSeqVarUpdate  # noqa
 from app.schemas.adminmsg import AdminMessageCreate, AdminMessageRead, AdminMessageUpdate  # noqa
-from app.schemas.bookmark import BookmarkCreate, BookmarkRead, BookmarkUpdate  # noqa
 from app.schemas.casearchive import (  # noqa
     AcmgAssessmentRead,
     CaseArchiveSummary,
     CaseVariantCreate,
     CaseVariantFromHGVS,
-    CaseVariantImport,
     CaseVariantRead,
     CaseVariantUpdate,
     DataVersionRead,

@@ -77,24 +77,6 @@ export class CaseArchiveClient {
   }
 
   /**
-   * Imports the current user's bookmarks into the case.
-   */
-  async importBookmarks(
-    caseId: string,
-    objTypes: string[] = ['seqvar'],
-    overwrite: boolean = false
-  ): Promise<{ ok: boolean; data: CaseVariant[] | FailureInfo }> {
-    return this.requestJson(
-      `${this.apiBaseUrl}casearchive/${caseId}/variants/import-bookmarks`,
-      'POST',
-      {
-        obj_types: objTypes,
-        overwrite
-      }
-    )
-  }
-
-  /**
    * Updates a followed variant.
    */
   async updateVariant(

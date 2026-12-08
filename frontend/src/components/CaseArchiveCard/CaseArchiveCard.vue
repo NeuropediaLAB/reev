@@ -6,8 +6,6 @@ import { useCaseArchiveStore } from '@/stores/casearchive'
 
 const caseArchiveStore = useCaseArchiveStore()
 
-/** Whether the "import bookmarks" dialog is shown. */
-const showImportDialog = ref(false)
 /** Whether the "data versions" dialog is shown. */
 const showDataVersionsDialog = ref(false)
 /** Which variant's ACMG history is expanded. */
@@ -78,12 +76,6 @@ const reanalyzeAll = async () => {
   } finally {
     busyCase.value = false
   }
-}
-
-/** Import the user's bookmarks. */
-const doImport = async (overwrite: boolean) => {
-  showImportDialog.value = false
-  await caseArchiveStore.importBookmarks(['seqvar'], overwrite)
 }
 
 /** Map an ACMG class string to a chip color. */
@@ -186,14 +178,6 @@ onMounted(async () => {
             }}
           </v-chip>
           <v-spacer />
-          <v-btn
-            prepend-icon="mdi-bookmark-multiple-plus"
-            variant="tonal"
-            rounded="sm"
-            @click="showImportDialog = true"
-          >
-            {{ $t('caseArchiveCard.importBookmarks') }}
-          </v-btn>
           <v-btn
             prepend-icon="mdi-refresh"
             color="primary"
@@ -397,26 +381,6 @@ onMounted(async () => {
       </div>
     </v-card-text>
   </v-card>
-
-  <!-- Import bookmarks dialog -->
-  <v-dialog v-model="showImportDialog" max-width="480">
-    <v-card>
-      <v-card-title>{{ $t('caseArchiveCard.importBookmarks') }}</v-card-title>
-      <v-card-text>
-        {{ $t('caseArchiveCard.importDialog.body') }}
-      </v-card-text>
-      <v-card-actions>
-        <v-spacer />
-        <v-btn @click="showImportDialog = false">{{ $t('common.cancel') }}</v-btn>
-        <v-btn color="primary" @click="doImport(false)">{{
-          $t('caseArchiveCard.importDialog.import')
-        }}</v-btn>
-        <v-btn color="secondary" @click="doImport(true)">{{
-          $t('caseArchiveCard.importDialog.importOverwrite')
-        }}</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
 
   <!-- Data versions dialog -->
   <v-dialog v-model="showDataVersionsDialog" max-width="560">

@@ -1,7 +1,7 @@
 /** Types for the case archive API (mirrors backend app/schemas/casearchive.py). */
 
-/** Bookmark/variant object type as returned by the API. */
-export type CaseVariantObjType = 'seqvar' | 'strucvar'
+/** Variant/gene object type as accepted by the case archive API (mirrors backend VariantObjType). */
+export type CaseVariantObjType = 'seqvar' | 'strucvar' | 'gene'
 
 /** One stored ACMG classification of a followed variant. */
 export interface AcmgAssessment {
@@ -20,7 +20,6 @@ export interface AcmgAssessment {
 export interface CaseVariant {
   id: string
   case_info: string
-  bookmark: string | null
   obj_type: string
   obj_id: string
   genome_build: string

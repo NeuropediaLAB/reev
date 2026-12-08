@@ -13,9 +13,6 @@ const ProfileCaseCard = defineAsyncComponent(
 const CaseArchiveCard = defineAsyncComponent(
   () => import('@/components/CaseArchiveCard/CaseArchiveCard.vue')
 )
-const ProfileBookmarksCard = defineAsyncComponent(
-  () => import('@/components/ProfileBookmarksCard/ProfileBookmarksCard.vue')
-)
 const PageHeader = defineAsyncComponent(() => import('@/components/PageHeader/PageHeader.vue'))
 const ProfileInformationCard = defineAsyncComponent(
   () => import('@/components/ProfileInformationCard/ProfileInformationCard.vue')
@@ -53,7 +50,6 @@ const { t } = useI18n()
 
 enum ProfileSection {
   GeneralInfo = 'general-info',
-  Bookmarks = 'bookmarks',
   CaseInformation = 'case-information',
   CaseArchive = 'case-archive',
   AcmgSeqvar = 'acmg-seqvar',
@@ -62,7 +58,6 @@ enum ProfileSection {
 
 const PROFILE_PAGES = computed(() => [
   { id: ProfileSection.GeneralInfo, title: t('profileView.overview') },
-  { id: ProfileSection.Bookmarks, title: t('profileView.bookmarks') },
   { id: ProfileSection.CaseInformation, title: t('caseInfo.title') },
   { id: ProfileSection.CaseArchive, title: t('profileView.caseArchive') },
   { id: ProfileSection.AcmgSeqvar, title: t('profileView.acmgSeqvar') },
@@ -166,12 +161,6 @@ const mainBackgroundColor = computed(() => {
                 :id="ProfileSection.GeneralInfo"
               >
                 <ProfileInformationCard />
-              </div>
-              <div
-                v-if="currentSection === ProfileSection.Bookmarks"
-                :id="ProfileSection.Bookmarks"
-              >
-                <ProfileBookmarksCard />
               </div>
               <div
                 v-if="currentSection === ProfileSection.CaseInformation"
