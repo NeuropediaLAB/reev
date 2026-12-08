@@ -18,6 +18,7 @@ import {
   Presence,
   StateSourceCNV
 } from '@/components/StrucvarClinsigCard/constants'
+import { strucvarEnd } from '@/lib/utils'
 
 const API_BASE_URL = API_INTERNAL_BASE_PREFIX
 
@@ -122,7 +123,8 @@ export const useStrucvarAcmgRatingStore = defineStore('strucvarAcmgRating', () =
       }
 
       // Retrieve ACMG rating from AutoCNV
-      const { chrom, start, stop, svType } = strucvar$
+      const { chrom, start, svType } = strucvar$
+      const stop = strucvarEnd(strucvar$)
       const func = svType === 'DEL' ? 'del' : 'dup'
       const response = await fetch(
         `${API_BASE_URL}remote/cnv/acmg/?chromosome=${chrom}&start=${start}&end=${stop}&func=${func}`,

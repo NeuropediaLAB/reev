@@ -12,6 +12,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { API_INTERNAL_BASE_PREFIX } from '@/api/common'
+import { strucvarEnd } from '@/lib/utils'
 import { useStrucvarAcmgRatingStore } from '@/stores/strucvarAcmgRating'
 
 import AutoAcmgChips from './AutoAcmgChips.vue'
@@ -63,7 +64,7 @@ const fetchAutoAcmg = async (strucvar: Strucvar) => {
     sv_type: strucvar.svType,
     chromosome: strucvar.chrom,
     start: `${strucvar.start}`,
-    end: `${strucvar.stop}`,
+    end: `${strucvarEnd(strucvar)}`,
     genome_release: strucvar.genomeBuild || 'GRCh38'
   })
   try {

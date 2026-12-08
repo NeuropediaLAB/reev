@@ -27,7 +27,7 @@ import { useTheme } from 'vuetify'
 import BookmarkListItem from '@/components/BookmarkListItem/BookmarkListItem.vue'
 import FooterDefault from '@/components/FooterDefault/FooterDefault.vue'
 import { resolveStrucvar } from '@/lib/query'
-import { scrollToSection } from '@/lib/utils'
+import { scrollToSection, strucvarEnd } from '@/lib/utils'
 import { useCaseInfoStore } from '@/stores/caseInfo'
 
 // Define the async components to use in this view.
@@ -133,7 +133,9 @@ const orig = computed<string | undefined>(() => (route.query.orig as string) || 
 const idForBookmark = computed<string | undefined>(() => {
   const strucvar = strucvarInfoStore.strucvar
   if (strucvar) {
-    return `${strucvar.svType}-${strucvar.genomeBuild}-${strucvar.chrom}-${strucvar.start}-${strucvar.stop}`
+    return `${strucvar.svType}-${strucvar.genomeBuild}-${strucvar.chrom}-${
+      strucvar.start
+    }-${strucvarEnd(strucvar)}`
   } else {
     return undefined
   }
@@ -232,12 +234,17 @@ const svLocus = (strucvar: Strucvar | undefined): string | undefined => {
  * Jump to the locus in the local IGV.
  */
 const jumpToLocus = async () => {
-  const chrPrefixed = strucvar.value?.chrom.startsWith('chr')
-    ? strucvar.value?.chrom
-    : `chr${strucvar.value?.chrom}`
+  if (!strucvar.value) {
+    return
+  }
+  const chrPrefixed = strucvar.value.chrom.startsWith('chr')
+    ? strucvar.value.chrom
+    : `chr${strucvar.value.chrom}`
   // NB: we allow the call to fetch here as it goes to local IGV.
   await fetch(
-    `http://127.0.0.1:60151/goto?locus=${chrPrefixed}:${strucvar.value?.start}-${strucvar.value?.stop}`
+    `http://127.0.0.1:60151/goto?locus=${chrPrefixed}:${strucvar.value.start}-${strucvarEnd(
+      strucvar.value
+    )}`
   ).catch((e) => {
     const msg = t('seqvarDetails.igvError')
     alert(msg)

@@ -1,4 +1,5 @@
 import { type GenomeBuild } from '@bihealth/reev-frontend-lib/lib/genomeBuilds'
+import { type Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import mitt from 'mitt'
 import { type RouteLocationNormalizedLoaded, type RouteLocationRaw, type Router } from 'vue-router'
 
@@ -14,6 +15,16 @@ import { type BookmarkData } from '@/stores/bookmarks'
 export function removeCommasFromNumbers(str: string): string {
   return str.replace(/(\d),(?=\d)/g, '$1')
 }
+
+/**
+ * The end position of a structural variant, for APIs/URLs that require one.
+ *
+ * `InsertionStrucvar` has no `stop` field (an insertion sits at a single
+ * position); by convention (cf. reev-frontend-lib's tools cards) it is
+ * reported as `start + 1`.
+ */
+export const strucvarEnd = (strucvar: Strucvar): number =>
+  strucvar.svType === 'INS' ? strucvar.start + 1 : strucvar.stop
 
 /** Helper that scrolls to the given section. */
 export const scrollToSection = async (route: RouteLocationNormalizedLoaded) => {

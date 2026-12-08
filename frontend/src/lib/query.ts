@@ -15,6 +15,8 @@ import {
 } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { type RouteLocationRaw } from 'vue-router'
 
+import { strucvarEnd } from '@/lib/utils'
+
 /**
  * Normalize common copy/paste variants of query terms.
  *
@@ -242,11 +244,11 @@ export async function performQuery(
   // Attempt to parse as structural variant.
   try {
     const strucvar = resolveStrucvar(queryTerm, genomeBuild)
-    const { svType, genomeBuild: gb, chrom, start, stop, userRepr } = strucvar
+    const { svType, genomeBuild: gb, chrom, start, userRepr } = strucvar
     return {
       name: 'strucvar-details',
       params: {
-        strucvar: `${svType}-${gb}-${chrom}-${start}-${stop}`
+        strucvar: `${svType}-${gb}-${chrom}-${start}-${strucvarEnd(strucvar)}`
       },
       query: {
         orig: userRepr

@@ -30,6 +30,7 @@ import {
   VariantType
 } from '@/api/clinvarsub'
 import { type SubmittingOrgRead } from '@/api/clinvarsub'
+import { strucvarEnd } from '@/lib/utils'
 import { useClinvarsubStore } from '@/stores/clinvarsub'
 import { useTermsStore } from '@/stores/terms'
 import { useUserStore } from '@/stores/user'
@@ -50,8 +51,8 @@ const primaryVariantDesc = computed<string | undefined>(() => {
     const { genomeBuild, chrom, pos, del, ins } = props.seqvar
     return `${genomeBuild}-${chrom}-${pos}-${del}-${ins}`
   } else if (props.strucvar) {
-    const { svType, genomeBuild, chrom, start, stop } = props.strucvar
-    return `${svType}-${genomeBuild}-${chrom}-${start}-${stop}`
+    const { svType, genomeBuild, chrom, start } = props.strucvar
+    return `${svType}-${genomeBuild}-${chrom}-${start}-${strucvarEnd(props.strucvar)}`
   } else {
     return ''
   }
@@ -307,7 +308,7 @@ const constructStrucvarVariant = (
   strucvar: Strucvar,
   model: CreateUpdateModel
 ): SubmissionVariant => {
-  const { svType, genomeBuild, chrom, start, stop } = strucvar
+  const { svType, genomeBuild, chrom, start } = strucvar
   const assembly = genomeBuild === 'grch37' ? Assembly.Grch37 : Assembly.Grch38
   let referenceCopyNumber: number | undefined = undefined
   if (model.referenceCopyNumber !== undefined) {
@@ -329,7 +330,7 @@ const constructStrucvarVariant = (
       assembly,
       chromosome: chrom,
       start,
-      stop
+      stop: strucvarEnd(strucvar)
     },
     copy_number: model.copyNumber,
     reference_copy_number: referenceCopyNumber,

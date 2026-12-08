@@ -49,6 +49,16 @@ class ResizeObserverStub {
 
 window.ResizeObserver = window.ResizeObserver || ResizeObserverStub
 
+// plotly.js (statically imported by GeneClinvarCard since frontend-lib
+// v0.7.1) calls `URL.createObjectURL` at module load time; jsdom does not
+// implement it, so stub it to keep view specs that mount the card alive.
+if (typeof window.URL.createObjectURL !== 'function') {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ;(window.URL as any).createObjectURL = (_obj: unknown): string => 'blob:mock'
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ;(window.URL as any).revokeObjectURL = (_url: string): void => {}
+}
+
 // Define base URLs for API calls in tests.
 urlConfig.baseUrlAnnonars = '/internal/proxy/annonars'
 urlConfig.baseUrlMehari = '/internal/proxy/mehari'
