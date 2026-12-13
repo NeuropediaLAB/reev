@@ -17,12 +17,6 @@ const PageHeader = defineAsyncComponent(() => import('@/components/PageHeader/Pa
 const ProfileInformationCard = defineAsyncComponent(
   () => import('@/components/ProfileInformationCard/ProfileInformationCard.vue')
 )
-const ProfileSeqvarAcmgCard = defineAsyncComponent(
-  () => import('@/components/ProfileSeqvarAcmgCard/ProfileSeqvarAcmgCard.vue')
-)
-const ProfileStrucvarAcmgCard = defineAsyncComponent(
-  () => import('@/components/ProfileStrucvarAcmgCard/ProfileStrucvarAcmgCard.vue')
-)
 const ProfileClinvarsubSubmittingOrgsCard = defineAsyncComponent(
   () =>
     import(
@@ -51,17 +45,13 @@ const { t } = useI18n()
 enum ProfileSection {
   GeneralInfo = 'general-info',
   CaseInformation = 'case-information',
-  CaseArchive = 'case-archive',
-  AcmgSeqvar = 'acmg-seqvar',
-  AcmgStrucvar = 'acmg-strucvar'
+  CaseArchive = 'case-archive'
 }
 
 const PROFILE_PAGES = computed(() => [
   { id: ProfileSection.GeneralInfo, title: t('profileView.overview') },
   { id: ProfileSection.CaseInformation, title: t('caseInfo.title') },
-  { id: ProfileSection.CaseArchive, title: t('profileView.caseArchive') },
-  { id: ProfileSection.AcmgSeqvar, title: t('profileView.acmgSeqvar') },
-  { id: ProfileSection.AcmgStrucvar, title: t('profileView.acmgStrucvar') }
+  { id: ProfileSection.CaseArchive, title: t('profileView.caseArchive') }
 ])
 
 enum ClinvarsubSection {
@@ -173,18 +163,6 @@ const mainBackgroundColor = computed(() => {
                 :id="ProfileSection.CaseArchive"
               >
                 <CaseArchiveCard />
-              </div>
-              <div
-                v-if="currentSection === ProfileSection.AcmgSeqvar"
-                :id="ProfileSection.AcmgSeqvar"
-              >
-                <ProfileSeqvarAcmgCard />
-              </div>
-              <div
-                v-if="currentSection === ProfileSection.AcmgStrucvar"
-                :id="ProfileSection.AcmgStrucvar"
-              >
-                <ProfileStrucvarAcmgCard />
               </div>
               <div
                 v-if="currentSection === ClinvarsubSection.SubmittingOrgs"

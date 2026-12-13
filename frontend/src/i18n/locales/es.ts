@@ -287,20 +287,10 @@ const es: Record<string, unknown> = {
     yesDelete: 'Sí, eliminar',
     noCancel: 'No, cancelar'
   },
-  profileSeqvarAcmg: {
-    title: 'Interpretación ACMG de variantes de secuencia',
-    noRatings: 'No hay valoraciones ACMG disponibles.',
-    variantName: 'Nombre de la variante',
-    activeCriteria: 'Criterios activos'
-  },
   profileTestEmail: {
     title: 'Enviar correo de prueba',
     emailRecipient: 'Destinatario del correo',
     send: 'Enviar correo de prueba'
-  },
-  profileStrucvarAcmg: {
-    title: 'Interpretación ACMG de variantes estructurales',
-    comingSoon: 'Interpretaciones ACMG de variantes estructurales próximamente.'
   },
   profileSubmissionActivity: {
     title: 'Actividad de envíos a ClinVar',
@@ -337,8 +327,6 @@ const es: Record<string, unknown> = {
     subheaderAdmin: 'OPCIONES DE ADMINISTRADOR',
     overview: 'Resumen',
     caseArchive: 'Archivo de casos',
-    acmgSeqvar: 'Variante de secuencia ACMG',
-    acmgStrucvar: 'Variante estructural ACMG',
     orgsKeys: 'Organizaciones / Claves',
     submissionActivity: 'Actividad de envíos',
     testEmail: 'Correo de prueba',
@@ -421,7 +409,6 @@ const es: Record<string, unknown> = {
     invalidStrucvar: 'Descripción de variante estructural no válida "{desc}": {err}'
   },
   header: {
-    caseInfo: 'Información de caso',
     themeToggle: 'Alternar entre tema claro y oscuro.'
   },
   footer: {

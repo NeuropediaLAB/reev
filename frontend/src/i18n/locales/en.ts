@@ -288,20 +288,10 @@ const en: Record<string, unknown> = {
     yesDelete: 'Yes, Delete',
     noCancel: 'No, Cancel'
   },
-  profileSeqvarAcmg: {
-    title: 'ACMG Sequence Variant Interpretation',
-    noRatings: 'No ACMG ratings available.',
-    variantName: 'Variant Name',
-    activeCriteria: 'Active Criteria'
-  },
   profileTestEmail: {
     title: 'Send test Email',
     emailRecipient: 'Email Recipient',
     send: 'Send Test Email'
-  },
-  profileStrucvarAcmg: {
-    title: 'ACMG Structure Variant Interpretation',
-    comingSoon: 'ACMG Structure Variant Interpretations coming soon.'
   },
   profileSubmissionActivity: {
     title: 'ClinVar Submission Activity',
@@ -338,8 +328,6 @@ const en: Record<string, unknown> = {
     subheaderAdmin: 'ADMIN OPTIONS',
     overview: 'Overview',
     caseArchive: 'Case archive',
-    acmgSeqvar: 'ACMG Sequence Variant',
-    acmgStrucvar: 'ACMG Structure Variant',
     orgsKeys: 'Orgs / Keys',
     submissionActivity: 'Submission Activity',
     testEmail: 'Test Email',
@@ -421,7 +409,6 @@ const en: Record<string, unknown> = {
     invalidStrucvar: 'Invalid structural variant description "{desc}": {err}'
   },
   header: {
-    caseInfo: 'Case Info',
     themeToggle: 'Toggle between dark and light theme.'
   },
   footer: {

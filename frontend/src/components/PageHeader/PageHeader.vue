@@ -19,9 +19,6 @@ const SearchBar = defineAsyncComponent(() => import('@/components/SearchBar/Sear
 const UserProfileButton = defineAsyncComponent(
   () => import('@/components/UserProfileButton/UserProfileButton.vue')
 )
-const CaseInformationCard = defineAsyncComponent(
-  () => import('@/components/CaseInformationCard/CaseInformationCard.vue')
-)
 
 /** This component's props. */
 export interface Props {
@@ -44,9 +41,6 @@ const theme = useTheme()
 const searchTermRef = ref<string>('')
 /** Component state; genome build. */
 const genomeBuildRef = ref<GenomeBuild>('grch37')
-
-/** Whether to show the case info box. */
-const showCaseInfo = ref<boolean>(false)
 
 /** Helper function to between light and dark theme. */
 function toggleTheme() {
@@ -91,10 +85,6 @@ function toggleTheme() {
         <v-icon>mdi-theme-light-dark</v-icon>
       </v-btn>
 
-      <v-btn class="mr-2" prepend-icon="mdi-account-group" @click="showCaseInfo = true">
-        <span class="d-none d-sm-inline"> {{ $t('header.caseInfo') }} </span>
-      </v-btn>
-
       <UserProfileButton />
 
       <v-menu id="menu">
@@ -129,10 +119,4 @@ function toggleTheme() {
       </v-menu>
     </v-container>
   </v-app-bar>
-
-  <v-dialog v-model="showCaseInfo" scrollable width="auto" location="top">
-    <v-card>
-      <CaseInformationCard @click-close="showCaseInfo = false" />
-    </v-card>
-  </v-dialog>
 </template>
