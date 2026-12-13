@@ -90,6 +90,9 @@ const SeqvarVariantValidatorCard = defineAsyncComponent(
       '@bihealth/reev-frontend-lib/components/SeqvarVariantValidatorCard/SeqvarVariantValidatorCard.vue'
     )
 )
+const GenomeBrowserCard = defineAsyncComponent(
+  () => import('@bihealth/reev-frontend-lib/components/GenomeBrowserCard/GenomeBrowserCard.vue')
+)
 
 /** Type for this component's props. */
 export interface Props {
@@ -135,7 +138,7 @@ const objId = computed<string | undefined>(() => {
 /** Component state; resolved seqvar, resolved in `loadDataToStore()`. */
 const seqvar = ref<Seqvar | undefined>(undefined)
 /** Component state; use for opening sections by default. */
-const openedSection = ref<string[]>(['gene', 'seqvar'])
+const openedSection = ref<string[]>(['seqvar', 'gene'])
 /** Component state; any error message. */
 const errorMessage = ref<string>('')
 /** Component state; control snackbar display. */
@@ -214,24 +217,14 @@ const loadDataToStore = async () => {
   await scrollToSection(route)
 }
 
-/**
- * Jump to the locus in the local IGV.
- */
-const jumpToLocus = async () => {
-  const chrPrefixed = seqvarInfoStore.seqvar?.chrom.startsWith('chr')
-    ? seqvarInfoStore.seqvar?.chrom
-    : `chr${seqvarInfoStore.seqvar?.chrom}`
-  // NB: we allow the call to fetch here as it goes to local IGV.
-  await fetch(
-    `http://127.0.0.1:60151/goto?locus=${chrPrefixed}:${seqvarInfoStore.seqvar?.pos}-${
-      (seqvarInfoStore.seqvar?.pos ?? 0) + (seqvarInfoStore.seqvar?.del?.length ?? 0)
-    }`
-  ).catch((e) => {
-    const msg = t('seqvarDetails.igvError')
-    alert(msg)
-    console.error(msg, e)
-  })
-}
+/** Locus for the embedded genome browser, e.g. ``17:41215920-41215921``. */
+const genomeBrowserLocus = computed<string>(() => {
+  const s = seqvarInfoStore.seqvar
+  if (!s) {
+    return ''
+  }
+  return `${s.chrom}:${s.pos}-${(s.pos ?? 0) + (s.del?.length ?? 0)}`
+})
 
 // When the component is mounted or the search term is changed through
 // the router then we need to fetch the variant information from the backend
@@ -252,6 +245,18 @@ interface Section {
 }
 /** Sections in the navigation. */
 const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
+  SEQVAR: [
+    { id: 'seqvar-clinsig', title: t('seqvarClinsig.title') },
+    { id: 'seqvar-csq', title: t('seqvarDetails.consequences') },
+    { id: 'seqvar-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'seqvar-scores', title: t('seqvarDetails.scores') },
+    { id: 'seqvar-freqs', title: t('seqvarDetails.frequencies') },
+    { id: 'seqvar-genomebrowser', title: t('strucvarDetails.genomeBrowser') },
+    { id: 'seqvar-tools', title: t('seqvarDetails.tools') },
+    { id: 'seqvar-ga4ghbeacon', title: t('seqvarDetails.beaconNetwork') },
+    { id: 'seqvar-variantvalidator', title: t('seqvarDetails.variantValidator') },
+    { id: 'seqvar-clinvarsub', title: t('clinvarSub.title') }
+  ],
   GENE: [
     { id: 'gene-overview', title: t('geneDetail.overview') },
     { id: 'gene-pathogenicity', title: t('geneDetail.pathogenicity') },
@@ -259,17 +264,6 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
     { id: 'gene-expression', title: t('geneDetail.expression') },
     { id: 'gene-clinvar', title: t('geneDetail.clinvar') },
     { id: 'gene-literature', title: t('geneDetail.literature') }
-  ],
-  SEQVAR: [
-    { id: 'seqvar-clinsig', title: t('seqvarClinsig.title') },
-    { id: 'seqvar-csq', title: t('seqvarDetails.consequences') },
-    { id: 'seqvar-clinvar', title: t('geneDetail.clinvar') },
-    { id: 'seqvar-scores', title: t('seqvarDetails.scores') },
-    { id: 'seqvar-freqs', title: t('seqvarDetails.frequencies') },
-    { id: 'seqvar-tools', title: t('seqvarDetails.tools') },
-    { id: 'seqvar-ga4ghbeacon', title: t('seqvarDetails.beaconNetwork') },
-    { id: 'seqvar-variantvalidator', title: t('seqvarDetails.variantValidator') },
-    { id: 'seqvar-clinvarsub', title: t('clinvarSub.title') }
   ]
 }))
 </script>
@@ -294,16 +288,30 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                   :hgnc-id="geneInfoStore.hgncId"
                 />
 
-                <!-- Jump to IGV -->
-                <v-btn
-                  color=""
-                  variant="outlined"
-                  class="ma-2"
-                  prepend-icon="mdi-launch"
-                  @click.prevent="jumpToLocus()"
-                >
-                  {{ $t('seqvarDetails.jumpIgv') }}
-                </v-btn>
+                <v-list-group value="seqvar">
+                  <template #activator="{ props: vProps }">
+                    <v-list-item
+                      :value="vProps"
+                      v-bind="vProps"
+                      prepend-icon="mdi-magnify-expand"
+                      class="text-no-wrap"
+                    >
+                      {{ $t('seqvarDetails.variant') }}
+                    </v-list-item>
+                  </template>
+
+                  <v-list-item
+                    v-for="section in SECTIONS.SEQVAR"
+                    :id="`${section.id}-nav`"
+                    :key="section.id"
+                    density="compact"
+                    @click="router.push({ hash: `#${section.id}` })"
+                  >
+                    <v-list-item-title class="text-no-break">
+                      {{ section.title }}
+                    </v-list-item-title>
+                  </v-list-item>
+                </v-list-group>
 
                 <template v-if="geneInfoStore.hgncId?.length">
                   <v-list-group value="gene">
@@ -342,31 +350,6 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                     {{ $t('seqvarDetails.noGene') }}
                   </v-list-item>
                 </template>
-
-                <v-list-group value="seqvar">
-                  <template #activator="{ props: vProps }">
-                    <v-list-item
-                      :value="vProps"
-                      v-bind="vProps"
-                      prepend-icon="mdi-magnify-expand"
-                      class="text-no-wrap"
-                    >
-                      {{ $t('seqvarDetails.variant') }}
-                    </v-list-item>
-                  </template>
-
-                  <v-list-item
-                    v-for="section in SECTIONS.SEQVAR"
-                    :id="`${section.id}-nav`"
-                    :key="section.id"
-                    density="compact"
-                    @click="router.push({ hash: `#${section.id}` })"
-                  >
-                    <v-list-item-title class="text-no-break">
-                      {{ section.title }}
-                    </v-list-item-title>
-                  </v-list-item>
-                </v-list-group>
               </v-list>
             </div>
           </v-col>
@@ -387,7 +370,67 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
               </v-btn>
             </v-alert>
 
+            <div>
+              <div class="text-h4 mt-6 mb-3 ml-1">
+                {{ $t('seqvarDetails.variantDetails') }}
+                <template v-if="orig">
+                  <small class="font-italic">
+                    {{ orig }}
+                  </small>
+                </template>
+              </div>
+              <div id="seqvar-clinsig">
+                <SeqvarClinsigCard
+                  :seqvar="seqvarInfoStore.seqvar"
+                  @error-display="handleDisplayError"
+                />
+              </div>
+              <div id="seqvar-csq" class="mt-3">
+                <SeqvarConsequencesCard :consequences="seqvarInfoStore.txCsq" />
+              </div>
+              <div id="seqvar-clinvar" class="mt-3">
+                <SeqvarClinvarCard :clinvar-record="seqvarInfoStore.varAnnos?.clinvar" />
+              </div>
+              <div id="seqvar-scores" class="mt-3">
+                <SeqvarScoresCard :var-annos="seqvarInfoStore.varAnnos" />
+              </div>
+              <div id="seqvar-freqs" class="mt-3">
+                <SeqvarFreqsCard
+                  :seqvar="seqvarInfoStore.seqvar"
+                  :var-annos="seqvarInfoStore.varAnnos"
+                />
+              </div>
+              <div id="seqvar-genomebrowser" class="mt-3">
+                <GenomeBrowserCard
+                  :genome-build="seqvar?.genomeBuild"
+                  :locus="genomeBrowserLocus"
+                />
+              </div>
+              <div id="seqvar-tools" class="mt-3">
+                <SeqvarToolsCard
+                  :seqvar="seqvarInfoStore.seqvar"
+                  :var-annos="seqvarInfoStore.varAnnos"
+                />
+              </div>
+              <div id="seqvar-ga4ghbeacon" class="mt-3">
+                <SeqvarBeaconNetworkCard :seqvar="seqvarInfoStore.seqvar" />
+              </div>
+              <div id="seqvar-variantvalidator" class="mt-3">
+                <SeqvarVariantValidatorCard :seqvar="seqvarInfoStore.seqvar" />
+              </div>
+              <div id="seqvar-clinvarsub" class="mt-3">
+                <ClinvarsubCard :seqvar="seqvarInfoStore.seqvar" />
+              </div>
+            </div>
             <template v-if="seqvarInfoStore?.geneInfo">
+              <div class="text-h4 mt-6 mb-3 ml-1">
+                {{ $t('geneDetail.gene') }}
+                <small class="font-italic">
+                  {{
+                    seqvarInfoStore?.geneInfo?.hgnc?.symbol || seqvarInfoStore?.geneInfo?.hgnc?.agr
+                  }}
+                </small>
+              </div>
               <div id="gene-overview">
                 <GeneOverviewCard :gene-info="seqvarInfoStore?.geneInfo" />
               </div>
@@ -423,55 +466,9 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                 />
               </div>
               <div id="gene-literature" class="mt-3">
-                <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" />
+                <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" collapsible />
               </div>
             </template>
-            <div>
-              <div class="text-h4 mt-6 mb-3 ml-1">
-                {{ $t('seqvarDetails.variantDetails') }}
-                <template v-if="orig">
-                  <small class="font-italic">
-                    {{ orig }}
-                  </small>
-                </template>
-              </div>
-              <div id="seqvar-clinsig">
-                <SeqvarClinsigCard
-                  :seqvar="seqvarInfoStore.seqvar"
-                  @error-display="handleDisplayError"
-                />
-              </div>
-              <div id="seqvar-csq" class="mt-3">
-                <SeqvarConsequencesCard :consequences="seqvarInfoStore.txCsq" />
-              </div>
-              <div id="seqvar-clinvar" class="mt-3">
-                <SeqvarClinvarCard :clinvar-record="seqvarInfoStore.varAnnos?.clinvar" />
-              </div>
-              <div id="seqvar-scores" class="mt-3">
-                <SeqvarScoresCard :var-annos="seqvarInfoStore.varAnnos" />
-              </div>
-              <div id="seqvar-freqs" class="mt-3">
-                <SeqvarFreqsCard
-                  :seqvar="seqvarInfoStore.seqvar"
-                  :var-annos="seqvarInfoStore.varAnnos"
-                />
-              </div>
-              <div id="seqvar-tools" class="mt-3">
-                <SeqvarToolsCard
-                  :seqvar="seqvarInfoStore.seqvar"
-                  :var-annos="seqvarInfoStore.varAnnos"
-                />
-              </div>
-              <div id="seqvar-ga4ghbeacons" class="mt-3">
-                <SeqvarBeaconNetworkCard :seqvar="seqvarInfoStore.seqvar" />
-              </div>
-              <div id="seqvar-variantvalidator" class="mt-3">
-                <SeqvarVariantValidatorCard :seqvar="seqvarInfoStore.seqvar" />
-              </div>
-              <div id="seqvar-clinvarsub" class="mt-3">
-                <ClinvarsubCard :seqvar="seqvarInfoStore.seqvar" />
-              </div>
-            </div>
           </v-col>
         </v-row>
         <FooterDefault />

@@ -105,9 +105,6 @@ function toggleTheme() {
           <v-list-item id="terms" to="/info#terms-of-use">
             <v-list-item-title> {{ $t('nav.terms') }} </v-list-item-title>
           </v-list-item>
-          <v-list-item id="db-monitor" href="https://monitor.neuropedialab.org/" target="_blank">
-            <v-list-item-title> {{ $t('nav.dbMonitor') }} </v-list-item-title>
-          </v-list-item>
           <v-list-item
             id="exome-advisor"
             href="https://exomecoverage.neuropedialab.org"

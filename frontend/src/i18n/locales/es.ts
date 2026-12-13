@@ -20,7 +20,8 @@ const es: Record<string, unknown> = {
     noData: 'No hay datos disponibles',
     hide: 'Ocultar',
     show: 'Mostrar',
-    goHome: 'Volver al inicio'
+    goHome: 'Volver al inicio',
+    openNewTab: 'Abrir en pestaña nueva'
   },
   language: {
     switch: 'Idioma'
@@ -388,14 +389,11 @@ const es: Record<string, unknown> = {
     }
   },
   seqvarDetails: {
-    jumpIgv: 'Saltar al IGV local',
     noGene: 'Sin gen',
     variant: 'Variante',
     variantDetails: 'Detalles de la variante',
     invalidSeqvar: 'Descripción de variante de secuencia no válida "{desc}": {err}',
     invalidOrig: 'Entrada original no válida "{orig}".',
-    igvError:
-      'No se pudo conectar con el IGV. Asegúrate de que el IGV esté en ejecución e inténtalo de nuevo.',
     consequences: 'Consecuencias',
     scores: 'Puntuaciones',
     frequencies: 'Frecuencias',

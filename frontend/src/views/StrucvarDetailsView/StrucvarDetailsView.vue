@@ -104,7 +104,7 @@ const caseStore = useCaseInfoStore()
 
 const strucvar = ref<Strucvar | undefined>(undefined)
 /** Component state; use for opening sections by default. */
-const openedSection = ref<string[]>(['gene', 'strucvar'])
+const openedSection = ref<string[]>(['strucvar', 'gene'])
 /** Component state; HGNC identifier of selected gene. */
 const selectedGeneHgncId = ref<string | undefined>(undefined)
 /** Component state; any error message. */
@@ -230,28 +230,6 @@ const svLocus = (strucvar: Strucvar | undefined): string | undefined => {
   return locus
 }
 
-/**
- * Jump to the locus in the local IGV.
- */
-const jumpToLocus = async () => {
-  if (!strucvar.value) {
-    return
-  }
-  const chrPrefixed = strucvar.value.chrom.startsWith('chr')
-    ? strucvar.value.chrom
-    : `chr${strucvar.value.chrom}`
-  // NB: we allow the call to fetch here as it goes to local IGV.
-  await fetch(
-    `http://127.0.0.1:60151/goto?locus=${chrPrefixed}:${strucvar.value.start}-${strucvarEnd(
-      strucvar.value
-    )}`
-  ).catch((e) => {
-    const msg = t('seqvarDetails.igvError')
-    alert(msg)
-    console.error(msg, e)
-  })
-}
-
 // When the component is mounted or the search term is changed through
 // the router then we need to fetch the variant information from the backend
 // through the store.
@@ -284,6 +262,12 @@ interface Section {
 /** Sections in the navigation. */
 const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
   TOP: [{ id: 'gene-list', title: t('strucvarDetails.list') }],
+  STRUCVAR: [
+    { id: 'strucvar-clinsig', title: t('strucvarClinsig.title') },
+    { id: 'strucvar-clinvar', title: t('geneDetail.clinvar') },
+    { id: 'strucvar-tools', title: t('seqvarDetails.tools') },
+    { id: 'strucvar-genomebrowser', title: t('strucvarDetails.genomeBrowser') }
+  ],
   GENE: [
     { id: 'gene-overview', title: t('geneDetail.overview') },
     { id: 'gene-pathogenicity', title: t('geneDetail.pathogenicity') },
@@ -291,12 +275,6 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
     { id: 'gene-expression', title: t('geneDetail.expression') },
     { id: 'gene-clinvar', title: t('geneDetail.clinvar') },
     { id: 'gene-literature', title: t('geneDetail.literature') }
-  ],
-  STRUCVAR: [
-    { id: 'strucvar-clinvar', title: t('geneDetail.clinvar') },
-    { id: 'strucvar-tools', title: t('seqvarDetails.tools') },
-    { id: 'strucvar-clinsig', title: t('strucvarClinsig.title') },
-    { id: 'strucvar-genomebrowser', title: t('strucvarDetails.genomeBrowser') }
   ]
 }))
 </script>
@@ -321,17 +299,6 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                   :hgnc-id="selectedGeneInfo?.hgnc?.hgncId"
                 />
 
-                <!-- Jump to IGV -->
-                <v-btn
-                  variant="outlined"
-                  color=""
-                  class="ma-2"
-                  prepend-icon="mdi-launch"
-                  @click.prevent="jumpToLocus()"
-                >
-                  {{ $t('seqvarDetails.jumpIgv') }}
-                </v-btn>
-
                 <v-list-item
                   v-for="section in SECTIONS.TOP"
                   :id="`${section.id}-nav`"
@@ -344,6 +311,28 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                     {{ section.title }}
                   </v-list-item-title>
                 </v-list-item>
+
+                <v-list-group value="strucvar">
+                  <template #activator="{ props: vProps }">
+                    <v-list-item :value="vProps" prepend-icon="mdi-magnify-expand" v-bind="vProps">
+                      <v-list-item-title class="text-no-break">
+                        {{ $t('seqvarDetails.variantDetails') }}
+                      </v-list-item-title>
+                    </v-list-item>
+                  </template>
+
+                  <v-list-item
+                    v-for="section in SECTIONS.STRUCVAR"
+                    :id="`${section.id}-nav`"
+                    :key="section.id"
+                    density="compact"
+                    @click="router.push({ hash: `#${section.id}` })"
+                  >
+                    <v-list-item-title class="text-no-break">
+                      {{ section.title }}
+                    </v-list-item-title>
+                  </v-list-item>
+                </v-list-group>
 
                 <v-list-group value="gene">
                   <template #activator="{ props: vProps }">
@@ -362,28 +351,6 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
 
                   <v-list-item
                     v-for="section in SECTIONS.GENE"
-                    :id="`${section.id}-nav`"
-                    :key="section.id"
-                    density="compact"
-                    @click="router.push({ hash: `#${section.id}` })"
-                  >
-                    <v-list-item-title class="text-no-break">
-                      {{ section.title }}
-                    </v-list-item-title>
-                  </v-list-item>
-                </v-list-group>
-
-                <v-list-group value="strucvar">
-                  <template #activator="{ props: vProps }">
-                    <v-list-item :value="vProps" prepend-icon="mdi-magnify-expand" v-bind="vProps">
-                      <v-list-item-title class="text-no-break">
-                        {{ $t('seqvarDetails.variantDetails') }}
-                      </v-list-item-title>
-                    </v-list-item>
-                  </template>
-
-                  <v-list-item
-                    v-for="section in SECTIONS.STRUCVAR"
                     :id="`${section.id}-nav`"
                     :key="section.id"
                     density="compact"
@@ -424,8 +391,40 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
               />
             </div>
 
+            <div>
+              <div class="text-h4 mt-6 mb-3 ml-1">{{ $t('seqvarDetails.variantDetails') }}</div>
+
+              <div id="strucvar-clinsig">
+                <ClinsigCard :strucvar="strucvar" @error-display="handleDisplayError" />
+              </div>
+              <div id="strucvar-clinvar" class="mt-3">
+                <StrucvarClinvarCard
+                  :strucvar="strucvar"
+                  :clinvar-sv-records="strucvarInfoStore.clinvarSvRecords"
+                />
+              </div>
+              <div id="strucvar-tools" class="mt-3">
+                <StrucvarToolsCard :strucvar="strucvar" />
+              </div>
+              <div id="seqvar-clinvarsub" class="mt-3">
+                <ClinvarsubCard :strucvar="strucvarInfoStore.strucvar" />
+              </div>
+              <div id="strucvar-genomebrowser" class="mt-3">
+                <GenomeBrowserCard
+                  :genome-build="strucvar?.genomeBuild"
+                  :locus="svLocus(strucvar) as string"
+                />
+              </div>
+            </div>
+
             <template v-if="selectedGeneInfo">
-              <div id="gene-overview" class="mt-3">
+              <div class="text-h4 mt-6 mb-3 ml-1">
+                {{ $t('geneDetail.gene') }}
+                <small class="font-italic">
+                  {{ selectedGeneInfo?.hgnc?.symbol || selectedGeneInfo?.hgnc?.agr }}
+                </small>
+              </div>
+              <div id="gene-overview">
                 <GeneOverviewCard :gene-info="selectedGeneInfo" />
               </div>
               <div id="gene-pathogenicity" class="mt-3">
@@ -453,35 +452,9 @@ const SECTIONS = computed<{ [key: string]: Section[] }>(() => ({
                 />
               </div>
               <div id="gene-literature" class="mt-3">
-                <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" />
+                <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" collapsible />
               </div>
             </template>
-
-            <div>
-              <div class="text-h4 mt-6 mb-3 ml-1">{{ $t('seqvarDetails.variantDetails') }}</div>
-
-              <div id="strucvar-clinvar">
-                <StrucvarClinvarCard
-                  :strucvar="strucvar"
-                  :clinvar-sv-records="strucvarInfoStore.clinvarSvRecords"
-                />
-              </div>
-              <div id="strucvar-tools">
-                <StrucvarToolsCard :strucvar="strucvar" />
-              </div>
-              <div id="strucvar-clinsig">
-                <ClinsigCard :strucvar="strucvar" @error-display="handleDisplayError" />
-              </div>
-              <div id="seqvar-clinvarsub" class="mt-3">
-                <ClinvarsubCard :strucvar="strucvarInfoStore.strucvar" />
-              </div>
-              <div id="strucvar-genomebrowser">
-                <GenomeBrowserCard
-                  :genome-build="strucvar?.genomeBuild"
-                  :locus="svLocus(strucvar) as string"
-                />
-              </div>
-            </div>
           </v-col>
         </v-row>
         <FooterDefault />

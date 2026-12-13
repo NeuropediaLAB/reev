@@ -65,12 +65,17 @@ const CLINVARSUB_PAGES = computed(() => [
 ])
 
 enum AdminSection {
-  SendTestEmail = 'admin-email-test'
+  SendTestEmail = 'admin-email-test',
+  DbMonitor = 'admin-db-monitor'
 }
 
 const ADMIN_PAGES = computed(() => [
-  { id: AdminSection.SendTestEmail, title: t('profileView.testEmail') }
+  { id: AdminSection.SendTestEmail, title: t('profileView.testEmail') },
+  { id: AdminSection.DbMonitor, title: t('nav.dbMonitor') }
 ])
+
+/** URL of the database monitor service, embedded in the admin section. */
+const dbMonitorUrl = import.meta.env.VITE_DB_MONITOR_URL ?? 'https://monitor.neuropedialab.org/'
 
 const currentSection = ref<ProfileSection | ClinvarsubSection | AdminSection>(
   ProfileSection.GeneralInfo
@@ -177,10 +182,40 @@ const mainBackgroundColor = computed(() => {
                 <ProfileClinvarsubSubmissionThreadCard />
               </div>
               <div
-                v-if="currentSection === AdminSection.SendTestEmail"
+                v-if="
+                  currentSection === AdminSection.SendTestEmail &&
+                  userStore.currentUser?.is_superuser
+                "
                 :id="AdminSection.SendTestEmail"
               >
                 <ProfileTestEmailCard />
+              </div>
+              <div
+                v-if="
+                  currentSection === AdminSection.DbMonitor && userStore.currentUser?.is_superuser
+                "
+                :id="AdminSection.DbMonitor"
+              >
+                <v-card>
+                  <v-card-title class="d-flex align-center">
+                    {{ $t('nav.dbMonitor') }}
+                    <v-btn
+                      class="ml-auto"
+                      variant="text"
+                      icon="mdi-open-in-new"
+                      :href="dbMonitorUrl"
+                      target="_blank"
+                      :title="$t('common.openNewTab')"
+                    />
+                  </v-card-title>
+                  <v-card-text class="pa-2">
+                    <iframe
+                      :src="dbMonitorUrl"
+                      :title="$t('nav.dbMonitor')"
+                      style="width: 100%; height: 78vh; border: 0; border-radius: 8px"
+                    />
+                  </v-card-text>
+                </v-card>
               </div>
             </v-col>
           </v-row>

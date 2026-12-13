@@ -21,7 +21,8 @@ const en: Record<string, unknown> = {
     noData: 'No data available',
     hide: 'Hide',
     show: 'Show',
-    goHome: 'Back to home'
+    goHome: 'Back to home',
+    openNewTab: 'Open in new tab'
   },
   language: {
     switch: 'Language'
@@ -32,7 +33,7 @@ const en: Record<string, unknown> = {
     contact: 'Contact',
     privacy: 'Privacy Policy',
     terms: 'Terms of Use',
-    dbMonitor: 'Monitor de BDs',
+    dbMonitor: 'DB Monitor',
     exomeAdvisor: 'Exome Advisor',
     docs: 'Quickstart',
     logout: 'Sign out',
@@ -389,13 +390,11 @@ const en: Record<string, unknown> = {
     }
   },
   seqvarDetails: {
-    jumpIgv: 'Jump in Local IGV',
     noGene: 'No Gene',
     variant: 'Variant',
     variantDetails: 'Variant Details',
     invalidSeqvar: 'Invalid sequence variant description "{desc}": {err}',
     invalidOrig: 'Invalid original input "{orig}".',
-    igvError: 'Could not connect to IGV. Please make sure IGV is running and try again.',
     consequences: 'Consequences',
     scores: 'Scores',
     frequencies: 'Frequencies',

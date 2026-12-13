@@ -114,7 +114,8 @@ describe.concurrent('SeqvarDetailsView', async () => {
     expect(wrapper.html()).toContain(
       '<gene-expression-card-stub gene-symbol="BRCA1" expression-records="[object Object]'
     )
-    expect(wrapper.html()).toContain('<gene-literature-card-stub></gene-literature-card-stub>')
+    expect(wrapper.html()).toContain('<gene-literature-card-stub collapsible')
+    expect(wrapper.html()).toContain('<genome-browser-card-stub')
     expect(wrapper.html()).toContain(
       '<seqvar-clinsig-card-stub seqvar="[object Object]"></seqvar-clinsig-card-stub>'
     )

@@ -246,7 +246,7 @@ const SECTIONS = computed<Section[]>(() => [
             </div>
 
             <div id="gene-literature" class="mt-3">
-              <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" />
+              <GeneLiteratureCard :gene-info="geneInfoStore.geneInfo" collapsible />
             </div>
           </v-col>
         </v-row>
