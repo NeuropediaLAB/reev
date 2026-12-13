@@ -384,6 +384,17 @@ const en: Record<string, unknown> = {
       firstSeen: 'First seen',
       empty: 'No data versions recorded yet.'
     },
+    runsHistory: 'Runs history',
+    runsDialog: {
+      title: 'Re-analysis runs',
+      startedAt: 'Started',
+      trigger: 'Trigger',
+      status: 'Status',
+      variants: 'Variants',
+      changed: 'Changed',
+      failed: 'Failed',
+      empty: 'No re-analysis runs yet.'
+    },
     error: {
       unknown: 'Unknown error',
       noCaseInfo: 'No case information available.'

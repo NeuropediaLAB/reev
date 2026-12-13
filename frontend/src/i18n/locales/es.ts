@@ -383,6 +383,17 @@ const es: Record<string, unknown> = {
       firstSeen: 'Primera vez visto',
       empty: 'Aún no se han registrado versiones de datos.'
     },
+    runsHistory: 'Historial de ejecuciones',
+    runsDialog: {
+      title: 'Ejecuciones de reanálisis',
+      startedAt: 'Inicio',
+      trigger: 'Disparador',
+      status: 'Estado',
+      variants: 'Variantes',
+      changed: 'Modificadas',
+      failed: 'Fallidas',
+      empty: 'Aún no hay ejecuciones de reanálisis.'
+    },
     error: {
       unknown: 'Error desconocido',
       noCaseInfo: 'No hay información del caso disponible.'

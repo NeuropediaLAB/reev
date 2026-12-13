@@ -178,4 +178,11 @@ export class CaseArchiveClient {
   async fetchDataVersions(): Promise<{ ok: boolean; data: DataVersion[] | FailureInfo }> {
     return this.requestJson(`${this.apiBaseUrl}casearchive/data-versions`, 'GET')
   }
+
+  /**
+   * Re-analysis runs that touched this case's variants (newest first).
+   */
+  async fetchRuns(caseId: string): Promise<{ ok: boolean; data: ReanalysisRun[] | FailureInfo }> {
+    return this.requestJson(`${this.apiBaseUrl}casearchive/${caseId}/runs`, 'GET')
+  }
 }

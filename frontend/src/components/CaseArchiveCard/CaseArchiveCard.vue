@@ -8,6 +8,13 @@ const caseArchiveStore = useCaseArchiveStore()
 
 /** Whether the "data versions" dialog is shown. */
 const showDataVersionsDialog = ref(false)
+/** Whether the "re-analysis runs" dialog is shown. */
+const showRunsDialog = ref(false)
+/** Open the re-analysis runs dialog and (re)load the runs. */
+const openRunsDialog = () => {
+  showRunsDialog.value = true
+  caseArchiveStore.loadRuns()
+}
 /** Which variant's ACMG history is expanded. */
 const expandedHistory: Record<string, boolean> = reactive({})
 /** Variant currently being re-analysed. */
@@ -195,6 +202,9 @@ onMounted(async () => {
             @click="showDataVersionsDialog = true"
           >
             {{ $t('caseArchiveCard.dataVersions') }}
+          </v-btn>
+          <v-btn prepend-icon="mdi-history" variant="text" rounded="sm" @click="openRunsDialog">
+            {{ $t('caseArchiveCard.runsHistory') }}
           </v-btn>
         </div>
 
@@ -408,6 +418,56 @@ onMounted(async () => {
       <v-card-actions>
         <v-spacer />
         <v-btn @click="showDataVersionsDialog = false">{{ $t('common.close') }}</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <!-- Re-analysis runs history dialog -->
+  <v-dialog v-model="showRunsDialog" max-width="720">
+    <v-card>
+      <v-card-title>{{ $t('caseArchiveCard.runsDialog.title') }}</v-card-title>
+      <v-card-text>
+        <v-table v-if="caseArchiveStore.runs.length" density="compact">
+          <thead>
+            <tr>
+              <th>{{ $t('caseArchiveCard.runsDialog.startedAt') }}</th>
+              <th>{{ $t('caseArchiveCard.runsDialog.trigger') }}</th>
+              <th>{{ $t('caseArchiveCard.runsDialog.status') }}</th>
+              <th>{{ $t('caseArchiveCard.runsDialog.variants') }}</th>
+              <th>{{ $t('caseArchiveCard.runsDialog.changed') }}</th>
+              <th>{{ $t('caseArchiveCard.runsDialog.failed') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="run in caseArchiveStore.runs" :key="run.id">
+              <td>{{ fmtDate(run.started_at) }}</td>
+              <td>{{ run.trigger }}</td>
+              <td>
+                <v-chip
+                  :color="
+                    run.status === 'success'
+                      ? 'success'
+                      : run.status === 'failed'
+                        ? 'error'
+                        : 'grey'
+                  "
+                  size="small"
+                  variant="tonal"
+                >
+                  {{ run.status }}
+                </v-chip>
+              </td>
+              <td>{{ run.n_variants }}</td>
+              <td>{{ run.n_changed }}</td>
+              <td>{{ run.n_failed }}</td>
+            </tr>
+          </tbody>
+        </v-table>
+        <div v-else class="text-caption">{{ $t('caseArchiveCard.runsDialog.empty') }}</div>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer />
+        <v-btn @click="showRunsDialog = false">{{ $t('common.close') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

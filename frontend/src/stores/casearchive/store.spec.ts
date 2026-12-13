@@ -152,4 +152,28 @@ describe('case archive store', () => {
     expect(store.alerts).toHaveLength(0)
     expect(store.nAlertsUnread).toBe(0)
   })
+
+  it('loads re-analysis runs', async () => {
+    const MOCK_RUN = {
+      id: 'run-uuid',
+      trigger: 'manual',
+      status: 'success',
+      data_signature: 'sig-123',
+      data_versions: null,
+      n_variants: 5,
+      n_changed: 2,
+      n_failed: 0,
+      error: null,
+      started_at: '2026-10-01T10:00:00',
+      finished_at: '2026-10-01T10:05:00'
+    }
+    fetchMocker.mockResponseOnce(JSON.stringify([MOCK_RUN]), { status: 200 })
+
+    const store = useCaseArchiveStore()
+    await store.loadRuns()
+
+    expect(store.runs).toHaveLength(1)
+    expect(store.runs[0].id).toBe('run-uuid')
+    expect(store.runs[0].n_changed).toBe(2)
+  })
 })

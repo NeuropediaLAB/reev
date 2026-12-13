@@ -52,6 +52,8 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
   const history = ref<Record<string, AcmgAssessment[]>>({})
   /** The last re-analysis run launched from this session. */
   const lastRun = ref<ReanalysisRun | null>(null)
+  /** Re-analysis runs that touched this case (newest first). */
+  const runs = ref<ReanalysisRun[]>([])
 
   /** API client instance. */
   const client = new CaseArchiveClient()
@@ -64,6 +66,7 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     dataVersions.value = []
     history.value = {}
     lastRun.value = null
+    runs.value = []
     message.value = null
     storeState.value = StoreState.Initial
   }
@@ -121,6 +124,18 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     const response = await client.fetchAlerts(caseId)
     if (response.ok && Array.isArray(response.data)) {
       alerts.value = response.data
+    }
+  }
+
+  /** Load the re-analysis runs that touched the current case. */
+  const loadRuns = async () => {
+    const caseId = await currentCaseId()
+    if (caseId === null) {
+      return
+    }
+    const response = await client.fetchRuns(caseId)
+    if (response.ok && Array.isArray(response.data)) {
+      runs.value = response.data
     }
   }
 
@@ -286,12 +301,14 @@ export const useCaseArchiveStore = defineStore('caseArchive', () => {
     dataVersions,
     history,
     lastRun,
+    runs,
     // functions
     clearData,
     initialize,
     loadVariants,
     loadSummary,
     loadAlerts,
+    loadRuns,
     loadHistory,
     followVariant,
     followHgvs,
