@@ -11,17 +11,7 @@ from datetime import datetime
 from typing import Any
 
 from fastapi_users_db_sqlalchemy.generics import GUID  # noqa
-from sqlalchemy import (
-    JSON,
-    Boolean,
-    DateTime,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-    UniqueConstraint,
-    Uuid,
-)
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
@@ -39,11 +29,11 @@ class CaseVariant(Base):
     )
     #: Case this variant belongs to.
     case_info: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("caseinfo.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID, ForeignKey("caseinfo.id", ondelete="CASCADE"), nullable=False, index=True
     )
     #: Owner of the entry (denormalised for permission checks).
     user: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True
     )
     #: ``seqvar``, ``strucvar`` or ``gene``.
     obj_type: Mapped[str] = mapped_column(String(32), nullable=False)
@@ -82,10 +72,16 @@ class AcmgAssessment(Base):
         GUID, primary_key=True, index=True, default=uuid_module.uuid4
     )
     case_variant: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("case_variant.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID,
+        ForeignKey("case_variant.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     run: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("reanalysis_run.id", ondelete="SET NULL"), nullable=True, index=True
+        GUID,
+        ForeignKey("reanalysis_run.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
     )
     #: ``Pathogenic``, ``Likely pathogenic``, ``Uncertain significance``, ...
     acmg_class: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -125,7 +121,7 @@ class ReanalysisRun(Base):
     n_failed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_by: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("user.id", ondelete="SET NULL"), nullable=True
+        GUID, ForeignKey("user.id", ondelete="SET NULL"), nullable=True
     )
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=datetime.utcnow
@@ -142,22 +138,25 @@ class ReanalysisAlert(Base):
         GUID, primary_key=True, index=True, default=uuid_module.uuid4
     )
     user: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True
     )
     case_info: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("caseinfo.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID, ForeignKey("caseinfo.id", ondelete="CASCADE"), nullable=False, index=True
     )
     case_variant: Mapped[uuid_module.UUID] = mapped_column(
-        Uuid, ForeignKey("case_variant.id", ondelete="CASCADE"), nullable=False, index=True
+        GUID,
+        ForeignKey("case_variant.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     assessment: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("acmg_assessment.id", ondelete="CASCADE"), nullable=True
+        GUID, ForeignKey("acmg_assessment.id", ondelete="CASCADE"), nullable=True
     )
     previous_assessment: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("acmg_assessment.id", ondelete="SET NULL"), nullable=True
+        GUID, ForeignKey("acmg_assessment.id", ondelete="SET NULL"), nullable=True
     )
     run: Mapped[uuid_module.UUID | None] = mapped_column(
-        Uuid, ForeignKey("reanalysis_run.id", ondelete="SET NULL"), nullable=True
+        GUID, ForeignKey("reanalysis_run.id", ondelete="SET NULL"), nullable=True
     )
     old_class: Mapped[str | None] = mapped_column(String(64), nullable=True)
     new_class: Mapped[str] = mapped_column(String(64), nullable=False)

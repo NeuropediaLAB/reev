@@ -424,6 +424,39 @@ async def reanalyze_case(
     return schemas.ReanalysisRunRead.model_validate(run)
 
 
+@router.get("/{case_id}/runs", response_model=list[schemas.ReanalysisRunRead])
+async def list_case_runs(
+    case_id: uuid.UUID,
+    db: AsyncSession = Depends(deps.get_db),
+    user: User = Depends(current_active_user),
+):
+    """Re-analysis runs that touched this case's followed variants, newest first.
+
+    ``ReanalysisRun`` does not store a case id (a run is a batch that may span
+    several cases), so a run belongs to a case when it stored an ACMG assessment
+    for one of that case's variants. This covers both the manual per-case runs
+    and the global scheduled/publish runs that re-analysed the case.
+    """
+    await _get_case_or_403(db, case_id, user)
+    run_ids = (
+        select(AcmgAssessment.run)
+        .join(CaseVariant, CaseVariant.id == AcmgAssessment.case_variant)
+        .where(CaseVariant.case_info == case_id, AcmgAssessment.run.is_not(None))
+    )
+    rows = (
+        (
+            await db.execute(
+                select(ReanalysisRun)
+                .where(ReanalysisRun.id.in_(run_ids))
+                .order_by(ReanalysisRun.started_at.desc())
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [schemas.ReanalysisRunRead.model_validate(r) for r in rows]
+
+
 @router.get("/{case_id}/alerts", response_model=list[schemas.ReanalysisAlertRead])
 async def list_alerts(
     case_id: uuid.UUID,
