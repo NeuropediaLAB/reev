@@ -2,6 +2,7 @@
 ClinVar submission of seqvars/strucvars.
 -->
 <script setup lang="ts">
+import CollapsibleCard from '@bihealth/reev-frontend-lib/components/CollapsibleCard/CollapsibleCard.vue'
 import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.vue'
 import { type Seqvar, type Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { StoreState } from '@bihealth/reev-frontend-lib/stores'
@@ -504,14 +505,8 @@ const onSubmitRequest = async () => {
 </script>
 
 <template>
-  <v-card class="mt-3">
-    <v-card-text v-if="messageText.length > 0">
-      <v-alert :type="messageType" closable @click:close="messageText = ''">
-        {{ messageText }}
-      </v-alert>
-    </v-card-text>
-
-    <v-card-title class="pb-0 pr-2">
+  <CollapsibleCard class="mt-3">
+    <template #title>
       {{ $t('clinvarSub.title') }}
       <DocsLink anchor="clinvar-submission" />
       <template v-if="display !== Display.List">
@@ -543,7 +538,12 @@ const onSubmitRequest = async () => {
           {{ $t('clinvarSub.new') }}
         </v-btn>
       </template>
-    </v-card-title>
+    </template>
+    <v-card-text v-if="messageText.length > 0">
+      <v-alert :type="messageType" closable @click:close="messageText = ''">
+        {{ messageText }}
+      </v-alert>
+    </v-card-text>
     <v-card-subtitle class="text-overline"> {{ $t('clinvarSub.subtitle') }} </v-card-subtitle>
 
     <v-card-text v-if="!userStore.currentUser">
@@ -1001,5 +1001,5 @@ const onSubmitRequest = async () => {
         </v-stepper>
       </template>
     </v-card-text>
-  </v-card>
+  </CollapsibleCard>
 </template>

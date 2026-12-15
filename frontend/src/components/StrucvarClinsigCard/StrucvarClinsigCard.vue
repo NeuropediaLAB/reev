@@ -6,7 +6,7 @@ component via the `errorDisplay` event and are handled there.
 -->
 
 <script setup lang="ts">
-import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.vue'
+import CollapsibleCard from '@bihealth/reev-frontend-lib/components/CollapsibleCard/CollapsibleCard.vue'
 import type { Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -166,11 +166,11 @@ const switchCriteria = (
 </script>
 
 <template>
-  <v-card class="mt-3">
-    <v-card-title class="pb-0 pr-2">
-      {{ $t('strucvarClinsig.title') }}
-      <DocsLink anchor="doc-manual-strucvar-clinical-significance" />
-    </v-card-title>
+  <CollapsibleCard
+    class="mt-3"
+    :title="$t('strucvarClinsig.title')"
+    docs-anchor="doc-manual-strucvar-clinical-significance"
+  >
     <v-card-subtitle class="text-overline">
       {{ $t('strucvarClinsig.subtitle') }}
     </v-card-subtitle>
@@ -222,6 +222,6 @@ const switchCriteria = (
         density="compact"
       />
     </v-card-actions>
-  </v-card>
+  </CollapsibleCard>
 </template>
 @/components/StrucvarClinsigCard/ClinsigCard.c

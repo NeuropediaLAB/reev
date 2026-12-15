@@ -6,7 +6,7 @@ component via the `errorDisplay` event and are handled there.
 -->
 
 <script setup lang="ts">
-import DocsLink from '@bihealth/reev-frontend-lib/components/DocsLink/DocsLink.vue'
+import CollapsibleCard from '@bihealth/reev-frontend-lib/components/CollapsibleCard/CollapsibleCard.vue'
 import { type Seqvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -194,11 +194,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <v-card>
-    <v-card-title class="pb-0 pr-2">
-      {{ $t('seqvarClinsig.title') }}
-      <DocsLink anchor="clinical-significance" />
-    </v-card-title>
+  <CollapsibleCard :title="$t('seqvarClinsig.title')" docs-anchor="clinical-significance">
     <v-card-subtitle class="text-overline">
       {{ $t('seqvarClinsig.subtitle') }}
     </v-card-subtitle>
@@ -428,7 +424,7 @@ onMounted(async () => {
         {{ $t('seqvarClinsig.wInterVar') }}
       </v-btn>
     </v-card-actions>
-  </v-card>
+  </CollapsibleCard>
 </template>
 
 <style scoped>
