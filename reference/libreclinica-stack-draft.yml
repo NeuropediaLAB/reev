@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL para LibreClinica
+  db:
+    image: postgres:12-alpine
+    environment:
+      POSTGRES_DB: libreclinica
+      POSTGRES_USER: clinicauser
+      POSTGRES_PASSWORD: clinicapassword
+    volumes:
+      - libreclinica-db-data:/var/lib/postgresql/data
+    networks:
+      - libreclinica-net
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.database.host == true
+      restart_policy:
+        condition: on-failure
+
+  # Aplicación LibreClinica (Servidor Tomcat)
+  app:
+    # Puedes usar jaspersnel/libreclinica:latest si no tienes imagen propia
+    image: jaspersnel/libreclinica:latest
+    environment:
+      # Dependiendo de la imagen, estos parámetros pueden variar.
+      # Usualmente LibreClinica espera conectar a "db" o configurar el datainfo.properties
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=libreclinica
+      - DB_USER=clinicauser
+      - DB_PASS=clinicapassword
+    networks:
+      - libreclinica-net
+    ports:
+      - "8085:8080" # Tomcat expone el 8080 por defecto
+    volumes:
+      - libreclinica-data:/usr/local/tomcat/libreclinica.data
+      # Es muy común en LibreClinica necesitar montar el datainfo.properties 
+      # - ./datainfo.properties:/usr/local/tomcat/webapps/LibreClinica/WEB-INF/classes/datainfo.properties
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+
+networks:
+  libreclinica-net:
+    driver: overlay
+    attachable: true
+
+volumes:
+  libreclinica-db-data:
+    driver: local
+  libreclinica-data:
+    driver: local

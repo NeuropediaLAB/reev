@@ -1,0 +1,227 @@
+<!--
+This component provides access to semi-automatic ACMG classification of seqvars.
+
+Any errors on interacting with the server are communicated to the parent
+component via the `errorDisplay` event and are handled there.
+-->
+
+<script setup lang="ts">
+import CollapsibleCard from '@bihealth/reev-frontend-lib/components/CollapsibleCard/CollapsibleCard.vue'
+import type { Strucvar } from '@bihealth/reev-frontend-lib/lib/genomicVars'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import { API_INTERNAL_BASE_PREFIX } from '@/api/common'
+import { strucvarEnd } from '@/lib/utils'
+import { useStrucvarAcmgRatingStore } from '@/stores/strucvarAcmgRating'
+
+import AutoAcmgChips from './AutoAcmgChips.vue'
+import CnGain from './CnGain.vue'
+import CnLoss from './CnLoss.vue'
+import SummarySheet from './SummarySheet.vue'
+import {
+  ACMG_CRITERIA_CNV_DEFS,
+  AcmgCriteriaCNVGain,
+  AcmgCriteriaCNVLoss,
+  Presence,
+  StateSourceCNV
+} from './constants'
+
+/** Data type used for component's props. */
+interface Props {
+  strucvar?: Strucvar
+}
+
+/** Define component's props. */
+const props = defineProps<Props>()
+
+/** Define emits. */
+const emit = defineEmits<{
+  /** Display error to user. */
+  (e: 'errorDisplay', msg: string): void
+}>()
+
+/** Store to use for ACMG ratings of structural variants. */
+const acmgRatingStore = useStrucvarAcmgRatingStore()
+const { t } = useI18n()
+
+/** Component state: whether display of conflicting sections is enabled. */
+const showConflictingSections = ref<boolean>(false)
+
+/** Component state: server-side Auto-ACMG (SV) prediction for the current SV. */
+const autoAcmgResult = ref<AutoAcmgStrucvarResult | null>(null)
+
+/** Result of the server-side Auto-ACMG (SV) service. */
+interface AutoAcmgStrucvarResult {
+  prediction?: {
+    criteria?: Record<string, { prediction?: string }>
+  }
+}
+
+/** Fetch the server-side Auto-ACMG (SV) prediction for the given SV. */
+const fetchAutoAcmg = async (strucvar: Strucvar) => {
+  const params = new URLSearchParams({
+    sv_type: strucvar.svType,
+    chromosome: strucvar.chrom,
+    start: `${strucvar.start}`,
+    end: `${strucvarEnd(strucvar)}`,
+    genome_release: strucvar.genomeBuild || 'GRCh38'
+  })
+  try {
+    const response = await fetch(`${API_INTERNAL_BASE_PREFIX}remote/acmg-strucvar/?${params}`, {
+      method: 'GET'
+    })
+    autoAcmgResult.value = response.ok ? await response.json() : null
+  } catch (err) {
+    console.warn('failed to fetch Auto-ACMG (SV) prediction', err)
+    autoAcmgResult.value = null
+  }
+}
+
+/** Helper function to run a function in a try/catch and emit `errorDisplay` otherwise.. */
+const tryCatchEmitErrorDisplay = async (fn: () => Promise<unknown>) => {
+  try {
+    await fn()
+  } catch (err) {
+    emit('errorDisplay', t('strucvarClinsig.error', { err: String(err) }))
+  }
+}
+
+/**
+ * Update user ACMG rating values to those of AutoCNV.
+ */
+const refetchAcmgRating = () => {
+  if (acmgRatingStore.acmgRating) {
+    tryCatchEmitErrorDisplay(async () => acmgRatingStore.acmgRating.setUserToAutoCNV())
+  }
+}
+
+/** Calculate ACMG class from data in `acmgRatingStore`. */
+const calculateAcmgClass = computed((): string => {
+  if (!acmgRatingStore.acmgRating) {
+    return ''
+  }
+  const [acmgClass] = acmgRatingStore.acmgRating.getAcmgClass()
+  return acmgClass
+})
+
+/** Compute the decimal number score. */
+const calculateAcmgScore = computed((): number => {
+  if (!acmgRatingStore.acmgRating) {
+    return 0
+  }
+  const [, score] = acmgRatingStore.acmgRating.getAcmgClass()
+  return score
+})
+
+/** Fetch ACMG rating of SV from server when it changed. */
+watch(
+  () => [props.strucvar],
+  async () => {
+    if (props.strucvar) {
+      await Promise.all([
+        acmgRatingStore.fetchAcmgRating(props.strucvar),
+        fetchAutoAcmg(props.strucvar)
+      ])
+    } else {
+      acmgRatingStore.clearData()
+      autoAcmgResult.value = null
+    }
+  }
+)
+
+/** Fetch ACMG rating when mounted. */
+onMounted(async () => {
+  if (props.strucvar) {
+    const strucvar = props.strucvar // so that it is not undefined
+    tryCatchEmitErrorDisplay(async () =>
+      Promise.all([acmgRatingStore.fetchAcmgRating(strucvar), fetchAutoAcmg(strucvar)])
+    )
+  }
+})
+
+/** Switch a given ACMG criteria in the score and update conflicting sections. */
+const switchCriteria = (
+  criteria: AcmgCriteriaCNVLoss | AcmgCriteriaCNVGain,
+  presence: Presence
+) => {
+  if (presence === Presence.Present) {
+    acmgRatingStore.acmgRating.setPresence(StateSourceCNV.User, criteria, Presence.Absent)
+  } else {
+    acmgRatingStore.acmgRating.setPresence(StateSourceCNV.User, criteria, Presence.Present)
+  }
+
+  // Unset conflicting criteria
+  const conflictingEvidence = ACMG_CRITERIA_CNV_DEFS.get(criteria)?.conflictingEvidence
+  if (conflictingEvidence) {
+    for (const conflictingCriteria of conflictingEvidence) {
+      acmgRatingStore.acmgRating.setPresence(
+        StateSourceCNV.User,
+        conflictingCriteria,
+        Presence.Absent
+      )
+    }
+  }
+}
+</script>
+
+<template>
+  <CollapsibleCard
+    class="mt-3"
+    :title="$t('strucvarClinsig.title')"
+    docs-anchor="doc-manual-strucvar-clinical-significance"
+  >
+    <v-card-subtitle class="text-overline">
+      {{ $t('strucvarClinsig.subtitle') }}
+    </v-card-subtitle>
+    <v-card-text>
+      {{ $t('strucvarClinsig.basedOnAutoCnv') }}
+      <a href="https://europepmc.org/article/MED/34615484" target="_blank"> (Fan et al., 2021) </a>
+      {{ $t('strucvarClinsig.followsAcmg2020') }}
+      <a href="https://europepmc.org/article/MED/31690835" target="_blank">(Riggs et al., 2020)</a>.
+      <AutoAcmgChips :result="autoAcmgResult" />
+    </v-card-text>
+    <v-card-text>
+      <div>
+        <v-row>
+          <v-col cols="3"></v-col>
+          <v-col cols="6">
+            <SummarySheet
+              :calculated-acmg-class="calculateAcmgClass"
+              :calculated-acmg-score="calculateAcmgScore"
+              @clear-user="() => refetchAcmgRating()"
+            />
+            <v-col cols="3"></v-col>
+          </v-col>
+        </v-row>
+        <div v-if="props.strucvar?.svType === 'DEL'">
+          <CnLoss
+            :show-conflicting-sections="showConflictingSections"
+            @switch-criteria="(criteria, presence) => switchCriteria(criteria, presence)"
+          />
+        </div>
+        <div v-if="props.strucvar?.svType === 'DUP'">
+          <CnGain
+            :show-conflicting-sections="showConflictingSections"
+            @switch-criteria="(criteria, presence) => switchCriteria(criteria, presence)"
+          />
+        </div>
+      </div>
+    </v-card-text>
+    <v-card-actions>
+      <v-btn href="https://phoenix.bgi.com/autocnv/" target="_blank" prepend-icon="mdi-launch">
+        {{ $t('strucvarClinsig.wAutoCnv') }}
+      </v-btn>
+      <v-switch
+        v-model="showConflictingSections"
+        color="primary"
+        :value="true"
+        :false-value="false"
+        :label="$t('strucvarClinsig.conflictsDocumentation')"
+        class="ml-3 d-inline-flex flex-grow-0"
+        density="compact"
+      />
+    </v-card-actions>
+  </CollapsibleCard>
+</template>
+@/components/StrucvarClinsigCard/ClinsigCard.c

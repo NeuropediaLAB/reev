@@ -1,0 +1,18 @@
+
+Number of files: 6.764 (reg: 5.834, dir: 898, link: 32)
+Number of created files: 6.763 (reg: 5.834, dir: 897, link: 32)
+Number of deleted files: 0
+Number of regular files transferred: 5.834
+Total file size: 935.756.764.130 bytes
+Total transferred file size: 935.756.762.468 bytes
+Literal data: 935.756.762.468 bytes
+Matched data: 0 bytes
+File list size: 216.573
+File list generation time: 0,001 seconds
+File list transfer time: 0,000 seconds
+Total bytes sent: 116.577
+Total bytes received: 935.985.663.178
+
+sent 116.577 bytes  received 935.985.663.178 bytes  59.901.173,07 bytes/sec
+total size is 935.756.764.130  speedup is 1,00
+rsync exit=0

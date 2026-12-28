@@ -1,0 +1,347 @@
+>> building neuropedialab/reev:0.6.0-neuropedia16 from 5c15687 (neuropedia)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.86kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.3
+#2 DONE 2.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1.3@sha256:42399d4635eddd7a9b8a24be879d2f9a930d0ed040a61324cfdf59ef1357b3b2
+#3 resolve docker.io/docker/dockerfile:1.3@sha256:42399d4635eddd7a9b8a24be879d2f9a930d0ed040a61324cfdf59ef1357b3b2 0.0s done
+#3 CACHED
+
+#4 [internal] load .dockerignore
+#4 transferring context: 70B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:20-slim
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/python:3.10-slim
+#6 DONE 0.2s
+
+#5 [internal] load metadata for docker.io/library/node:20-slim
+#5 DONE 0.9s
+
+#7 [frontend-deps 1/4] FROM docker.io/library/node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+#7 resolve docker.io/library/node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 0.1s done
+#7 DONE 0.1s
+
+#8 [backend-base 1/3] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#8 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#8 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 4.84MB 1.7s done
+#9 DONE 1.8s
+
+#10 [backend-deps 4/7] COPY backend/Pipfile.lock .
+#10 CACHED
+
+#11 [backend-runtime 5/9] RUN useradd --create-home reev
+#11 CACHED
+
+#12 [backend-base 2/3] RUN apt-get update && apt-get install -y curl
+#12 CACHED
+
+#13 [backend-base 3/3] RUN apt-get clean autoclean &&     apt-get autoremove --yes &&     rm -rf /var/lib/{apt,dpkg,cache,log}/
+#13 CACHED
+
+#14 [backend-deps 3/7] COPY backend/Pipfile .
+#14 CACHED
+
+#15 [backend-runtime 4/9] RUN chmod +x     /usr/local/bin/wait-for     /entrypoint-backend.sh     /entrypoint-celery-worker.sh     /entrypoint-celery-beat.sh
+#15 CACHED
+
+#16 [backend-runtime 1/9] COPY --from=backend-deps /usr/local/bin/wait-for /usr/local/bin/wait-for
+#16 CACHED
+
+#17 [backend-deps 5/7] RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy
+#17 CACHED
+
+#18 [backend-runtime 2/9] COPY --from=backend-deps /.venv /.venv
+#18 CACHED
+
+#19 [backend-deps 6/7] RUN /.venv/bin/pip install --no-cache-dir "setuptools<80"
+#19 CACHED
+
+#20 [backend-runtime 3/9] COPY utils/docker/entrypoint-backend.sh     utils/docker/entrypoint-celery-worker.sh     utils/docker/entrypoint-celery-beat.sh     /
+#20 CACHED
+
+#21 [backend-deps 1/7] RUN pip install pipenv
+#21 CACHED
+
+#22 [backend-deps 2/7] RUN apt-get update && apt-get install -y --no-install-recommends gcc wget
+#22 CACHED
+
+#23 [backend-deps 7/7] RUN wget https://github.com/eficode/wait-for/releases/download/v2.2.4/wait-for -O /usr/local/bin/wait-for
+#23 CACHED
+
+#24 [frontend-deps 2/4] COPY frontend/package.json .
+#24 CACHED
+
+#25 [frontend-deps 3/4] COPY frontend/package-lock.json .
+#25 CACHED
+
+#26 [frontend-deps 4/4] RUN npm install
+#26 CACHED
+
+#27 [frontend-build 1/3] COPY frontend/. .
+#27 CACHED
+
+#28 [backend-runtime 6/9] WORKDIR /home/reev
+#28 CACHED
+
+#29 [backend-runtime 7/9] COPY VERSION /VERSION
+#29 DONE 0.1s
+
+#30 [frontend-build 2/3] COPY VERSION /VERSION
+#30 DONE 0.1s
+
+#31 [backend-runtime 8/9] COPY backend/. .
+#31 DONE 0.2s
+
+#32 [frontend-build 3/3] RUN REEV_VERSION=$(cat /VERSION) npm run build-only
+#32 0.327 
+#32 0.327 > reev-frontend@0.6.0 build-only
+#32 0.327 > vite build
+#32 0.327 
+#32 0.542 (node:20) V8: file:///node_modules/@vuetify/loader-shared/dist/index.mjs:5 'assert' is deprecated in import statements and support will be removed in a future version; use 'with' instead
+#32 0.542 (Use `node --trace-warnings ...` to show where the warning was created)
+#32 0.542 (node:20) V8: file:///node_modules/@vuetify/loader-shared/dist/index.mjs:4 'assert' is deprecated in import statements and support will be removed in a future version; use 'with' instead
+#32 1.374 
+#32 1.374 [vite:dts] You are building a library that may not need to generate declaration files.
+#32 1.374 
+#32 1.375 vite v5.0.10 building for production...
+#32 22.71 transforming...
+#32 50.43 ✓ 1718 modules transformed.
+#32 51.39 rendering chunks...
+#32 51.42 [plugin:vite:reporter] 
+#32 51.42 (!) /src/stores/caseInfo/index.ts is dynamically imported by /src/stores/casearchive/store.ts but also statically imported by /src/components/CadaRanking/CadaRanking.vue?vue&type=script&setup=true&lang.ts, /src/components/CaseInformationCard/CaseInformationCard.vue?vue&type=script&setup=true&lang.ts, /src/components/ProfileCaseCard/ProfileCaseCard.vue?vue&type=script&setup=true&lang.ts, /src/views/GeneDetailView/GeneDetailView.vue?vue&type=script&setup=true&lang.ts, /src/views/SeqvarDetailsView/SeqvarDetailsView.vue?vue&type=script&setup=true&lang.ts, /src/views/StrucvarDetailsView/StrucvarDetailsView.vue?vue&type=script&setup=true&lang.ts, dynamic import will not move module into another chunk.
+#32 51.42 
+#32 52.83 
+#32 52.83 [vite:dts] Start generate declaration files...
+#32 52.95 computing gzip size...
+#32 53.03 [vite:dts] Declaration files built in 21964ms.
+#32 53.03 
+#32 53.11 dist/src/api/common/index.d.ts                                                          0.02 kB
+#32 53.11 dist/src/api/settings/index.d.ts                                                        0.02 kB
+#32 53.11 dist/src/api/acmgSeqvar/index.d.ts                                                      0.02 kB
+#32 53.11 dist/src/api/intervar/index.d.ts                                                        0.02 kB
+#32 53.11 dist/src/api/auth/index.d.ts                                                            0.02 kB
+#32 53.11 dist/src/api/bookmarks/index.d.ts                                                       0.02 kB
+#32 53.11 dist/src/api/users/index.d.ts                                                           0.02 kB
+#32 53.11 dist/src/api/clinvarsub/index.d.ts                                                      0.02 kB
+#32 53.11 dist/src/api/misc/index.d.ts                                                            0.02 kB
+#32 53.11 dist/src/api/utils/index.d.ts                                                           0.02 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/geneInfo/index.d.ts                           0.03 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/seqvarInfo/index.d.ts                         0.03 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/strucvarInfo/index.d.ts                       0.03 kB
+#32 53.11 dist/src/stores/seqvarAcmgRating/index.d.ts                                             0.03 kB
+#32 53.11 dist/src/stores/bookmarks/index.d.ts                                                    0.03 kB
+#32 53.11 dist/src/stores/cadaPrio/index.d.ts                                                     0.03 kB
+#32 53.11 dist/src/stores/user/index.d.ts                                                         0.03 kB
+#32 53.11 dist/src/stores/casearchive/index.d.ts                                                  0.03 kB
+#32 53.11 dist/src/stores/clinvarsub/index.d.ts                                                   0.03 kB
+#32 53.11 dist/src/stores/genesList/index.d.ts                                                    0.03 kB
+#32 53.11 dist/src/stores/misc/index.d.ts                                                         0.03 kB
+#32 53.11 dist/src/stores/strucvarAcmgRating/index.d.ts                                           0.03 kB
+#32 53.11 dist/src/stores/terms/index.d.ts                                                        0.03 kB
+#32 53.11 dist/src/vitest.setup.d.ts                                                              0.03 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/vitest.setup.d.ts                                    0.03 kB
+#32 53.11 dist/src/api/caseInfo/index.d.ts                                                        0.05 kB
+#32 53.11 dist/src/api/casearchive/index.d.ts                                                     0.05 kB
+#32 53.11 dist/src/plugins/reevFrontendLib.d.ts                                                   0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/index.d.ts                           0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/pubtator/index.d.ts                           0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/index.d.ts                              0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/annonars/index.d.ts                              0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/dotty/index.d.ts                                 0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/viguno/index.d.ts                                0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/pubtator/index.d.ts                              0.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/variantValidator/index.d.ts                      0.05 kB
+#32 53.11 dist/src/stores/index.d.ts                                                              0.06 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/types.d.ts                           0.06 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/GenomeBrowserCard/types.d.ts              0.07 kB
+#32 53.11 dist/src/plugins/pinia.d.ts                                                             0.07 kB
+#32 53.11 dist/src/stores/caseInfo/index.d.ts                                                     0.08 kB
+#32 53.11 dist/src/main.d.ts                                                                      0.08 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/mehari/index.d.ts                                0.08 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/mehari/constants.d.ts                            0.12 kB
+#32 53.11 dist/src/plugins/sentry.d.ts                                                            0.15 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/GenomeBrowserCard/constants.d.ts          0.17 kB
+#32 53.11 dist/src/plugins/index.d.ts                                                             0.17 kB
+#32 53.11 dist/src/api/misc/api.d.ts                                                              0.18 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/main.d.ts                                            0.18 kB
+#32 53.11 dist/src/views/HomeView/constants.d.ts                                                  0.18 kB
+#32 53.11 dist/src/api/settings/api.d.ts                                                          0.19 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/pubtator/types.d.ts                              0.21 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/index.d.ts                                       0.24 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/GeneExpressionCard/constants.d.ts         0.25 kB
+#32 53.11 dist/src/plugins/matomo.d.ts                                                            0.26 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/index.d.ts                                    0.30 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/index.d.ts                                       0.32 kB
+#32 53.11 dist/src/views/HomeView/types.d.ts                                                      0.35 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/types.d.ts                                    0.40 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/SeqvarClinvarCard/constants.d.ts          0.45 kB
+#32 53.11 dist/src/api/utils/api.d.ts                                                             0.47 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/SeqvarFreqsCard/lib.d.ts                  0.57 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/GenePathogenicityCard/constants.d.ts      0.60 kB
+#32 53.11 dist/src/api/common/api.d.ts                                                            0.61 kB
+#32 53.11 dist/src/stores/caseInfo/constants.d.ts                                                 0.62 kB
+#32 53.11 dist/src/stores/misc/store.d.ts                                                         0.71 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/pubtator/client.d.ts                             0.73 kB
+#32 53.11 dist/src/api/intervar/api.d.ts                                                          0.74 kB
+#32 53.11 dist/src/router/index.d.ts                                                              0.76 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/variantValidator/client.d.ts                     0.79 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/client.d.ts                             0.80 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/viguno/client.d.ts                               0.91 kB
+#32 53.11 dist/src/api/users/api.d.ts                                                             0.92 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/pubtator/types.d.ts                           1.00 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/utils.d.ts                                       1.02 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/dotty/client.d.ts                                1.05 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/pubtator/store.d.ts                           1.08 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/urlConfig.d.ts                                   1.10 kB
+#32 53.11 dist/src/api/auth/api.d.ts                                                              1.17 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/mehari/client.d.ts                               1.19 kB
+#32 53.11 dist/src/api/acmgSeqvar/api.d.ts                                                        1.22 kB
+#32 53.11 dist/src/api/bookmarks/api.d.ts                                                         1.25 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/cadaPrio/types.d.ts                              1.39 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/cadaPrio/store.d.ts                           1.45 kB
+#32 53.11 dist/src/stores/cadaPrio/store.d.ts                                                     1.48 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/components/index.d.ts                                1.61 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/dbsnp/base.d.ts                         1.63 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/testUtils.d.ts                                   1.67 kB
+#32 53.11 dist/src/api/caseInfo/api.d.ts                                                          1.74 kB
+#32 53.11 dist/src/stores/caseInfo/types.d.ts                                                     1.84 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/genomeBuilds.d.ts                                2.04 kB
+#32 53.11 dist/src/stores/genesList/store.d.ts                                                    2.08 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_common.d.ts                  2.17 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/annonars/client.d.ts                             2.19 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/helixmtdb/base.d.ts                     2.20 kB
+#32 53.11 dist/src/stores/bookmarks/store.d.ts                                                    2.26 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/regions/clingen.d.ts                    2.26 kB
+#32 53.11 dist/src/stores/terms/store.d.ts                                                        2.44 kB
+#32 53.11 dist/index.html                                                                         2.71 kB │ gzip:     1.13 kB
+#32 53.11 dist/src/lib/utils.d.ts                                                                 2.75 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/cons/base.d.ts                          2.85 kB
+#32 53.11 dist/src/stores/user/store.d.ts                                                         3.03 kB
+#32 53.11 dist/src/stores/clinvarsub/store.d.ts                                                   3.08 kB
+#32 53.11 dist/src/api/casearchive/api.d.ts                                                       3.09 kB
+#32 53.11 dist/src/plugins/vuetify.d.ts                                                           3.12 kB
+#32 53.11 dist/src/lib/query.d.ts                                                                 3.12 kB
+#32 53.11 dist/src/api/caseInfo/types.d.ts                                                        3.43 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/exac_cnv.d.ts                    3.56 kB
+#32 53.11 dist/src/stores/caseInfo/store.d.ts                                                     3.71 kB
+#32 53.11 dist/src/api/casearchive/types.d.ts                                                     3.92 kB
+#32 53.11 dist/src/lib/acmgSeqvar.d.ts                                                            5.09 kB
+#32 53.11 dist/assets/reev-logo-OUaI-9cT.svg                                                      5.66 kB │ gzip:     1.92 kB
+#32 53.11 dist/src/components/StrucvarClinsigCard/constants.d.ts                                  5.94 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/sv.d.ts                         6.43 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/viguno/types.d.ts                                6.50 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/dotty/types.d.ts                                 6.93 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/lib/genomicVars.d.ts                                 7.21 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/annonars/types.d.ts                              7.35 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad4.d.ts                 8.06 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad3.d.ts                 8.15 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/functional/refseq.d.ts                  8.31 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/minimal.d.ts                    8.37 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/clinvar/per_gene.d.ts                   9.01 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/variantValidator/types.d.ts                      9.84 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_cnv4.d.ts                 9.93 kB
+#32 53.11 dist/src/stores/casearchive/store.d.ts                                                 10.94 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/vep_gnomad2.d.ts                11.77 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/api/mehari/types.d.ts                               12.47 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad4.d.ts                    14.72 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_sv4.d.ts                 15.43 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad_sv2.d.ts                 16.94 kB
+#32 53.11 dist/src/api/clinvarsub/api.d.ts                                                       20.04 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/mtdna.d.ts                      23.40 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad3.d.ts                    25.45 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/gnomad/gnomad2.d.ts                    25.67 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/strucvarInfo/store.d.ts                      43.33 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/geneInfo/store.d.ts                          45.05 kB
+#32 53.11 dist/src/stores/seqvarAcmgRating/store.d.ts                                            62.26 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/pbs/annonars/genes/base.d.ts                       102.76 kB
+#32 53.11 dist/tsconfig.tsbuildinfo                                                             118.56 kB
+#32 53.11 dist/src/stores/strucvarAcmgRating/store.d.ts                                         157.34 kB
+#32 53.11 dist/src/ext/reev-frontend-lib/src/stores/seqvarInfo/store.d.ts                       204.24 kB
+#32 53.11 dist/assets/materialdesignicons-webfont-jMagRUXp.woff2                                400.44 kB
+#32 53.11 dist/assets/materialdesignicons-webfont-RGYQqzrL.woff                                 583.48 kB
+#32 53.11 dist/assets/materialdesignicons-webfont-srlQ1mDz.ttf                                1,295.26 kB
+#32 53.11 dist/assets/materialdesignicons-webfont-5GP3gWg_.eot                                1,295.48 kB
+#32 53.11 dist/assets/PageHeader-jYZnDcbx.js                                                      0.06 kB │ gzip:     0.08 kB
+#32 53.11 dist/assets/SearchBar-ynssErSR.js                                                       0.06 kB │ gzip:     0.08 kB
+#32 53.11 dist/assets/ProfileStrucvarAcmgCard-gyRDYKWj.js                                         0.40 kB │ gzip:     0.26 kB
+#32 53.11 dist/assets/DocsLink.vue_vue_type_script_setup_true_lang-whhJ5V-E.js                    0.44 kB │ gzip:     0.34 kB
+#32 53.11 dist/assets/PrivacyView-nRsO4uZi.js                                                     0.48 kB │ gzip:     0.32 kB
+#32 53.11 dist/assets/utils-Poz42ofG.js                                                           0.53 kB │ gzip:     0.34 kB
+#32 53.11 dist/assets/UserProfileButton-PqepG3VT.js                                               0.66 kB │ gzip:     0.41 kB
+#32 53.11 dist/assets/ProfileClinvarsubSubmissionThreadCard-6FzwlEkQ.js                           0.81 kB │ gzip:     0.48 kB
+#32 53.11 dist/assets/ContactView-B9dJSLLh.js                                                     0.92 kB │ gzip:     0.52 kB
+#32 53.11 dist/assets/ProfileTestEmailCard-_wrRmA9V.js                                            1.04 kB │ gzip:     0.62 kB
+#32 53.11 dist/assets/ProfileBookmarksCard-Q9yGJBya.js                                            1.12 kB │ gzip:     0.59 kB
+#32 53.11 dist/assets/SeqvarBeaconNetworkCard-uE_sjUX2.js                                         1.14 kB │ gzip:     0.66 kB
+#32 53.11 dist/assets/ProfileSeqvarAcmgCard-FCCwZuo1.js                                           1.34 kB │ gzip:     0.73 kB
+#32 53.11 dist/assets/CadaRanking-PessGDye.js                                                     1.45 kB │ gzip:     0.80 kB
+#32 53.11 dist/assets/constants--TvZAjT6.js                                                       1.53 kB │ gzip:     0.40 kB
+#32 53.11 dist/assets/SeqvarConsequencesCard-rM0nPjKj.js                                          1.91 kB │ gzip:     0.88 kB
+#32 53.11 dist/assets/constants-ILAv6wn6.js                                                       2.09 kB │ gzip:     0.67 kB
+#32 53.11 dist/assets/TermsView-qMzsmgwD.js                                                       3.07 kB │ gzip:     1.41 kB
+#32 53.11 dist/assets/StrucvarToolsCard-YjwGCbCx.js                                               3.73 kB │ gzip:     1.39 kB
+#32 53.11 dist/assets/SeqvarToolsCard-mRFPewZP.js                                                 4.11 kB │ gzip:     1.52 kB
+#32 53.11 dist/assets/StrucvarClinvarCard-TrzArQy8.js                                             4.13 kB │ gzip:     1.66 kB
+#32 53.11 dist/assets/AboutView-_bncGjIJ.js                                                       4.24 kB │ gzip:     1.87 kB
+#32 53.11 dist/assets/ClinvarsubThreadList.vue_vue_type_script_setup_true_lang-OoI2bf01.js        4.29 kB │ gzip:     1.81 kB
+#32 53.11 dist/assets/SeqvarClinvarCard-Y6OqvgWx.js                                               4.32 kB │ gzip:     1.54 kB
+#32 53.11 dist/assets/ProfileClinvarsubSubmittingOrgsCard-VzhZFDMm.js                             5.28 kB │ gzip:     1.95 kB
+#32 53.11 dist/assets/GeneLiteratureCard-O9TND-LS.js                                              5.67 kB │ gzip:     2.40 kB
+#32 53.11 dist/assets/ProfileInformationCard-ernzPpja.js                                          5.74 kB │ gzip:     2.05 kB
+#32 53.11 dist/assets/ProfileCaseCard-BS_TqR1K.js                                                 5.75 kB │ gzip:     1.92 kB
+#32 53.11 dist/assets/GenePathogenicityCard-fWxhXX49.js                                           6.39 kB │ gzip:     1.95 kB
+#32 53.11 dist/assets/CaseInformationCard-LBwad6Oz.js                                             6.60 kB │ gzip:     2.31 kB
+#32 53.11 dist/assets/GeneClinvarCard-aLmolQfq.js                                                 6.73 kB │ gzip:     2.78 kB
+#32 53.11 dist/assets/GeneExpressionCard-LUF3Fp2g.js                                              7.16 kB │ gzip:     2.68 kB
+#32 53.11 dist/assets/SeqvarVariantValidatorCard-V_vcv1lK.js                                      8.36 kB │ gzip:     3.12 kB
+#32 53.11 dist/assets/api-clUU182g.js                                                             9.10 kB │ gzip:     2.64 kB
+#32 53.11 dist/assets/SeqvarClinsigCard-jkf13YNC.js                                              11.25 kB │ gzip:     3.60 kB
+#32 53.11 dist/assets/SeqvarFreqsCard-N_kn7R5C.js                                                11.53 kB │ gzip:     3.32 kB
+#32 53.11 dist/assets/StrucvarGeneListCard-xBn336uo.js                                           13.15 kB │ gzip:     3.95 kB
+#32 53.11 dist/assets/GeneOverviewCard-MfuYtytQ.js                                               14.46 kB │ gzip:     3.90 kB
+#32 53.11 dist/assets/CaseArchiveCard-eED82OZ5.js                                                15.55 kB │ gzip:     5.00 kB
+#32 53.11 dist/assets/store-KzhqXIk-.js                                                          17.25 kB │ gzip:     6.23 kB
+#32 53.11 dist/assets/GeneConditionsCard-SmMCWaY2.js                                             18.98 kB │ gzip:     5.37 kB
+#32 53.11 dist/assets/store-X0c4ja2z.js                                                          19.30 kB │ gzip:     5.39 kB
+#32 53.11 dist/assets/ClinvarsubCard-wOq0IzZ_.js                                                 20.49 kB │ gzip:     6.02 kB
+#32 53.11 dist/assets/SeqvarScoresCard-yJuVaeKr.js                                               30.30 kB │ gzip:     6.88 kB
+#32 53.11 dist/assets/StrucvarClinsigCard-gG3qoCnU.js                                            50.78 kB │ gzip:     9.68 kB
+#32 53.11 dist/assets/datetime-yb3bjE9z.js                                                       68.01 kB │ gzip:    21.20 kB
+#32 53.11 dist/assets/store-e-XP4rzb.js                                                          72.73 kB │ gzip:    27.00 kB
+#32 53.11 dist/assets/VegaPlot.vue_vue_type_style_index_0_lang-n3qWQ0lE.js                      837.01 kB │ gzip:   289.55 kB
+#32 53.11 dist/assets/GenomeBrowserCard-Sz-ulFD3.js                                           1,007.71 kB │ gzip:   309.85 kB
+#32 53.11 dist/assets/index-R9mYFoNb.js                                                       1,769.89 kB │ gzip:   409.51 kB
+#32 53.11 dist/assets/VariationLandscapePlotly-hzb4nzse.js                                    3,756.51 kB │ gzip: 1,175.48 kB
+#32 53.11 strip-font-preloads: removed font preloads from dist/index.html
+#32 53.11 ✓ built in 51.74s
+#32 DONE 53.5s
+
+#33 [backend-runtime 9/9] COPY --from=frontend-build /dist /home/reev/ui
+#33 DONE 0.1s
+
+#34 exporting to image
+#34 exporting layers
+#34 exporting layers 0.6s done
+#34 exporting manifest sha256:9935bcba509bb3f3bb013d289a64876c314b85627e6e0989f0e80d6a58f16d99 0.0s done
+#34 exporting config sha256:6fe3010fa6c1da986043887e01ac92968f1797f1d999f454e1fcaf41c73b9882 0.0s done
+#34 exporting attestation manifest sha256:9b4f0173a9d9fa82352dc11491375e5b25cf70f7e3f64f7fd21c80c152fe1416 0.0s done
+#34 exporting manifest list sha256:987f3528846c67bbca4b1116c2f3b8c6ceb2eed9056b5444031ffdb86a7b4225
+#34 exporting manifest list sha256:987f3528846c67bbca4b1116c2f3b8c6ceb2eed9056b5444031ffdb86a7b4225 0.0s done
+#34 naming to docker.io/neuropedialab/reev:0.6.0-neuropedia16 done
+#34 unpacking to docker.io/neuropedialab/reev:0.6.0-neuropedia16
+#34 unpacking to docker.io/neuropedialab/reev:0.6.0-neuropedia16 0.2s done
+#34 DONE 1.0s
+>> built neuropedialab/reev:0.6.0-neuropedia16
+>> deploy: set image: neuropedialab/reev:0.6.0-neuropedia16 for reev-backend/reev-celery-* in the reev-deploy compose
+build exit=0
