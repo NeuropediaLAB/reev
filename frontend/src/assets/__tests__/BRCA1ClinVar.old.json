@@ -1,0 +1,125 @@
+{
+  "genes": {
+    "HGNC:1100": {
+      "per_impact_counts": [
+        { "impact": 0, "counts": [30, 110, 193, 41, 112] },
+        { "impact": 1, "counts": [45, 374, 234, 32, 273] },
+        { "impact": 3, "counts": [0, 1, 31, 92, 3842] },
+        { "impact": 4, "counts": [5, 15, 164, 9, 20] },
+        { "impact": 6, "counts": [1082, 4660, 3522, 169, 1683] },
+        { "impact": 7, "counts": [124, 361, 2167, 155, 211] },
+        { "impact": 8, "counts": [0, 1, 7, 8, 432] },
+        { "impact": 9, "counts": [1, 0, 1, 1, 12] },
+        { "impact": 11, "counts": [0, 1, 4, 13, 81] },
+        { "impact": 12, "counts": [0, 0, 7, 9, 87] },
+        { "impact": 14, "counts": [11, 176, 7, 0, 5] },
+        { "impact": 15, "counts": [4, 0, 0, 0, 0] }
+      ],
+      "per_freq_counts": [
+        {
+          "coarse_clinsig": 0,
+          "counts": [5694, 0, 0, 0, 0, 307, 86, 98, 122, 133, 113, 122, 31, 18, 24, 282, 0, 0]
+        },
+        {
+          "coarse_clinsig": 1,
+          "counts": [6212, 0, 0, 0, 0, 166, 21, 20, 3, 2, 4, 3, 0, 1, 0, 9, 0, 0]
+        },
+        {
+          "coarse_clinsig": 2,
+          "counts": [7814, 0, 0, 0, 0, 35, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      ],
+      "variants": [
+        {
+          "genome_release": "GRCh37",
+          "variants": [
+            {
+              "chrom": "17",
+              "pos": 41197708,
+              "reference": "T",
+              "alternative": "G",
+              "vcv": "VCV000041833",
+              "reference_assertions": [
+                {
+                  "rcv": "RCV000034760",
+                  "title": "NM_007294.4(BRCA1):c.5579A>C (p.His1860Pro) AND not provided",
+                  "clinical_significance": 4,
+                  "review_status": 5
+                },
+                {
+                  "rcv": "RCV000034760",
+                  "title": "NM_007294.4(BRCA1):c.5579A>C (p.His1860Pro) AND not provided",
+                  "clinical_significance": 4,
+                  "review_status": 5
+                }
+              ]
+            },
+            {
+              "chrom": "17",
+              "pos": 41197694,
+              "reference": "G",
+              "alternative": "A",
+              "vcv": "VCV000141903",
+              "reference_assertions": [
+                {
+                  "rcv": "RCV000130609",
+                  "title": "NM_007294.4(BRCA1):c.*1C>T AND Hereditary cancer-predisposing syndrome",
+                  "clinical_significance": 3,
+                  "review_status": 2
+                },
+                {
+                  "rcv": "RCV000130609",
+                  "title": "NM_007294.4(BRCA1):c.*1C>T AND Hereditary cancer-predisposing syndrome",
+                  "clinical_significance": 3,
+                  "review_status": 2
+                }
+              ]
+            },
+            {
+              "chrom": "17",
+              "pos": 41256168,
+              "reference": "G",
+              "alternative": "C",
+              "vcv": "VCV000142796",
+              "reference_assertions": [
+                {
+                  "rcv": "RCV000132215",
+                  "title": "NM_007294.4(BRCA1):c.412C>G (p.Leu138Val) AND Hereditary cancer-predisposing syndrome",
+                  "clinical_significance": 2,
+                  "review_status": 3
+                },
+                {
+                  "rcv": "RCV000132215",
+                  "title": "NM_007294.4(BRCA1):c.412C>G (p.Leu138Val) AND Hereditary cancer-predisposing syndrome",
+                  "clinical_significance": 2,
+                  "review_status": 3
+                }
+              ]
+            },
+            {
+              "chrom": "17",
+              "pos": 41245503,
+              "reference": "T",
+              "alternative": "C",
+              "vcv": "VCV002570989",
+              "reference_assertions": [
+                {
+                  "rcv": "RCV003312390",
+                  "title": "NM_007294.4(BRCA1):c.2045A>G (p.Asn682Ser) AND not provided",
+                  "clinical_significance": 2,
+                  "review_status": 3
+                },
+                {
+                  "rcv": "RCV003312390",
+                  "title": "NM_007294.4(BRCA1):c.2045A>G (p.Asn682Ser) AND not provided",
+                  "clinical_significance": 2,
+                  "review_status": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

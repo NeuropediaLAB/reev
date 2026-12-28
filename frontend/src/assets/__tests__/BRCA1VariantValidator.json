@@ -1,0 +1,597 @@
+{
+  "NM_007294.4:c.5536C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": "CCDS11453.1",
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": "MANE"
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": true,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": true,
+      "variant": "1"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "LRG_292p1:p.(Q1846K)",
+      "lrg_tlr": "LRG_292p1:p.(Gln1846Lys)",
+      "slr": "NP_009225.1:p.(Q1846K)",
+      "tlr": "NP_009225.1:p.(Gln1846Lys)"
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NM_007294.4:c.5536C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_009225.1",
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_007294.4"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 1, mRNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "23",
+        "start_exon": "23"
+      },
+      "NC_000017.11": {
+        "end_exon": "23",
+        "start_exon": "23"
+      }
+    }
+  },
+  "NM_007297.4:c.5395C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": "CCDS11459.2",
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": false
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": false,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": false,
+      "variant": "3"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "",
+      "lrg_tlr": "",
+      "slr": "NP_009228.2:p.(Q1799K)",
+      "tlr": "NP_009228.2:p.(Gln1799Lys)"
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NM_007297.4:c.5395C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_009228.2",
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_007297.4"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 3, mRNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "22",
+        "start_exon": "22"
+      },
+      "NC_000017.11": {
+        "end_exon": "22",
+        "start_exon": "22"
+      }
+    }
+  },
+  "NM_007298.3:c.2224C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": "CCDS11454.2",
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": false
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": false,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": false,
+      "variant": "4"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "",
+      "lrg_tlr": "",
+      "slr": "NP_009229.2:p.(Q742K)",
+      "tlr": "NP_009229.2:p.(Gln742Lys)"
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NM_007298.3:c.2224C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_009229.2",
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_007298.3"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 4, mRNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "22",
+        "start_exon": "22"
+      },
+      "NC_000017.11": {
+        "end_exon": "22",
+        "start_exon": "22"
+      }
+    }
+  },
+  "NM_007299.4:c.*50C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": "CCDS11455.2",
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": false
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": false,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": false,
+      "variant": "5"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "",
+      "lrg_tlr": "",
+      "slr": "NP_009230.2:p.?",
+      "tlr": "NP_009230.2:p.?"
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NM_007299.4:c.*50C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_009230.2",
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_007299.4"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 5, mRNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "22",
+        "start_exon": "22"
+      },
+      "NC_000017.11": {
+        "end_exon": "22",
+        "start_exon": "22"
+      }
+    }
+  },
+  "NM_007300.4:c.5599C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": "CCDS11456.2",
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": false
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": false,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": false,
+      "variant": "2"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "",
+      "lrg_tlr": "",
+      "slr": "NP_009231.2:p.(Q1867K)",
+      "tlr": "NP_009231.2:p.(Gln1867Lys)"
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NM_007300.4:c.5599C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "protein": "https://www.ncbi.nlm.nih.gov/nuccore/NP_009231.2",
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NM_007300.4"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 2, mRNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "24",
+        "start_exon": "24"
+      },
+      "NC_000017.11": {
+        "end_exon": "24",
+        "start_exon": "24"
+      }
+    }
+  },
+  "NR_027676.2:n.5713C>A": {
+    "alt_genomic_loci": [],
+    "annotations": {
+      "chromosome": "17",
+      "db_xref": {
+        "CCDS": null,
+        "ensemblgene": null,
+        "hgnc": "HGNC:1100",
+        "ncbigene": "672",
+        "select": false
+      },
+      "ensembl_select": false,
+      "mane_plus_clinical": false,
+      "mane_select": false,
+      "map": "17q21.31",
+      "note": "BRCA1 DNA repair associated",
+      "refseq_select": false,
+      "variant": "6"
+    },
+    "gene_ids": {
+      "ccds_ids": ["CCDS11455", "CCDS11459", "CCDS11453", "CCDS11456", "CCDS11454"],
+      "ensembl_gene_id": "ENSG00000012048",
+      "entrez_gene_id": "672",
+      "hgnc_id": "HGNC:1100",
+      "omim_id": ["113705"],
+      "ucsc_id": "uc002ict.4"
+    },
+    "gene_symbol": "BRCA1",
+    "genome_context_intronic_sequence": "",
+    "hgvs_lrg_transcript_variant": "",
+    "hgvs_lrg_variant": "",
+    "hgvs_predicted_protein_consequence": {
+      "lrg_slr": "",
+      "lrg_tlr": "",
+      "slr": "",
+      "tlr": ""
+    },
+    "hgvs_refseqgene_variant": "",
+    "hgvs_transcript_variant": "NR_027676.2:n.5713C>A",
+    "primary_assembly_loci": {
+      "grch37": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "grch38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      },
+      "hg19": {
+        "hgvs_genomic_description": "NC_000017.10:g.41197751G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "41197751",
+          "ref": "G"
+        }
+      },
+      "hg38": {
+        "hgvs_genomic_description": "NC_000017.11:g.43045734G>T",
+        "vcf": {
+          "alt": "T",
+          "chr": "chr17",
+          "pos": "43045734",
+          "ref": "G"
+        }
+      }
+    },
+    "reference_sequence_records": {
+      "transcript": "https://www.ncbi.nlm.nih.gov/nuccore/NR_027676.2"
+    },
+    "refseqgene_context_intronic_sequence": "",
+    "rna_variant_descriptions": null,
+    "selected_assembly": "GRCh37",
+    "submitted_variant": "17-41197751-G-T",
+    "transcript_description": "Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 6, non-coding RNA",
+    "validation_warnings": [],
+    "variant_exonic_positions": {
+      "NC_000017.10": {
+        "end_exon": "23",
+        "start_exon": "23"
+      },
+      "NC_000017.11": {
+        "end_exon": "23",
+        "start_exon": "23"
+      }
+    }
+  },
+  "flag": "gene_variant",
+  "metadata": {
+    "variantvalidator_hgvs_version": "2.2.0",
+    "variantvalidator_version": "2.2.1.dev69+g7932ba3",
+    "vvdb_version": "vvdb_2022_11",
+    "vvseqrepo_db": "VV_SR_2022_11/master",
+    "vvta_version": "vvta_2022_11_1"
+  }
+}

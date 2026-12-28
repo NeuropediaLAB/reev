@@ -1,0 +1,91 @@
+<script setup lang="ts">
+import { useStrucvarAcmgRatingStore } from '@/stores/strucvarAcmgRating'
+
+import {
+  ACMG_CRITERIA_CNV_DEFS,
+  ACMG_CRITERIA_CNV_LOSS,
+  AcmgCriteriaCNVLoss,
+  Presence,
+  StateSourceCNV
+} from './constants'
+
+const emit = defineEmits<{
+  (e: 'switchCriteria', criteria: AcmgCriteriaCNVLoss, presence: Presence): void
+}>()
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const props = withDefaults(
+  defineProps<{
+    showConflictingSections: boolean
+  }>(),
+  {
+    showConflictingSections: false
+  }
+)
+
+const acmgRatingStore = useStrucvarAcmgRatingStore()
+</script>
+
+<template>
+  <v-table>
+    <thead>
+      <tr>
+        <th width="20%">{{ $t('cnvCriteria.evidence') }}</th>
+        <th width="74%">{{ $t('cnvCriteria.description') }}</th>
+        <th width="3%">{{ $t('cnvCriteria.suggestedPoints') }}</th>
+        <th width="3%">{{ $t('cnvCriteria.maxScore') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="criteria in ACMG_CRITERIA_CNV_LOSS" :key="criteria">
+        <td>
+          <v-switch
+            :label="criteria"
+            :model-value="
+              acmgRatingStore.acmgRating.getCriteriaCNVState(criteria).presence === Presence.Present
+            "
+            color="primary"
+            hide-details="auto"
+            density="compact"
+            class="switch"
+            @update:model-value="
+              emit(
+                'switchCriteria',
+                criteria,
+                acmgRatingStore.acmgRating.getCriteriaCNVState(criteria).presence
+              )
+            "
+          />
+          <div v-if="ACMG_CRITERIA_CNV_DEFS.get(criteria)?.slider">
+            <v-slider
+              :model-value="acmgRatingStore.acmgRating.getCriteriaCNVState(criteria).score ?? 0"
+              :min="ACMG_CRITERIA_CNV_DEFS.get(criteria)?.minScore ?? 0"
+              :max="ACMG_CRITERIA_CNV_DEFS.get(criteria)?.maxScore ?? 0"
+              :step="0.05"
+              thumb-label
+              thumb-size="10"
+              class="slider"
+              @update:model-value="
+                acmgRatingStore.acmgRating.setScore(StateSourceCNV.User, criteria, $event)
+              "
+            />
+          </div>
+        </td>
+        <td>
+          <div>
+            {{ $t('acmgCnvDefs.' + criteria + '.hint') }}
+          </div>
+          <div>
+            {{ $t('acmgCnvDefs.' + criteria + '.description') }}
+          </div>
+          <div v-if="showConflictingSections">
+            {{ $t('cnvCriteria.conflicting') }}
+            {{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.conflictingEvidence }}
+          </div>
+        </td>
+        <td>{{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.defaultScore }}</td>
+        <td>{{ ACMG_CRITERIA_CNV_DEFS.get(criteria)?.maxScore }}</td>
+      </tr>
+    </tbody>
+  </v-table>
+</template>

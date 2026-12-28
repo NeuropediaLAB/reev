@@ -1,0 +1,486 @@
+{
+  "genes": {
+    "HGNC:1100": {
+      "acmg_sf": {
+        "hgnc_id": "HGNC:1100",
+        "ensembl_gene_id": "ENSG00000012048",
+        "ncbi_gene_id": "672",
+        "gene_symbol": "BRCA1",
+        "mim_gene_id": "113705",
+        "disease_phenotype": "Hereditary breast and ovarian cancer",
+        "disorder_mim": "604370",
+        "phenotype_category": "Cancer",
+        "inheritance": "AD",
+        "sf_list_version": "1.0",
+        "variants_to_report": "All P and LP"
+      },
+      "clingen": {
+        "gene_symbol": "BRCA1",
+        "hgnc_id": "HGNC:1100",
+        "gene_url": "https://search.clinicalgenome.org/kb/genes/HGNC:1100",
+        "disease_records": [
+          {
+            "disease_label": "Fanconi anemia, complementation group S",
+            "mondo_id": "MONDO:0054748",
+            "disease_url": "https://search.clinicalgenome.org/kb/conditions/MONDO:0054748",
+            "mode_of_inheritance": ["Autosomal recessive inheritance"],
+            "dosage_haploinsufficiency_assertion": "3 - Sufficient Evidence for Haploinsufficiency (09/23/2021)",
+            "dosage_triplosensitivity_assertion": "0 - No Evidence for Haploinsufficiency (09/23/2021)",
+            "dosage_report": "https://search.clinicalgenome.org/kb/gene-dosage/HGNC:1100",
+            "dosage_group": "Dosage Working Group",
+            "gene_disease_validity_assertion_classifications": ["definitive evidence (05/14/2020)"],
+            "gene_disease_validity_assertion_reports": [
+              "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_aa39798d-9b6e-430d-8bc1-2a01f81f1f72-2020-05-14T003137.538Z"
+            ],
+            "gene_disease_validity_gceps": ["Hereditary Cancer"],
+            "actionability_assertion_classifications": [],
+            "actionability_assertion_reports": [],
+            "actionability_groups": []
+          }
+        ]
+      },
+      "dbnsfp": {
+        "gene_name": "BRCA1",
+        "ensembl_gene": "ENSG00000012048",
+        "chr": "17",
+        "gene_old_names": [],
+        "gene_other_names": ["RNF53", "BRCC1", "PPP1R53", "FANCS"],
+        "uniprot_acc": "P38398",
+        "uniprot_id": "BRCA1_HUMAN",
+        "entrez_gene_id": "672",
+        "ccds_id": ["CCDS11453", "CCDS11454", "CCDS11455", "CCDS11456", "CCDS11459"],
+        "refseq_id": ["NM_007294"],
+        "ucsc_id": "uc002ict.4",
+        "mim_id": ["113705"],
+        "omim_id": ["113705"],
+        "gene_full_name": "BRCA1, DNA repair associated",
+        "pathway_uniprot": "PATHWAY: Protein modification; protein ubiquitination.; ",
+        "pathway_biocarta_short": ["atmPathway", "bard1Pathway", "g2Pathway", "atrbrcaPathway"],
+        "pathway_biocarta_full": [
+          "ATM Signaling Pathway",
+          "BRCA1-dependent Ub-ligase activity",
+          "Cell Cycle: G2/M Checkpoint",
+          "Role of BRCA1,  BRCA2 and ATR in Cancer Susceptibility"
+        ],
+        "pathway_consensus_path_db": [
+          "PI3K-Akt signaling pathway - Homo sapiens (human)",
+          "HDR through Homologous Recombination (HRR)"
+        ],
+        "pathway_kegg_id": ["hsa04120"],
+        "pathway_kegg_full": ["Ubiquitin mediated proteolysis"],
+        "function_description": [
+          "FUNCTION: E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage. It is unclear whether it also mediates the formation of other types of polyubiquitin chains. The E3 ubiquitin-protein ligase activity is required for its tumor suppressor function. The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability. Regulates centrosomal microtubule nucleation. Required for normal cell cycle progression from G2 to mitosis. Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle. Involved in transcriptional regulation of P21 in response to DNA damage. Required for FANCD2 targeting to sites of DNA damage. May function as a transcriptional regulator. Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation. Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks. Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8. Acts as a transcriptional activator (PubMed:20160719). {ECO:0000269|PubMed:10500182, ECO:0000269|PubMed:10724175, ECO:0000269|PubMed:11836499, ECO:0000269|PubMed:12887909, ECO:0000269|PubMed:12890688, ECO:0000269|PubMed:14976165, ECO:0000269|PubMed:14990569, ECO:0000269|PubMed:16326698, ECO:0000269|PubMed:16818604, ECO:0000269|PubMed:17525340, ECO:0000269|PubMed:18056443, ECO:0000269|PubMed:19261748, ECO:0000269|PubMed:19369211, ECO:0000269|PubMed:20160719, ECO:0000269|PubMed:20351172, ECO:0000269|PubMed:20364141}."
+        ],
+        "disease_description": [
+          "DISEASE: Breast cancer (BC) [MIM:114480]: A common malignancy originating from breast epithelial tissue. Breast neoplasms can be distinguished by their histologic pattern. Invasive ductal carcinoma is by far the most common type. Breast cancer is etiologically and genetically heterogeneous. Important genetic factors have been indicated by familial occurrence and bilateral involvement. Mutations at more than one locus can be involved in different families or even in the same case. {ECO:0000269|PubMed:10323242, ECO:0000269|PubMed:11114888, ECO:0000269|PubMed:11301010, ECO:0000269|PubMed:12427738, ECO:0000269|PubMed:12442275, ECO:0000269|PubMed:12938098, ECO:0000269|PubMed:14722926, ECO:0000269|PubMed:15133502, ECO:0000269|PubMed:18285836, ECO:0000269|PubMed:21473589, ECO:0000269|PubMed:23867111, ECO:0000269|PubMed:28364669, ECO:0000269|PubMed:7545954, ECO:0000269|PubMed:7894491, ECO:0000269|PubMed:7894493, ECO:0000269|PubMed:7939630, ECO:0000269|PubMed:8554067, ECO:0000269|PubMed:8723683, ECO:0000269|PubMed:8776600, ECO:0000269|PubMed:9482581, ECO:0000269|PubMed:9609997, ECO:0000269|PubMed:9760198}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for 45% of inherited breast cancer. Moreover, BRCA1 carriers have a 4-fold increased risk of colon cancer, whereas male carriers face a 3-fold increased risk of prostate cancer. Cells lacking BRCA1 show defects in DNA repair by homologous recombination.",
+          "DISEASE: Breast-ovarian cancer, familial, 1 (BROVCA1) [MIM:604370]: A condition associated with familial predisposition to cancer of the breast and ovaries. Characteristic features in affected families are an early age of onset of breast cancer (often before age 50), increased chance of bilateral cancers (cancer that develop in both breasts, or both ovaries, independently), frequent occurrence of breast cancer among men, increased incidence of tumors of other specific organs, such as the prostate. {ECO:0000269|PubMed:12938098, ECO:0000269|PubMed:14722926, ECO:0000269|PubMed:28364669, ECO:0000269|PubMed:8968716}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for more than 80% of inherited breast-ovarian cancer.",
+          "DISEASE: Ovarian cancer (OC) [MIM:167000]: The term ovarian cancer defines malignancies originating from ovarian tissue. Although many histologic types of ovarian tumors have been described, epithelial ovarian carcinoma is the most common form. Ovarian cancers are often asymptomatic and the recognized signs and symptoms, even of late-stage disease, are vague. Consequently, most patients are diagnosed with advanced disease. {ECO:0000269|PubMed:10196379, ECO:0000269|PubMed:10486320, ECO:0000269|PubMed:14746861, ECO:0000269|PubMed:28364669}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry.",
+          "DISEASE: Pancreatic cancer 4 (PNCA4) [MIM:614320]: A malignant neoplasm of the pancreas. Tumors can arise from both the exocrine and endocrine portions of the pancreas, but 95% of them develop from the exocrine portion, including the ductal epithelium, acinar cells, connective tissue, and lymphatic tissue. {ECO:0000269|PubMed:18762988}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry.",
+          "DISEASE: Fanconi anemia, complementation group S (FANCS) [MIM:617883]: A form of Fanconi anemia, a disorder affecting all bone marrow elements and resulting in anemia, leukopenia and thrombopenia. It is associated with cardiac, renal and limb malformations, dermal pigmentary changes, and a predisposition to the development of malignancies. At the cellular level it is associated with hypersensitivity to DNA-damaging agents, chromosomal instability (increased chromosome breakage) and defective DNA repair. {ECO:0000269|PubMed:23269703, ECO:0000269|PubMed:25472942, ECO:0000269|PubMed:29133208}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry."
+        ],
+        "mim_phenotype_id": ["114480", "167000", "604370", "614320", "617883"],
+        "mim_disease": [
+          "[MIM:114480]Breast cancer",
+          "[MIM:604370]Breast-ovarian cancer, familial, 1",
+          "[MIM:167000]Ovarian cancer",
+          "[MIM:614320]Pancreatic cancer 4",
+          "[MIM:617883]Fanconi anemia, complementation group S"
+        ],
+        "orphanet_disorder_id": ["168829", "84", "1331", "213524", "145", "227535", "1333"],
+        "orphanet_disorder": [
+          "Primary peritoneal carcinoma",
+          "Fanconi anemia",
+          "Familial prostate cancer",
+          "Hereditary site-specific ovarian cancer syndrome",
+          "Hereditary breast and ovarian cancer syndrome",
+          "Hereditary breast cancer",
+          "Familial pancreatic carcinoma"
+        ],
+        "orphanet_association_type": [
+          "Major susceptibility factor in",
+          "Disease-causing germline mutation(s) (loss of function) in",
+          "Major susceptibility factor in",
+          "Major susceptibility factor in",
+          "Disease-causing germline mutation(s) (loss of function) in",
+          "Major susceptibility factor in",
+          "Major susceptibility factor in"
+        ],
+        "trait_association_gwas": ["Menopause (age at onset)[26414677", "29773799]"],
+        "hpo_id": ["HP:0001428"],
+        "hpo_name": ["Somatic mutation"],
+        "go_biological_process": ["double-strand break repair via homologous recombination"],
+        "go_cellular_component": [
+          "ubiquitin ligase complex",
+          "lateral element",
+          "nucleus",
+          "nucleoplasm",
+          "chromosome",
+          "cytoplasm",
+          "plasma membrane",
+          "gamma-tubulin ring complex",
+          "BRCA1-BARD1 complex",
+          "protein-containing complex",
+          "BRCA1-A complex",
+          "ribonucleoprotein complex"
+        ],
+        "go_molecular_function": [
+          "DNA binding",
+          "damaged DNA binding",
+          "transcription coactivator activity",
+          "RNA binding",
+          "ubiquitin-protein transferase activity",
+          "protein binding",
+          "zinc ion binding",
+          "tubulin binding",
+          "enzyme binding",
+          "ubiquitin protein ligase binding",
+          "identical protein binding",
+          "transcription regulatory region DNA binding",
+          "androgen receptor binding",
+          "RNA polymerase binding"
+        ],
+        "tissue_specificity_uniprot": [
+          "Isoform 1 and isoform 3 are widely expressed. Isoform 3 is reduced or absent in several breast and ovarian cancer cell lines."
+        ],
+        "expression_egenetics": [
+          "cervix",
+          "spleen",
+          "liver",
+          "endometrium",
+          "skin",
+          "stomach",
+          "bone",
+          "germinal center",
+          "testis",
+          "brain",
+          "unclassifiable (Anatomical System)",
+          "lung",
+          "kidney",
+          "ovary",
+          "lymph node",
+          "colon",
+          "bile duct",
+          "placenta",
+          "prostate",
+          "mammary gland",
+          "skeletal muscle",
+          "breast",
+          "islets of Langerhans",
+          "visual apparatus"
+        ],
+        "expression_gnf_atlas": [
+          "pons",
+          "ciliary ganglion",
+          "appendix",
+          "tumor",
+          "dorsal root ganglion",
+          "atrioventricular node",
+          "superior cervical ganglion",
+          "testis",
+          "skeletal muscle"
+        ],
+        "interactions_intact": ["MDC1[12607005"],
+        "interactions_biogrid": ["ATF1[10945975]"],
+        "interactions_consensus_path_db": ["BARD1[1]"],
+        "haploinsufficiency": 0.99897,
+        "hipred_score": 0.517599821090698,
+        "hipred": "Y",
+        "ghis": 0.580478234,
+        "prec": 0.94795,
+        "known_rec_info": ".",
+        "rvis_evs": 0.46,
+        "rvis_percentile_evs": 78.6,
+        "lof_fdr_exac": 0.3813607,
+        "rvis_exac": -0.546858258,
+        "rvis_percentile_exac": 20.09517499,
+        "exac_pli": 3.28742187416399e-20,
+        "exac_prec": 0.106035252853558,
+        "exac_pnull": 0.893964747146442,
+        "exac_nontcga_pli": 5.97411693802517e-12,
+        "exac_nontcga_prec": 0.9878320309065,
+        "exac_nontcga_pnull": 0.0121679690875258,
+        "exac_nonpsych_pli": 6.29039203055035e-20,
+        "exac_nonpsych_prec": 0.0397374036139131,
+        "exac_nonpsych_pnull": 0.960262596386087,
+        "gnomad_pli": 0.0043758,
+        "gnomad_prec": 0.6821,
+        "gnomad_pnull": 0.31353,
+        "exac_del_score": -1.80471748387839,
+        "exac_dup_score": 0.372232583454698,
+        "exac_cnv_score": -0.541888744679325,
+        "exac_cnv_flag": "N",
+        "gdi": 3823.01219,
+        "gdi_phred": 12.15413,
+        "gdp_all_disease_causing": "Medium",
+        "gdp_all_mendelian": "Medium",
+        "gdp_all_mendelian_ad": "Medium",
+        "gdp_mendelian_ar": "Medium",
+        "gdp_pid": "Medium",
+        "gdp_pid_ad": "High",
+        "gdp_pid_ar": "Medium",
+        "gdp_cancer": "High",
+        "gdb_cancer_rec": "Medium",
+        "gdp_cancer_dom": "High",
+        "loftool_score": 0.00207,
+        "sorva_lof_maf_5_het_or_hom": 0.001597444089456869,
+        "sorva_lof_maf_5_hom_or_comphet": 0.0,
+        "sorva_lof_maf_1_het_or_hom": 0.001597444089456869,
+        "sorva_lof_maf_1_hom_or_comphet": 0.0,
+        "sorva_lof_or_mis_maf_5_het_or_hom": 0.08426517571884984,
+        "sorva_lof_or_mis_maf_5_hom_or_comphet": 0.008386581469648562,
+        "sorva_lof_or_mis_maf_1_het_or_hom": 0.04512779552715655,
+        "sorva_lof_or_mis_maf_1_hom_or_comphet": 0.001996805111821086,
+        "essential_gene": "E",
+        "essential_gene_crispr": "E",
+        "essential_gene_crispr2": "E",
+        "essential_gene_gene_trap": "E",
+        "gene_indispensability_score": 1.0,
+        "gene_indispensability_pred": "E",
+        "mgi_mouse_gene": "Brca1",
+        "mgi_mouse_phenotype": "mortality/aging (the observable characteristics related to the ability of a mammalian organism to live and age that are manifested throughout development and life span); normal phenotype; reproductive system phenotype; cardiovascular system phenotype (the observable morphological and physiological characteristics of the mammalian heart, blood vessels, or circulatory system that are manifested through development and lifespan); hematopoietic system phenotype; neoplasm; pigmentation phenotype; embryo phenotype; behavior/neurological phenotype (the observable actions or reactions of mammalian organisms that are manifested through development and lifespan); respiratory system phenotype; immune system phenotype; renal/urinary system phenotype; skeleton phenotype; nervous system phenotype (the observable morphological and physiological characteristics of the extensive, intricate network of electochemical structures in the body that is comprised of the brain, spinal cord, nerves, ganglia and parts of the receptor organs that are manifested through development and lifespan); limbs/digits/tail phenotype; digestive/alimentary phenotype; integument phenotype (the observable morphological and physiological characteristics of the skin and its associated structures, such as the hair, nails, sweat glands, sebaceous glands and other secretory glands that are manifested through development and lifespan); growth/size/body region phenotype; adipose tissue phenotype (the observable morphological and physiological characteristics of mammalian fat tissue that are manifested through development and lifespan); endocrine/exocrine gland phenotype; cellular phenotype; homeostasis/metabolism phenotype; muscle phenotype; ",
+        "zfin_zebrafish_gene": ".",
+        "zfin_zebrafish_structure": ".",
+        "zfin_zebrafish_phenotype_quality": ".",
+        "zfin_zebrafish_phenotype_tag": "."
+      },
+      "gnomad_constraints": {
+        "ensembl_gene_id": "ENSG00000012048",
+        "entrez_id": "672",
+        "gene_symbol": "BRCA1",
+        "exp_lof": 75.229,
+        "exp_mis": 941.26,
+        "exp_syn": 341.0,
+        "mis_z": 0.58215,
+        "obs_lof": 55,
+        "obs_mis": 891,
+        "obs_syn": 329,
+        "oe_lof": 0.7311,
+        "oe_lof_lower": 0.588,
+        "oe_lof_upper": 0.915,
+        "oe_mis": 0.9466,
+        "oe_mis_lower": 0.895,
+        "oe_mis_upper": 1.0,
+        "oe_syn": 0.9648,
+        "oe_syn_lower": 0.881,
+        "oe_syn_upper": 1.057,
+        "pli": 9.2157e-29,
+        "syn_z": 0.51097,
+        "exac_pli": 3.2874e-20,
+        "exac_obs_lof": 36.0,
+        "exac_exp_lof": 46.057,
+        "exac_oe_lof": 0.78163
+      },
+      "hgnc": {
+        "hgnc_id": "HGNC:1100",
+        "symbol": "BRCA1",
+        "name": "BRCA1 DNA repair associated",
+        "locus_group": "protein-coding gene",
+        "locus_type": "gene with protein product",
+        "status": 0,
+        "location": "17q21.31",
+        "location_sortable": "17q21.31",
+        "alias_symbol": ["RNF53", "BRCC1", "PPP1R53", "FANCS"],
+        "alias_name": [
+          "BRCA1/BRCA2-containing complex, subunit 1",
+          "protein phosphatase 1, regulatory subunit 53",
+          "Fanconi anemia, complementation group S"
+        ],
+        "prev_symbol": [],
+        "prev_name": ["breast cancer 1, early onset", "breast cancer 1"],
+        "gene_group": [
+          "Ring finger proteins",
+          "FA complementation groups",
+          "Protein phosphatase 1 regulatory subunits",
+          "BRCA1 A complex",
+          "BRCA1 B complex",
+          "BRCA1 C complex"
+        ],
+        "gene_group_id": [58, 548, 694, 1328, 1335, 1336],
+        "date_approved_reserved": "1991-02-20",
+        "date_symbol_changed": null,
+        "date_name_changed": "2019-01-22",
+        "date_modified": "2023-03-15",
+        "entrez_id": "672",
+        "ensembl_gene_id": "ENSG00000012048",
+        "vega_id": "OTTHUMG00000157426",
+        "ucsc_id": "uc002ict.4",
+        "ena": ["U14680"],
+        "refseq_accession": ["NM_007294"],
+        "ccds_id": ["CCDS11455", "CCDS11453", "CCDS11454", "CCDS11456", "CCDS11459"],
+        "uniprot_ids": ["P38398"],
+        "pubmed_id": [1676470, 25472942],
+        "mgd_id": ["MGI:104537"],
+        "rgd_id": ["RGD:2218"],
+        "lsdb": [
+          { "name": "http://research.nhgri.nih.gov/bic/", "url": "Breast Cancer" },
+          {
+            "name": "http://www2.rockefeller.edu/fanconi",
+            "url": "Fanconi Anaemia Mutation Database"
+          },
+          {
+            "name": "http://genomed.org/LOVD/BC/home.php?select_db=BRCA1",
+            "url": "BRCA1 database at LOVD-China"
+          },
+          {
+            "name": "https://databases.lovd.nl/shared/genes/BRCA1",
+            "url": "Global Variome shared LOVD"
+          },
+          {
+            "name": "http://proteomics.bio21.unimelb.edu.au/lovd/genes/BRCA1",
+            "url": "LOVD - Leiden Open Variation Database"
+          },
+          { "name": "http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_292.xml", "url": "LRG_292" }
+        ],
+        "cosmic": "BRCA1",
+        "omim_id": ["113705"],
+        "mirbase": null,
+        "homeodb": null,
+        "snornabase": null,
+        "bioparadigms_slc": null,
+        "orphanet": 119068,
+        "pseudogene_org": null,
+        "horde_id": null,
+        "merops": null,
+        "imgt": null,
+        "iuphar": null,
+        "cd": null,
+        "mamit_trnadb": null,
+        "lncrnadb": null,
+        "enzyme_id": [],
+        "intermediate_filament_db": null,
+        "agr": "HGNC:1100",
+        "mane_select": ["ENST00000357654.9", "NM_007294.4"]
+      },
+      "ncbi": {
+        "gene_id": "672",
+        "summary": "This gene encodes a 190 kD nuclear phosphoprotein that plays a role in maintaining genomic stability, and it also acts as a tumor suppressor. The BRCA1 gene contains 22 exons spanning about 110 kb of DNA. The encoded protein combines with other tumor suppressors, DNA damage sensors, and signal transducers to form a large multi-subunit protein complex known as the BRCA1-associated genome surveillance complex (BASC). This gene product associates with RNA polymerase II, and through the C-terminal domain, also interacts with histone deacetylase complexes. This protein thus plays a role in transcription, DNA repair of double-stranded breaks, and recombination. Mutations in this gene are responsible for approximately 40% of inherited breast cancers and more than 80% of inherited breast and ovarian cancers. Alternative splicing plays a role in modulating the subcellular localization and physiological function of this gene. Many alternatively spliced transcript variants, some of which are disease-associated mutations, have been described for this gene, but the full-length natures of only some of these variants has been described. A related pseudogene, which is also located on chromosome 17, has been identified. [provided by RefSeq, May 2020]",
+        "rif_entries": [
+          {
+            "text": "Association of common BRCA1 variants with predisposition to breast tumors in Pakistan.",
+            "pmids": [37191028]
+          },
+          {
+            "text": "founder mutation in a highly homogeneous population from southern Italy",
+            "pmids": [11462242]
+          },
+          { "text": "germline mutation analysis by RNA-based sequencing", "pmids": [11462239] },
+          { "text": "", "pmids": [] },
+          { "text": "", "pmids": [] }
+        ]
+      },
+      "omim": {
+        "hgnc_id": "HGNC:1100",
+        "omim_diseases": [
+          { "omim_id": "OMIM:114480", "label": "Breast cancer" },
+          {
+            "omim_id": "OMIM:604370",
+            "label": "Breast-Ovarian cancer, familial, susceptibility to, 1"
+          },
+          { "omim_id": "OMIM:617883", "label": "Fanconi anemia, complementation group S" }
+        ]
+      },
+      "orpha": {
+        "hgnc_id": "HGNC:1100",
+        "orpha_diseases": [
+          { "orpha_id": "ORPHA:1331", "label": "Familial prostate cancer" },
+          { "orpha_id": "ORPHA:1333", "label": "Familial pancreatic carcinoma" },
+          { "orpha_id": "ORPHA:145", "label": "Hereditary breast and/or ovarian cancer syndrome" },
+          { "orpha_id": "ORPHA:168829", "label": "Primary peritoneal carcinoma" },
+          { "orpha_id": "ORPHA:227535", "label": "Hereditary breast cancer" },
+          { "orpha_id": "ORPHA:70567", "label": "Cholangiocarcinoma" }
+        ]
+      },
+      "rcnv": {
+        "hgnc_id": "HGNC:1100",
+        "p_haplo": 0.282374740223128,
+        "p_triplo": 0.620028553615501
+      },
+      "shet": { "hgnc_id": "HGNC:1100", "s_het": 0.005 },
+      "gtex": {
+        "hgnc_id": "HGNC:1100",
+        "ensembl_gene_id": "ENSG00000012048",
+        "ensembl_gene_version": "20",
+        "records": [
+          { "tissue": 0, "tissue_detailed": 0, "tpms": [0.2209, 1.101, 1.482, 1.9555, 4.207] },
+          { "tissue": 0, "tissue_detailed": 1, "tpms": [0.1854, 0.809, 1.122, 1.497, 3.968] },
+          {
+            "tissue": 1,
+            "tissue_detailed": 2,
+            "tpms": [0.03997, 0.70615, 0.95975, 1.21925, 2.801]
+          },
+          { "tissue": 2, "tissue_detailed": 6, "tpms": [0.8304, 1.474, 1.786, 2.114, 2.319] },
+          { "tissue": 3, "tissue_detailed": 22, "tpms": [4.381, 14.705, 19.77, 24.485, 36.84] },
+          { "tissue": 3, "tissue_detailed": 54, "tpms": [0.03328, 0.4607, 0.8826, 1.426, 5.061] },
+          { "tissue": 4, "tissue_detailed": 3, "tpms": [0.2705, 0.911375, 1.147, 1.461, 2.974] },
+          { "tissue": 4, "tissue_detailed": 4, "tpms": [0.3367, 0.9703, 1.2525, 1.5865, 3.346] },
+          { "tissue": 4, "tissue_detailed": 5, "tpms": [0.1409, 0.83585, 1.107, 1.381, 4.015] },
+          { "tissue": 6, "tissue_detailed": 7, "tpms": [0.1942, 0.7064, 0.95425, 1.20975, 3.423] },
+          { "tissue": 6, "tissue_detailed": 8, "tpms": [0.1907, 0.48295, 0.6051, 0.7926, 3.936] },
+          { "tissue": 6, "tissue_detailed": 9, "tpms": [0.1931, 0.84465, 1.099, 1.409, 3.494] },
+          { "tissue": 6, "tissue_detailed": 10, "tpms": [0.1435, 0.5071, 0.6817, 0.8526, 1.795] },
+          { "tissue": 6, "tissue_detailed": 11, "tpms": [0.1807, 0.5977, 0.7439, 0.894, 1.75] },
+          { "tissue": 6, "tissue_detailed": 12, "tpms": [0.3276, 0.69255, 0.8449, 1.11, 4.767] },
+          { "tissue": 6, "tissue_detailed": 13, "tpms": [0.2463, 0.6357, 0.8121, 1.022, 3.672] },
+          { "tissue": 6, "tissue_detailed": 14, "tpms": [0.2167, 0.6819, 0.9926, 1.528, 5.017] },
+          { "tissue": 6, "tissue_detailed": 15, "tpms": [0.2405, 0.771325, 1.053, 1.396, 5.09] },
+          {
+            "tissue": 6,
+            "tissue_detailed": 16,
+            "tpms": [0.08648, 0.59885, 0.8826, 1.18775, 6.496]
+          },
+          { "tissue": 6, "tissue_detailed": 17, "tpms": [0.2729, 0.8034, 1.1, 1.376, 3.549] },
+          { "tissue": 6, "tissue_detailed": 18, "tpms": [0.3637, 1.737, 2.371, 3.222, 7.683] },
+          { "tissue": 6, "tissue_detailed": 19, "tpms": [0.4543, 1.012, 1.407, 2.1155, 4.871] },
+          { "tissue": 7, "tissue_detailed": 20, "tpms": [0.1048, 0.9573, 1.316, 1.7635, 5.007] },
+          { "tissue": 8, "tissue_detailed": 24, "tpms": [1.137, 1.46, 2.256, 2.84, 5.502] },
+          { "tissue": 8, "tissue_detailed": 25, "tpms": [1.188, 1.502, 1.8565, 2.27175, 3.456] },
+          { "tissue": 9, "tissue_detailed": 26, "tpms": [0.4501, 1.69, 2.112, 2.806, 5.456] },
+          { "tissue": 9, "tissue_detailed": 27, "tpms": [0.4739, 1.45325, 1.9725, 2.65275, 6.846] },
+          { "tissue": 10, "tissue_detailed": 28, "tpms": [0.2521, 1.3035, 1.716, 2.1715, 4.408] },
+          { "tissue": 10, "tissue_detailed": 29, "tpms": [0.3604, 1.847, 2.624, 3.716, 13.31] },
+          { "tissue": 10, "tissue_detailed": 30, "tpms": [0.2562, 1.355, 1.759, 2.2125, 4.45] },
+          { "tissue": 11, "tissue_detailed": 31, "tpms": [1.196, 1.417, 2.042, 2.838, 3.715] },
+          { "tissue": 12, "tissue_detailed": 32, "tpms": [0.07571, 0.7861, 1.163, 1.521, 3.17] },
+          {
+            "tissue": 12,
+            "tissue_detailed": 33,
+            "tpms": [0.0263, 0.4611, 0.87665, 1.27675, 4.875]
+          },
+          { "tissue": 13, "tissue_detailed": 34, "tpms": [0.07574, 0.2879, 0.4409, 0.7182, 4.438] },
+          {
+            "tissue": 13,
+            "tissue_detailed": 35,
+            "tpms": [0.3846, 0.389625, 0.5875, 0.860525, 1.091]
+          },
+          {
+            "tissue": 14,
+            "tissue_detailed": 36,
+            "tpms": [0.06851, 0.5388, 0.93435, 1.6585, 7.523]
+          },
+          { "tissue": 15, "tissue_detailed": 37, "tpms": [0.2091, 1.165, 1.741, 2.486, 9.323] },
+          { "tissue": 16, "tissue_detailed": 39, "tpms": [0.06435, 0.6387, 0.8947, 1.1845, 4.109] },
+          { "tissue": 17, "tissue_detailed": 40, "tpms": [0.554, 2.0265, 2.549, 3.1605, 5.873] },
+          { "tissue": 18, "tissue_detailed": 41, "tpms": [0.4069, 1.232, 1.538, 1.95775, 8.516] },
+          {
+            "tissue": 19,
+            "tissue_detailed": 42,
+            "tpms": [0.01594, 0.3794, 0.50675, 0.6811, 2.068]
+          },
+          { "tissue": 20, "tissue_detailed": 43, "tpms": [0.2558, 1.4255, 1.972, 2.9315, 9.565] },
+          { "tissue": 21, "tissue_detailed": 44, "tpms": [0.208, 1.054, 1.381, 1.716, 5.602] },
+          { "tissue": 22, "tissue_detailed": 38, "tpms": [0.2541, 1.0235, 1.2805, 1.6725, 5.465] },
+          { "tissue": 23, "tissue_detailed": 21, "tpms": [1.211, 4.502, 6.958, 18.0375, 34.6] },
+          { "tissue": 23, "tissue_detailed": 45, "tpms": [0.2108, 1.466, 1.9735, 2.5315, 6.01] },
+          { "tissue": 23, "tissue_detailed": 46, "tpms": [0.1891, 1.306, 1.761, 2.354, 5.223] },
+          { "tissue": 24, "tissue_detailed": 47, "tpms": [0.4102, 1.502, 2.153, 2.8265, 8.739] },
+          { "tissue": 25, "tissue_detailed": 48, "tpms": [0.941, 1.849, 2.29, 3.088, 7.364] },
+          { "tissue": 26, "tissue_detailed": 49, "tpms": [0.2336, 0.75795, 1.155, 1.8485, 7.28] },
+          { "tissue": 27, "tissue_detailed": 50, "tpms": [3.074, 8.973, 10.92, 13.13, 21.45] },
+          { "tissue": 28, "tissue_detailed": 51, "tpms": [0.4751, 2.301, 4.408, 7.953, 27.18] },
+          { "tissue": 29, "tissue_detailed": 52, "tpms": [0.8724, 1.78075, 2.274, 2.80175, 4.493] },
+          { "tissue": 30, "tissue_detailed": 53, "tpms": [0.6156, 1.764, 2.2715, 2.87975, 5.605] }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1442 @@
+{
+  "genes": {
+    "HGNC:1100": {
+      "acmgSf": {
+        "hgncId": "HGNC:1100",
+        "ensemblGeneId": "ENSG00000012048",
+        "ncbiGeneId": "672",
+        "geneSymbol": "BRCA1",
+        "mimGeneId": "113705",
+        "diseasePhenotype": "Hereditary breast and ovarian cancer",
+        "disorderMim": "604370",
+        "phenotypeCategory": "Cancer",
+        "inheritance": "AD",
+        "sfListVersion": "1.0",
+        "variantsToReport": "All P and LP"
+      },
+      "clingen": {
+        "geneSymbol": "BRCA1",
+        "ncbiGeneId": "672",
+        "genomicLocation37": "chr17:41196312-41277500",
+        "genomicLocation38": "chr17:43044295-43125364",
+        "haploinsufficiencyScore": "CLINGEN_DOSAGE_SCORE_SUFFICIENT_EVIDENCE_AVAILABLE",
+        "triplosensitivityScore": "CLINGEN_DOSAGE_SCORE_NO_EVIDENCE_AVAILABLE",
+        "haploinsufficiencyDiseaseId": "MONDO:0011450"
+      },
+      "dbnsfp": {
+        "geneName": "BRCA1",
+        "ensemblGene": "ENSG00000012048",
+        "chr": "17",
+        "geneOtherNames": ["RNF53", "BRCC1", "PPP1R53", "FANCS"],
+        "uniprotAcc": "P38398",
+        "uniprotId": "BRCA1_HUMAN",
+        "entrezGeneId": "672",
+        "ccdsId": ["CCDS11453", "CCDS11454", "CCDS11455", "CCDS11456", "CCDS11459"],
+        "refseqId": ["NM_007294"],
+        "ucscId": "uc002ict.4",
+        "mimId": ["113705"],
+        "omimId": ["113705"],
+        "geneFullName": "BRCA1, DNA repair associated",
+        "pathwayUniprot": "PATHWAY: Protein modification; protein ubiquitination.; ",
+        "pathwayBiocartaShort": ["atmPathway", "bard1Pathway", "g2Pathway", "atrbrcaPathway"],
+        "pathwayBiocartaFull": [
+          "ATM Signaling Pathway",
+          "BRCA1-dependent Ub-ligase activity",
+          "Cell Cycle: G2/M Checkpoint",
+          "Role of BRCA1,  BRCA2 and ATR in Cancer Susceptibility"
+        ],
+        "pathwayConsensusPathDb": [
+          "PI3K-Akt signaling pathway - Homo sapiens (human)",
+          "Fanconi anemia pathway - Homo sapiens (human)",
+          "Ubiquitin mediated proteolysis - Homo sapiens (human)",
+          "Breast cancer - Homo sapiens (human)",
+          "Homologous recombination - Homo sapiens (human)",
+          "MicroRNAs in cancer - Homo sapiens (human)",
+          "Androgen receptor signaling pathway",
+          "miRNA Regulation of DNA Damage Response",
+          "Signaling Pathways in Glioblastoma",
+          "Hepatitis C and Hepatocellular Carcinoma",
+          "Pathways Affected in Adenoid Cystic Carcinoma",
+          "TP53 Regulates Transcription of DNA Repair Genes",
+          "PI3K-Akt Signaling Pathway",
+          "DNA Damage Response",
+          "HDR through Single Strand Annealing (SSA)",
+          "HDR through Homologous Recombination (HR) or Single Strand Annealing (SSA)",
+          "DNA Repair",
+          "Gene expression (Transcription)",
+          "Nonhomologous End-Joining (NHEJ)",
+          "DNA Double-Strand Break Repair",
+          "role of brca1 brca2 and atr in cancer susceptibility",
+          "brca1 dependent ub ligase activity",
+          "Transcriptional Regulation by E2F6",
+          "Generic Transcription Pathway",
+          "SUMOylation of DNA damage response and repair proteins",
+          "Homology Directed Repair",
+          "Post-translational protein modification",
+          "SUMO E3 ligases SUMOylate target proteins",
+          "Metabolism of proteins",
+          "Reproduction",
+          "RNA Polymerase II Transcription",
+          "G2/M DNA damage checkpoint",
+          "G2/M Checkpoints",
+          "Cell Cycle Checkpoints",
+          "ATF-2 transcription factor network",
+          "AndrogenReceptor",
+          "Aurora A signaling",
+          "SUMOylation",
+          "Metalloprotease DUBs",
+          "Meiotic synapsis",
+          "Meiosis",
+          "cell cycle: g2/m checkpoint",
+          "atm signaling pathway",
+          "TGF_beta_Receptor",
+          "TP53 Regulates Transcription of DNA Repair Genes",
+          "Fanconi anemia pathway",
+          "Coregulation of Androgen receptor activity",
+          "FOXA1 transcription factor network",
+          "Deubiquitination",
+          "Regulation of TP53 Activity through Phosphorylation",
+          "Regulation of TP53 Activity",
+          "Transcriptional Regulation by TP53",
+          "Cell Cycle",
+          "Recruitment and ATM-mediated phosphorylation of repair and signaling proteins at DNA double strand breaks",
+          "DNA Double Strand Break Response",
+          "Validated nuclear estrogen receptor alpha network",
+          "Validated targets of C-MYC transcriptional repression",
+          "BARD1 signaling events",
+          "Processing of DNA double-strand break ends",
+          "ATM pathway",
+          "E2F transcription factor network",
+          "Presynaptic phase of homologous DNA pairing and strand exchange",
+          "Homologous DNA Pairing and Strand Exchange",
+          "Resolution of D-loop Structures through Holliday Junction Intermediates",
+          "Resolution of D-loop Structures through Synthesis-Dependent Strand Annealing (SDSA)",
+          "Resolution of D-Loop Structures",
+          "HDR through Homologous Recombination (HRR)"
+        ],
+        "pathwayKeggId": ["hsa04120"],
+        "pathwayKeggFull": ["Ubiquitin mediated proteolysis"],
+        "functionDescription": [
+          "FUNCTION: E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage. It is unclear whether it also mediates the formation of other types of polyubiquitin chains. The E3 ubiquitin-protein ligase activity is required for its tumor suppressor function. The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability. Regulates centrosomal microtubule nucleation. Required for normal cell cycle progression from G2 to mitosis. Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle. Involved in transcriptional regulation of P21 in response to DNA damage. Required for FANCD2 targeting to sites of DNA damage. May function as a transcriptional regulator. Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation. Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks. Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8. Acts as a transcriptional activator (PubMed:20160719). {ECO:0000269|PubMed:10500182, ECO:0000269|PubMed:10724175, ECO:0000269|PubMed:11836499, ECO:0000269|PubMed:12887909, ECO:0000269|PubMed:12890688, ECO:0000269|PubMed:14976165, ECO:0000269|PubMed:14990569, ECO:0000269|PubMed:16326698, ECO:0000269|PubMed:16818604, ECO:0000269|PubMed:17525340, ECO:0000269|PubMed:18056443, ECO:0000269|PubMed:19261748, ECO:0000269|PubMed:19369211, ECO:0000269|PubMed:20160719, ECO:0000269|PubMed:20351172, ECO:0000269|PubMed:20364141}."
+        ],
+        "diseaseDescription": [
+          "DISEASE: Breast cancer (BC) [MIM:114480]: A common malignancy originating from breast epithelial tissue. Breast neoplasms can be distinguished by their histologic pattern. Invasive ductal carcinoma is by far the most common type. Breast cancer is etiologically and genetically heterogeneous. Important genetic factors have been indicated by familial occurrence and bilateral involvement. Mutations at more than one locus can be involved in different families or even in the same case. {ECO:0000269|PubMed:10323242, ECO:0000269|PubMed:11114888, ECO:0000269|PubMed:11301010, ECO:0000269|PubMed:12427738, ECO:0000269|PubMed:12442275, ECO:0000269|PubMed:12938098, ECO:0000269|PubMed:14722926, ECO:0000269|PubMed:15133502, ECO:0000269|PubMed:18285836, ECO:0000269|PubMed:21473589, ECO:0000269|PubMed:23867111, ECO:0000269|PubMed:28364669, ECO:0000269|PubMed:7545954, ECO:0000269|PubMed:7894491, ECO:0000269|PubMed:7894493, ECO:0000269|PubMed:7939630, ECO:0000269|PubMed:8554067, ECO:0000269|PubMed:8723683, ECO:0000269|PubMed:8776600, ECO:0000269|PubMed:9482581, ECO:0000269|PubMed:9609997, ECO:0000269|PubMed:9760198}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for 45% of inherited breast cancer. Moreover, BRCA1 carriers have a 4-fold increased risk of colon cancer, whereas male carriers face a 3-fold increased risk of prostate cancer. Cells lacking BRCA1 show defects in DNA repair by homologous recombination.",
+          "DISEASE: Breast-ovarian cancer, familial, 1 (BROVCA1) [MIM:604370]: A condition associated with familial predisposition to cancer of the breast and ovaries. Characteristic features in affected families are an early age of onset of breast cancer (often before age 50), increased chance of bilateral cancers (cancer that develop in both breasts, or both ovaries, independently), frequent occurrence of breast cancer among men, increased incidence of tumors of other specific organs, such as the prostate. {ECO:0000269|PubMed:12938098, ECO:0000269|PubMed:14722926, ECO:0000269|PubMed:28364669, ECO:0000269|PubMed:8968716}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for more than 80% of inherited breast-ovarian cancer.",
+          "DISEASE: Ovarian cancer (OC) [MIM:167000]: The term ovarian cancer defines malignancies originating from ovarian tissue. Although many histologic types of ovarian tumors have been described, epithelial ovarian carcinoma is the most common form. Ovarian cancers are often asymptomatic and the recognized signs and symptoms, even of late-stage disease, are vague. Consequently, most patients are diagnosed with advanced disease. {ECO:0000269|PubMed:10196379, ECO:0000269|PubMed:10486320, ECO:0000269|PubMed:14746861, ECO:0000269|PubMed:28364669}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry.",
+          "DISEASE: Pancreatic cancer 4 (PNCA4) [MIM:614320]: A malignant neoplasm of the pancreas. Tumors can arise from both the exocrine and endocrine portions of the pancreas, but 95% of them develop from the exocrine portion, including the ductal epithelium, acinar cells, connective tissue, and lymphatic tissue. {ECO:0000269|PubMed:18762988}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry.",
+          "DISEASE: Fanconi anemia, complementation group S (FANCS) [MIM:617883]: A form of Fanconi anemia, a disorder affecting all bone marrow elements and resulting in anemia, leukopenia and thrombopenia. It is associated with cardiac, renal and limb malformations, dermal pigmentary changes, and a predisposition to the development of malignancies. At the cellular level it is associated with hypersensitivity to DNA-damaging agents, chromosomal instability (increased chromosome breakage) and defective DNA repair. {ECO:0000269|PubMed:23269703, ECO:0000269|PubMed:25472942, ECO:0000269|PubMed:29133208}. Note=Disease susceptibility is associated with variations affecting the gene represented in this entry."
+        ],
+        "mimPhenotypeId": ["114480", "167000", "604370", "614320", "617883"],
+        "mimDisease": [
+          "[MIM:114480]Breast cancer",
+          "[MIM:604370]Breast-ovarian cancer, familial, 1",
+          "[MIM:167000]Ovarian cancer",
+          "[MIM:614320]Pancreatic cancer 4",
+          "[MIM:617883]Fanconi anemia, complementation group S"
+        ],
+        "orphanetDisorderId": ["168829", "84", "1331", "213524", "145", "227535", "1333"],
+        "orphanetDisorder": [
+          "Primary peritoneal carcinoma",
+          "Fanconi anemia",
+          "Familial prostate cancer",
+          "Hereditary site-specific ovarian cancer syndrome",
+          "Hereditary breast and ovarian cancer syndrome",
+          "Hereditary breast cancer",
+          "Familial pancreatic carcinoma"
+        ],
+        "orphanetAssociationType": [
+          "Major susceptibility factor in",
+          "Disease-causing germline mutation(s) (loss of function) in",
+          "Major susceptibility factor in",
+          "Major susceptibility factor in",
+          "Disease-causing germline mutation(s) (loss of function) in",
+          "Major susceptibility factor in",
+          "Major susceptibility factor in"
+        ],
+        "traitAssociationGwas": ["Menopause (age at onset)[26414677", "29773799]"],
+        "hpoId": [
+          "HP:0001428",
+          "HP:0000006",
+          "HP:0001425",
+          "HP:0003002",
+          "HP:0000294",
+          "HP:0000568",
+          "HP:0000286",
+          "HP:0001572",
+          "HP:0009623",
+          "HP:0001508",
+          "HP:0008070",
+          "HP:0000582",
+          "HP:0004322",
+          "HP:0000007",
+          "HP:0000750",
+          "HP:0030084",
+          "HP:0000426",
+          "HP:0000189",
+          "HP:0000280",
+          "HP:0003002",
+          "HP:0001903",
+          "HP:0000316",
+          "HP:0001263",
+          "HP:0100615",
+          "HP:0000463",
+          "HP:0000527",
+          "HP:0040012",
+          "HP:0000581",
+          "HP:0000252",
+          "HP:0001249",
+          "HP:0000689",
+          "HP:0000215",
+          "HP:0002910",
+          "HP:0003002",
+          "HP:0001824",
+          "HP:0002861",
+          "HP:0004396",
+          "HP:0025318",
+          "HP:0003003",
+          "HP:0002017",
+          "HP:0003418",
+          "HP:0001433",
+          "HP:0005249",
+          "HP:0100592",
+          "HP:0000819",
+          "HP:0001738",
+          "HP:0006725",
+          "HP:0002039",
+          "HP:0002254",
+          "HP:0012334",
+          "HP:0002896",
+          "HP:0004389",
+          "HP:0002027",
+          "HP:0002716",
+          "HP:0000952",
+          "HP:0012432",
+          "HP:0002019",
+          "HP:0002664",
+          "HP:0002027",
+          "HP:0002017",
+          "HP:0003270",
+          "HP:0002586",
+          "HP:0001426",
+          "HP:0003002",
+          "HP:0000006",
+          "HP:0100615",
+          "HP:0030406",
+          "HP:0002861",
+          "HP:0002894",
+          "HP:0012125",
+          "HP:0003002",
+          "HP:0100615",
+          "HP:0011027",
+          "HP:0000072",
+          "HP:0001053",
+          "HP:0006824",
+          "HP:0001537",
+          "HP:0000286",
+          "HP:0001824",
+          "HP:0000453",
+          "HP:0002863",
+          "HP:0000135",
+          "HP:0002650",
+          "HP:0002827",
+          "HP:0000010",
+          "HP:0000864",
+          "HP:0012745",
+          "HP:0001639",
+          "HP:0000218",
+          "HP:0008053",
+          "HP:0012041",
+          "HP:0006265",
+          "HP:0001770",
+          "HP:0007400",
+          "HP:0007874",
+          "HP:0001636",
+          "HP:0000483",
+          "HP:0005522",
+          "HP:0002245",
+          "HP:0000316",
+          "HP:0000340",
+          "HP:0000508",
+          "HP:0002023",
+          "HP:0000028",
+          "HP:0001249",
+          "HP:0000324",
+          "HP:0000505",
+          "HP:0000582",
+          "HP:0100867",
+          "HP:0001392",
+          "HP:0010293",
+          "HP:0005344",
+          "HP:0000047",
+          "HP:0000639",
+          "HP:0007565",
+          "HP:0000083",
+          "HP:0004209",
+          "HP:0000813",
+          "HP:0003220",
+          "HP:0000486",
+          "HP:0000347",
+          "HP:0003022",
+          "HP:0000520",
+          "HP:0001631",
+          "HP:0001646",
+          "HP:0002823",
+          "HP:0000518",
+          "HP:0000568",
+          "HP:0000238",
+          "HP:0002119",
+          "HP:0002251",
+          "HP:0010469",
+          "HP:0000365",
+          "HP:0100026",
+          "HP:0000027",
+          "HP:0008678",
+          "HP:0001873",
+          "HP:0006101",
+          "HP:0001562",
+          "HP:0008572",
+          "HP:0001263",
+          "HP:0006501",
+          "HP:0004349",
+          "HP:0100760",
+          "HP:0000252",
+          "HP:0001679",
+          "HP:0002007",
+          "HP:0000268",
+          "HP:0002414",
+          "HP:0001882",
+          "HP:0002575",
+          "HP:0001643",
+          "HP:0100587",
+          "HP:0001347",
+          "HP:0004322",
+          "HP:0100542",
+          "HP:0000175",
+          "HP:0001199",
+          "HP:0001511",
+          "HP:0001763"
+        ],
+        "hpoName": [
+          "Somatic mutation",
+          "Autosomal dominant inheritance",
+          "Heterogeneous",
+          "Breast carcinoma",
+          "Low anterior hairline",
+          "Microphthalmia",
+          "Epicanthus",
+          "Macrodontia",
+          "Proximal placement of thumb",
+          "Failure to thrive",
+          "Sparse hair",
+          "Upslanted palpebral fissure",
+          "Short stature",
+          "Autosomal recessive inheritance",
+          "Delayed speech and language development",
+          "Clinodactyly",
+          "Prominent nasal bridge",
+          "Narrow palate",
+          "Coarse facial features",
+          "Breast carcinoma",
+          "Anemia",
+          "Hypertelorism",
+          "Global developmental delay",
+          "Ovarian neoplasm",
+          "Anteverted nares",
+          "Long eyelashes",
+          "Chromosome breakage",
+          "Blepharophimosis",
+          "Microcephaly",
+          "Intellectual disability",
+          "Dental malocclusion",
+          "Thick upper lip vermilion",
+          "Elevated hepatic transaminase",
+          "Breast carcinoma",
+          "Weight loss",
+          "Melanoma",
+          "Poor appetite",
+          "Ovarian carcinoma",
+          "Colon cancer",
+          "Nausea and vomiting",
+          "Back pain",
+          "Hepatosplenomegaly",
+          "Functional intestinal obstruction",
+          "Peritoneal abscess",
+          "Diabetes mellitus",
+          "Exocrine pancreatic insufficiency",
+          "Pancreatic adenocarcinoma",
+          "Anorexia",
+          "Intermittent diarrhea",
+          "Extrahepatic cholestasis",
+          "Neoplasm of the liver",
+          "Intestinal pseudo-obstruction",
+          "Abdominal pain",
+          "Lymphadenopathy",
+          "Jaundice",
+          "Chronic fatigue",
+          "Constipation",
+          "Neoplasm",
+          "Abdominal pain",
+          "Nausea and vomiting",
+          "Abdominal distention",
+          "Peritonitis",
+          "Multifactorial inheritance",
+          "Breast carcinoma",
+          "Autosomal dominant inheritance",
+          "Ovarian neoplasm",
+          "Primary peritoneal carcinoma",
+          "Melanoma",
+          "Neoplasm of the pancreas",
+          "Prostate cancer",
+          "Breast carcinoma",
+          "Ovarian neoplasm",
+          "Abnormal fallopian tube morphology",
+          "Hydroureter",
+          "Hypopigmented skin patches",
+          "Cranial nerve paralysis",
+          "Umbilical hernia",
+          "Epicanthus",
+          "Weight loss",
+          "Choanal atresia",
+          "Myelodysplasia",
+          "Hypogonadism",
+          "Scoliosis",
+          "Hip dislocation",
+          "Recurrent urinary tract infections",
+          "Abnormality of the hypothalamus-pituitary axis",
+          "Short palpebral fissure",
+          "Hypertrophic cardiomyopathy",
+          "High palate",
+          "Aplasia/Hypoplasia of the iris",
+          "Decreased fertility in males",
+          "Aplasia/Hypoplasia of fingers",
+          "Toe syndactyly",
+          "Irregular hyperpigmentation",
+          "Almond-shaped palpebral fissure",
+          "Tetralogy of Fallot",
+          "Astigmatism",
+          "Pyridoxine-responsive sideroblastic anemia",
+          "Meckel diverticulum",
+          "Hypertelorism",
+          "Sloping forehead",
+          "Ptosis",
+          "Anal atresia",
+          "Cryptorchidism",
+          "Intellectual disability",
+          "Facial asymmetry",
+          "Visual impairment",
+          "Upslanted palpebral fissure",
+          "Duodenal stenosis",
+          "Abnormality of the liver",
+          "Aplasia/Hypoplasia of the uvula",
+          "Abnormal carotid artery morphology",
+          "Hypospadias",
+          "Nystagmus",
+          "Multiple cafe-au-lait spots",
+          "Renal insufficiency",
+          "Clinodactyly of the 5th finger",
+          "Bicornuate uterus",
+          "Abnormality of chromosome stability",
+          "Strabismus",
+          "Micrognathia",
+          "Hypoplasia of the ulna",
+          "Proptosis",
+          "Atrial septal defect",
+          "Abnormal aortic valve morphology",
+          "Abnormality of femur morphology",
+          "Cataract",
+          "Microphthalmia",
+          "Hydrocephalus",
+          "Ventriculomegaly",
+          "Aganglionic megacolon",
+          "Absent testis",
+          "Hearing impairment",
+          "Arteriovenous malformation",
+          "Azoospermia",
+          "Renal hypoplasia/aplasia",
+          "Thrombocytopenia",
+          "Finger syndactyly",
+          "Oligohydramnios",
+          "External ear malformation",
+          "Global developmental delay",
+          "Aplasia/Hypoplasia of the radius",
+          "Reduced bone mineral density",
+          "Clubbing of toes",
+          "Microcephaly",
+          "Abnormal aortic morphology",
+          "Frontal bossing",
+          "Dolichocephaly",
+          "Spina bifida",
+          "Leukopenia",
+          "Tracheoesophageal fistula",
+          "Patent ductus arteriosus",
+          "Abnormality of the preputium",
+          "Hyperreflexia",
+          "Short stature",
+          "Abnormal localization of kidney",
+          "Cleft palate",
+          "Triphalangeal thumb",
+          "Intrauterine growth retardation",
+          "Pes planus"
+        ],
+        "goBiologicalProcess": [
+          "double-strand break repair via homologous recombination",
+          "DNA double-strand break processing",
+          "DNA replication",
+          "postreplication repair",
+          "double-strand break repair",
+          "double-strand break repair via nonhomologous end joining",
+          "regulation of gene expression by genetic imprinting",
+          "regulation of transcription by RNA polymerase II",
+          "regulation of transcription by RNA polymerase III",
+          "fatty acid biosynthetic process",
+          "apoptotic process",
+          "cellular response to DNA damage stimulus",
+          "DNA damage response, signal transduction by p53 class mediator resulting in transcription of p21 class mediator",
+          "chromosome segregation",
+          "centrosome cycle",
+          "intrinsic apoptotic signaling pathway in response to DNA damage",
+          "dosage compensation by inactivation of X chromosome",
+          "response to ionizing radiation",
+          "positive regulation of vascular endothelial growth factor production",
+          "positive regulation of gene expression",
+          "protein ubiquitination",
+          "protein deubiquitination",
+          "androgen receptor signaling pathway",
+          "positive regulation of protein ubiquitination",
+          "negative regulation of intracellular estrogen receptor signaling pathway",
+          "positive regulation of histone acetylation",
+          "negative regulation of histone acetylation",
+          "regulation of cell population proliferation",
+          "regulation of apoptotic process",
+          "chordate embryonic development",
+          "response to estrogen",
+          "regulation of DNA methylation",
+          "mitotic G2/M transition checkpoint",
+          "negative regulation of fatty acid biosynthetic process",
+          "positive regulation of DNA repair",
+          "positive regulation of angiogenesis",
+          "negative regulation of transcription, DNA-templated",
+          "positive regulation of transcription, DNA-templated",
+          "positive regulation of transcription by RNA polymerase II",
+          "negative regulation of centriole replication",
+          "positive regulation of histone H3-K4 methylation",
+          "negative regulation of histone H3-K4 methylation",
+          "negative regulation of histone H3-K9 methylation",
+          "positive regulation of histone H3-K9 methylation",
+          "protein autoubiquitination",
+          "negative regulation of G0 to G1 transition",
+          "positive regulation of histone H4-K20 methylation",
+          "positive regulation of cell cycle arrest",
+          "cellular response to tumor necrosis factor",
+          "cellular response to indole-3-methanol",
+          "signal transduction involved in G2 DNA damage checkpoint",
+          "protein K6-linked ubiquitination",
+          "negative regulation of extrinsic apoptotic signaling pathway via death domain receptors",
+          "negative regulation of reactive oxygen species metabolic process",
+          "positive regulation of histone H3-K9 acetylation",
+          "positive regulation of histone H4-K16 acetylation"
+        ],
+        "goCellularComponent": [
+          "ubiquitin ligase complex",
+          "lateral element",
+          "nucleus",
+          "nucleoplasm",
+          "chromosome",
+          "cytoplasm",
+          "plasma membrane",
+          "gamma-tubulin ring complex",
+          "BRCA1-BARD1 complex",
+          "protein-containing complex",
+          "BRCA1-A complex",
+          "ribonucleoprotein complex"
+        ],
+        "goMolecularFunction": [
+          "DNA binding",
+          "damaged DNA binding",
+          "transcription coactivator activity",
+          "RNA binding",
+          "ubiquitin-protein transferase activity",
+          "protein binding",
+          "zinc ion binding",
+          "tubulin binding",
+          "enzyme binding",
+          "ubiquitin protein ligase binding",
+          "identical protein binding",
+          "transcription regulatory region DNA binding",
+          "androgen receptor binding",
+          "RNA polymerase binding"
+        ],
+        "tissueSpecificityUniprot": [
+          "Isoform 1 and isoform 3 are widely expressed. Isoform 3 is reduced or absent in several breast and ovarian cancer cell lines."
+        ],
+        "expressionEgenetics": [
+          "cervix",
+          "spleen",
+          "liver",
+          "endometrium",
+          "skin",
+          "stomach",
+          "bone",
+          "germinal center",
+          "testis",
+          "brain",
+          "unclassifiable (Anatomical System)",
+          "lung",
+          "kidney",
+          "ovary",
+          "lymph node",
+          "colon",
+          "bile duct",
+          "placenta",
+          "prostate",
+          "mammary gland",
+          "skeletal muscle",
+          "breast",
+          "islets of Langerhans",
+          "visual apparatus"
+        ],
+        "expressionGnfAtlas": [
+          "pons",
+          "ciliary ganglion",
+          "appendix",
+          "tumor",
+          "dorsal root ganglion",
+          "atrioventricular node",
+          "superior cervical ganglion",
+          "testis",
+          "skeletal muscle"
+        ],
+        "interactionsIntact": [
+          "MDC1[12607005",
+          "17525332",
+          "29656893]",
+          "TONSL[29656893]",
+          "SMC5[29656893]",
+          "SMC6[29656893]",
+          "TRIM28[29656893]",
+          "CHEK2[17525332]",
+          "CHEK1[11836499]",
+          "TRIM24[21988832]",
+          "AKT1[21242970]"
+        ],
+        "interactionsBiogrid": [
+          "ATF1[10945975]",
+          "MDC1[17525332",
+          "21622030",
+          "12607005",
+          "12611903",
+          "19766185",
+          "15569676]",
+          "NUP107[26831064]",
+          "TFRC[26831064]",
+          "C22orf29[25184681]",
+          "TSEN54[22990118]",
+          "PSMD9[25184681]",
+          "PSMD6[26831064]"
+        ],
+        "interactionsConsensusPathDb": [
+          "BARD1[1]",
+          "SUMO1[0.999]",
+          "ABRAXAS1[NA]",
+          "BARD1[NA]",
+          "BABAM1[NA]",
+          "BRCC3[NA]",
+          "BABAM2[NA]",
+          "UIMC1[NA]",
+          "PALB2[NA]",
+          "RAD51[NA]",
+          "RAD51AP1[NA]",
+          "BARD1[NA]",
+          "BRCA2[NA]"
+        ],
+        "haploinsufficiency": 0.99897,
+        "hipredScore": 0.517599821090698,
+        "hipred": "Y",
+        "ghis": 0.580478234,
+        "prec": 0.94795,
+        "knownRecInfo": ".",
+        "rvisEvs": 0.46,
+        "rvisPercentileEvs": 78.6,
+        "lofFdrExac": 0.3813607,
+        "rvisExac": -0.546858258,
+        "rvisPercentileExac": 20.09517499,
+        "exacPli": 3.28742187416399e-20,
+        "exacPrec": 0.106035252853558,
+        "exacPnull": 0.893964747146442,
+        "exacNontcgaPli": 5.97411693802517e-12,
+        "exacNontcgaPrec": 0.9878320309065,
+        "exacNontcgaPnull": 0.0121679690875258,
+        "exacNonpsychPli": 6.29039203055035e-20,
+        "exacNonpsychPrec": 0.0397374036139131,
+        "exacNonpsychPnull": 0.960262596386087,
+        "gnomadPli": 0.0043758,
+        "gnomadPrec": 0.6821,
+        "gnomadPnull": 0.31353,
+        "exacDelScore": -1.80471748387839,
+        "exacDupScore": 0.372232583454698,
+        "exacCnvScore": -0.541888744679325,
+        "exacCnvFlag": "N",
+        "gdi": 3823.01219,
+        "gdiPhred": 12.15413,
+        "gdpAllDiseaseCausing": "Medium",
+        "gdpAllMendelian": "Medium",
+        "gdpAllMendelianAd": "Medium",
+        "gdpMendelianAr": "Medium",
+        "gdpPid": "Medium",
+        "gdpPidAd": "High",
+        "gdpPidAr": "Medium",
+        "gdpCancer": "High",
+        "gdbCancerRec": "Medium",
+        "gdpCancerDom": "High",
+        "loftoolScore": 0.00207,
+        "sorvaLofMaf5HetOrHom": 0.001597444089456869,
+        "sorvaLofMaf5HomOrComphet": 0.0,
+        "sorvaLofMaf1HetOrHom": 0.001597444089456869,
+        "sorvaLofMaf1HomOrComphet": 0.0,
+        "sorvaLofOrMisMaf5HetOrHom": 0.08426517571884984,
+        "sorvaLofOrMisMaf5HomOrComphet": 0.008386581469648562,
+        "sorvaLofOrMisMaf1HetOrHom": 0.04512779552715655,
+        "sorvaLofOrMisMaf1HomOrComphet": 0.001996805111821086,
+        "essentialGene": "E",
+        "essentialGeneCrispr": "E",
+        "essentialGeneCrispr2": "E",
+        "essentialGeneGeneTrap": "E",
+        "geneIndispensabilityScore": 1.0,
+        "geneIndispensabilityPred": "E",
+        "mgiMouseGene": "Brca1",
+        "mgiMousePhenotype": "mortality/aging (the observable characteristics related to the ability of a mammalian organism to live and age that are manifested throughout development and life span); normal phenotype; reproductive system phenotype; cardiovascular system phenotype (the observable morphological and physiological characteristics of the mammalian heart, blood vessels, or circulatory system that are manifested through development and lifespan); hematopoietic system phenotype; neoplasm; pigmentation phenotype; embryo phenotype; behavior/neurological phenotype (the observable actions or reactions of mammalian organisms that are manifested through development and lifespan); respiratory system phenotype; immune system phenotype; renal/urinary system phenotype; skeleton phenotype; nervous system phenotype (the observable morphological and physiological characteristics of the extensive, intricate network of electochemical structures in the body that is comprised of the brain, spinal cord, nerves, ganglia and parts of the receptor organs that are manifested through development and lifespan); limbs/digits/tail phenotype; digestive/alimentary phenotype; integument phenotype (the observable morphological and physiological characteristics of the skin and its associated structures, such as the hair, nails, sweat glands, sebaceous glands and other secretory glands that are manifested through development and lifespan); growth/size/body region phenotype; adipose tissue phenotype (the observable morphological and physiological characteristics of mammalian fat tissue that are manifested through development and lifespan); endocrine/exocrine gland phenotype; cellular phenotype; homeostasis/metabolism phenotype; muscle phenotype; ",
+        "zfinZebrafishGene": ".",
+        "zfinZebrafishStructure": ".",
+        "zfinZebrafishPhenotypeQuality": ".",
+        "zfinZebrafishPhenotypeTag": "."
+      },
+      "gnomadConstraints": {
+        "ensemblGeneId": "ENSG00000012048",
+        "entrezId": "672",
+        "geneSymbol": "BRCA1",
+        "expLof": 75.229,
+        "expMis": 941.26,
+        "expSyn": 341.0,
+        "misZ": 0.58215,
+        "obsLof": 55,
+        "obsMis": 891,
+        "obsSyn": 329,
+        "oeLof": 0.7311,
+        "oeLofLower": 0.588,
+        "oeLofUpper": 0.915,
+        "oeMis": 0.9466,
+        "oeMisLower": 0.895,
+        "oeMisUpper": 1.0,
+        "oeSyn": 0.9648,
+        "oeSynLower": 0.881,
+        "oeSynUpper": 1.057,
+        "pli": 9.2157e-29,
+        "synZ": 0.51097,
+        "exacPli": 3.2874e-20,
+        "exacObsLof": 36.0,
+        "exacExpLof": 46.057,
+        "exacOeLof": 0.78163
+      },
+      "hgnc": {
+        "hgncId": "HGNC:1100",
+        "symbol": "BRCA1",
+        "name": "BRCA1 DNA repair associated",
+        "locusGroup": "protein-coding gene",
+        "locusType": "gene with protein product",
+        "status": "HGNC_STATUS_APPROVED",
+        "location": "17q21.31",
+        "locationSortable": "17q21.31",
+        "aliasSymbol": ["RNF53", "BRCC1", "PPP1R53", "FANCS"],
+        "aliasName": [
+          "BRCA1/BRCA2-containing complex, subunit 1",
+          "protein phosphatase 1, regulatory subunit 53",
+          "Fanconi anemia, complementation group S"
+        ],
+        "prevName": ["breast cancer 1, early onset", "breast cancer 1"],
+        "geneGroup": [
+          "Ring finger proteins",
+          "FA complementation groups",
+          "Protein phosphatase 1 regulatory subunits",
+          "BRCA1 A complex",
+          "BRCA1 B complex",
+          "BRCA1 C complex"
+        ],
+        "geneGroupId": [58, 548, 694, 1328, 1335, 1336],
+        "dateApprovedReserved": "1991-02-20",
+        "dateNameChanged": "2019-01-22",
+        "dateModified": "2023-03-15",
+        "entrezId": "672",
+        "ensemblGeneId": "ENSG00000012048",
+        "vegaId": "OTTHUMG00000157426",
+        "ucscId": "uc002ict.4",
+        "ena": ["U14680"],
+        "refseqAccession": ["NM_007294"],
+        "ccdsId": ["CCDS11459", "CCDS11455", "CCDS11454", "CCDS11456", "CCDS11453"],
+        "uniprotIds": ["P38398"],
+        "pubmedId": [1676470, 25472942],
+        "mgdId": ["MGI:104537"],
+        "rgdId": ["RGD:2218"],
+        "lsdb": [
+          {
+            "name": "http://research.nhgri.nih.gov/bic/",
+            "url": "Breast Cancer"
+          },
+          {
+            "name": "http://www2.rockefeller.edu/fanconi",
+            "url": "Fanconi Anaemia Mutation Database"
+          },
+          {
+            "name": "http://genomed.org/LOVD/BC/home.php?select_db=BRCA1",
+            "url": "BRCA1 database at LOVD-China"
+          },
+          {
+            "name": "https://databases.lovd.nl/shared/genes/BRCA1",
+            "url": "Global Variome shared LOVD"
+          },
+          {
+            "name": "http://proteomics.bio21.unimelb.edu.au/lovd/genes/BRCA1",
+            "url": "LOVD - Leiden Open Variation Database"
+          },
+          {
+            "name": "http://ftp.ebi.ac.uk/pub/databases/lrgex/LRG_292.xml",
+            "url": "LRG_292"
+          }
+        ],
+        "cosmic": "BRCA1",
+        "omimId": ["113705"],
+        "orphanet": 119068,
+        "agr": "HGNC:1100",
+        "maneSelect": ["ENST00000357654.9", "NM_007294.4"]
+      },
+      "ncbi": {
+        "geneId": "672",
+        "summary": "This gene encodes a 190 kD nuclear phosphoprotein that plays a role in maintaining genomic stability, and it also acts as a tumor suppressor. The BRCA1 gene contains 22 exons spanning about 110 kb of DNA. The encoded protein combines with other tumor suppressors, DNA damage sensors, and signal transducers to form a large multi-subunit protein complex known as the BRCA1-associated genome surveillance complex (BASC). This gene product associates with RNA polymerase II, and through the C-terminal domain, also interacts with histone deacetylase complexes. This protein thus plays a role in transcription, DNA repair of double-stranded breaks, and recombination. Mutations in this gene are responsible for approximately 40% of inherited breast cancers and more than 80% of inherited breast and ovarian cancers. Alternative splicing plays a role in modulating the subcellular localization and physiological function of this gene. Many alternatively spliced transcript variants, some of which are disease-associated mutations, have been described for this gene, but the full-length natures of only some of these variants has been described. A related pseudogene, which is also located on chromosome 17, has been identified. [provided by RefSeq, May 2020]",
+        "rifEntries": [
+          {
+            "text": "BRCA1-BARD1 combines multiple chromatin recognition modules to bridge nascent nucleosomes.",
+            "pmids": [37823591]
+          },
+          {
+            "text": "Identification of BRCC3 and BRCA1 as Regulators of TAZ Stability and Activity.",
+            "pmids": [37887275]
+          },
+          {
+            "text": "The Impact of BRCA1 Expression on Survival Status in Ovarian Serous Carcinoma of Egyptian Patients.",
+            "pmids": [37898870]
+          },
+          {
+            "text": "Association between BRCA Gene Variants and the Response to Modified FOLFIRINOX in Patients with Unresectable Pancreatic Cancer.",
+            "pmids": [37899263]
+          },
+          {
+            "text": "BRCA1/ATF1-Mediated Transactivation is Involved in Resistance to PARP Inhibitors and Cisplatin.",
+            "pmids": [36860287]
+          },
+          {
+            "text": "Contralateral Breast Cancer Risk Among Carriers of Germline Pathogenic Variants in ATM, BRCA1, BRCA2, CHEK2, and PALB2.",
+            "pmids": [36623243]
+          },
+          {},
+          {}
+        ]
+      },
+      "omim": {
+        "hgncId": "HGNC:1100",
+        "omimDiseases": [
+          {
+            "omimId": "OMIM:114480",
+            "label": "Breast cancer"
+          },
+          {
+            "omimId": "OMIM:604370",
+            "label": "Breast-Ovarian cancer, familial, susceptibility to, 1"
+          },
+          {
+            "omimId": "OMIM:617883",
+            "label": "Fanconi anemia, complementation group S"
+          }
+        ]
+      },
+      "orpha": {
+        "hgncId": "HGNC:1100",
+        "orphaDiseases": [
+          {
+            "orphaId": "ORPHA:1331",
+            "label": "Familial prostate cancer"
+          },
+          {
+            "orphaId": "ORPHA:1333",
+            "label": "Familial pancreatic carcinoma"
+          },
+          {
+            "orphaId": "ORPHA:145",
+            "label": "Hereditary breast and/or ovarian cancer syndrome"
+          },
+          {
+            "orphaId": "ORPHA:168829",
+            "label": "Primary peritoneal carcinoma"
+          },
+          {
+            "orphaId": "ORPHA:227535",
+            "label": "Hereditary breast cancer"
+          },
+          {
+            "orphaId": "ORPHA:70567",
+            "label": "Cholangiocarcinoma"
+          }
+        ]
+      },
+      "rcnv": {
+        "hgncId": "HGNC:1100",
+        "pHaplo": 0.282374740223128,
+        "pTriplo": 0.620028553615501
+      },
+      "shet": {
+        "hgncId": "HGNC:1100",
+        "sHet": 0.005
+      },
+      "gtex": {
+        "hgncId": "HGNC:1100",
+        "ensemblGeneId": "ENSG00000012048",
+        "ensemblGeneVersion": "20",
+        "records": [
+          {
+            "tissue": "GTEX_TISSUE_ADIPOSE_TISSUE",
+            "tissueDetailed": "GTEX_TISSUE_DETAILED_ADIPOSE_SUBCUTANEOUS",
+            "tpms": [0.2209, 1.101, 1.482, 1.9555, 4.207]
+          },
+          {
+            "tissue": "GTEX_TISSUE_ADIPOSE_TISSUE",
+            "tissueDetailed": "GTEX_TISSUE_DETAILED_ADIPOSE_VISCERAL_OMENTUM",
+            "tpms": [0.1854, 0.809, 1.122, 1.497, 3.968]
+          },
+          {
+            "tissue": "GTEX_TISSUE_ADRENAL_GLAND",
+            "tissueDetailed": "GTEX_TISSUE_DETAILED_ADRENAL_GLAND",
+            "tpms": [0.03997, 0.70615, 0.95975, 1.21925, 2.801]
+          },
+          {
+            "tissue": "GTEX_TISSUE_BLADDER",
+            "tissueDetailed": "GTEX_TISSUE_DETAILED_BLADDER",
+            "tpms": [0.8304, 1.474, 1.786, 2.114, 2.319]
+          },
+          {
+            "tissue": "GTEX_TISSUE_BLOOD",
+            "tissueDetailed": "GTEX_TISSUE_DETAILED_CELLS_EBV_TRANSFORMED_LYMPHOCYTES",
+            "tpms": [4.381, 14.705, 19.77, 24.485, 36.84]
+          }
+        ]
+      },
+      "domino": {
+        "geneSymbol": "BRCA1",
+        "score": 0.98257756
+      },
+      "decipherHi": {
+        "hgncId": "HGNC:1100",
+        "hgncSymbol": "BRCA1",
+        "pHi": 0.986984945,
+        "hiIndex": 1.2
+      },
+      "conditions": {
+        "hgncId": "HGNC:1100",
+        "diseaseAssociations": [
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "OMIM:617883",
+                "title": "Fanconi anemia, complementation group S"
+              },
+              {
+                "termId": "ORPHA:84",
+                "title": "Fanconi anemia"
+              }
+            ],
+            "diseaseName": "Fanconi anemia",
+            "diseaseDefinition": "A rare genetic multisystem disorder characterized by progressive pancytopenia with bone marrow failure, variable congenital malformations and predisposition to develop hematological or solid tumors.",
+            "sources": [
+              "GENE_DISEASE_ASSOCIATION_SOURCE_OMIM",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_PANELAPP"
+            ],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "OMIM:114480",
+                "title": "Breast cancer"
+              },
+              {
+                "termId": "OMIM:604370",
+                "title": "Breast-Ovarian cancer, familial, susceptibility to, 1"
+              },
+              {
+                "termId": "ORPHA:145",
+                "title": "Hereditary breast and/or ovarian cancer syndrome"
+              },
+              {
+                "termId": "ORPHA:227535",
+                "title": "Hereditary breast cancer"
+              }
+            ],
+            "diseaseName": "Hereditary breast and/or ovarian cancer syndrome",
+            "diseaseDefinition": "A genetic condition characterized by hereditary susceptibility to breast and/or ovarian cancer. It can be defined using family history criteria, or through identification of germline pathogenic variants (GPVs) in clinically validated HBOC genes. However, the genetic basis of about half of clinical HBOC is currently unknown or unexplained by single-gene variants, and approximately half of individuals who harbour PVs in HBOC genes do not have a suggestive family history.",
+            "sources": [
+              "GENE_DISEASE_ASSOCIATION_SOURCE_OMIM",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_PANELAPP"
+            ],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "ORPHA:1331",
+                "title": "Familial prostate cancer"
+              }
+            ],
+            "diseaseName": "Familial prostate cancer",
+            "diseaseDefinition": "Familial prostate cancer (FPC) is a malignant tumor of the prostate with an early onset. FPC is either asymptomatic or causes mictionary symptoms, erectile dysfunction, bone pain, venous compression and infectious or inflammatory syndrome (for the metastatic forms). It is also characterized by familial antecedents.",
+            "sources": ["GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET"],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "OMIM:614320",
+                "title": "Pancreatic Cancer, Susceptibility To, 4"
+              },
+              {
+                "termId": "OMIM:614320",
+                "title": "pancreatic cancer, susceptibility to, 4"
+              },
+              {
+                "termId": "ORPHA:1333",
+                "title": "Familial pancreatic carcinoma"
+              }
+            ],
+            "diseaseName": "Familial pancreatic carcinoma",
+            "diseaseDefinition": "Familial pancreatic carcinoma is defined by the presence of pancreatic cancer (PC) in two or more first-degree relatives.",
+            "sources": [
+              "GENE_DISEASE_ASSOCIATION_SOURCE_OMIM",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET",
+              "GENE_DISEASE_ASSOCIATION_SOURCE_PANELAPP"
+            ],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "ORPHA:168829",
+                "title": "Primary peritoneal carcinoma"
+              }
+            ],
+            "diseaseName": "Primary peritoneal carcinoma",
+            "diseaseDefinition": "Primary peritoneal carcinoma (PPC) is a rare malignant tumor of the peritoneal cavity of extra-ovarian origin, clinically and histologically similar to advanced-stage serous ovarian carcinoma (see this term).",
+            "sources": ["GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET"],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "ORPHA:70567",
+                "title": "Cholangiocarcinoma"
+              }
+            ],
+            "diseaseName": "Cholangiocarcinoma",
+            "diseaseDefinition": "Cholangiocarcinoma (CCA) is a biliary tract cancer (BTC, see this term) originating in the epithelium of the biliary tree, either intra or extra hepatic.",
+            "sources": ["GENE_DISEASE_ASSOCIATION_SOURCE_ORPHANET"],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "labeledDisorders": [
+              {
+                "termId": "OMIM:616579",
+                "title": "Intellectual developmental disorder, autosomal dominant 40"
+              },
+              {
+                "termId": "ORPHA:178469",
+                "title": "Autosomal dominant non-syndromic intellectual disability"
+              }
+            ],
+            "diseaseName": "Autosomal dominant non-syndromic intellectual disability",
+            "sources": ["GENE_DISEASE_ASSOCIATION_SOURCE_PANELAPP"],
+            "confidence": "CONFIDENCE_LEVEL_HIGH"
+          }
+        ],
+        "panelappAssociations": [
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_AMBER",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted",
+            "phenotypes": ["Prostate cancer, MONDO:0008315"],
+            "panel": {
+              "id": 318,
+              "name": "Familial prostate cancer",
+              "version": "1.3"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_AMBER",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, OMIM:617883"],
+            "panel": {
+              "id": 159,
+              "name": "Cytopenias and congenital anaemias",
+              "version": "1.114"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 158,
+              "name": "Familial breast cancer",
+              "version": "1.20"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown",
+            "phenotypes": [
+              "{Breast-ovarian cancer, familial, 1}, OMIM:604370",
+              "Breast and ovarian cancer predisposition",
+              "Adult only"
+            ],
+            "panel": {
+              "id": 399,
+              "name": "Additional findings health related",
+              "version": "0.114"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, OMIM:617883"],
+            "panel": {
+              "id": 407,
+              "name": "Haematological malignancies for rare disease",
+              "version": "1.16"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 55,
+              "name": "Breast cancer pertinent cancer susceptibility",
+              "version": "2.8"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 117,
+              "name": "Ovarian cancer pertinent cancer susceptibility",
+              "version": "2.3"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "{Breast-ovarian cancer, familial, 1}, OMIM:604370",
+              "Fanconi anemia, complementation group S, OMIM:617883"
+            ],
+            "panel": {
+              "id": 391,
+              "name": "Adult solid tumours for rare disease",
+              "version": "1.39"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "{Breast-ovarian cancer, familial, 1}, OMIM:604370",
+              "Hereditary breast ovarian cancer syndrome, MONDO:0003582"
+            ],
+            "panel": {
+              "id": 143,
+              "name": "Inherited ovarian cancer (without breast cancer)",
+              "version": "4.3"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 243,
+              "name": "Childhood solid tumours",
+              "version": "4.14"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown",
+            "phenotypes": [
+              "{Pancreatic cancer, susceptibility to, 4}, OMIM:614320",
+              "Pancreatic cancer, susceptibility to, 4, MONDO:0013685"
+            ],
+            "panel": {
+              "id": 524,
+              "name": "Inherited pancreatic cancer",
+              "version": "2.3"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 635,
+              "name": "Inherited breast cancer and ovarian cancer",
+              "version": "2.11"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370"],
+            "panel": {
+              "id": 259,
+              "name": "Childhood solid tumours cancer susceptibility",
+              "version": "1.25"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "{Breast-ovarian cancer, familial, 1}, OMIM:604370",
+              "Fanconi anemia, complementation group S, OMIM:617883"
+            ],
+            "panel": {
+              "id": 245,
+              "name": "Adult solid tumours cancer susceptibility",
+              "version": "2.28"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, OMIM:617883"],
+            "panel": {
+              "id": 59,
+              "name": "Haematological malignancies cancer susceptibility",
+              "version": "4.4"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, OMIM:617883"],
+            "panel": {
+              "id": 508,
+              "name": "Confirmed Fanconi anaemia or Bloom syndrome",
+              "version": "2.4"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["INTELLECTUAL DISABILITY 616579"],
+            "panel": {
+              "id": 484,
+              "name": "DDG2P",
+              "version": "3.79"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, OMIM:617883"],
+            "panel": {
+              "id": 559,
+              "name": "Pigmentary skin disorders",
+              "version": "3.6"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BOTH monoallelic and biallelic, autosomal or pseudoautosomal",
+            "phenotypes": ["Fanconi anemia, complementation group S, 617883"],
+            "panel": {
+              "id": 921,
+              "name": "Severe Paediatric Disorders",
+              "version": "1.178"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "Fanconi anemia, complementation group S, OMIM:617883",
+              "Normal to low NK, CNS, skeletal, skin, cardiac, GI, urogenital anomalies, increased chromosomal breakage",
+              "Bone marrow failure"
+            ],
+            "panel": {
+              "id": 111,
+              "name": "COVID-19 research",
+              "version": "1.141"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370", "Adult only"],
+            "panel": {
+              "id": 929,
+              "name": "Additional findings health related - adult specific",
+              "version": "1.2"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown",
+            "phenotypes": ["{Breast-ovarian cancer, familial, 1}, OMIM:604370", "Adult only"],
+            "panel": {
+              "id": 931,
+              "name": "Additional findings health related - CNV analysis adult specific",
+              "version": "1.2"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_GREEN",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted",
+            "panel": {
+              "id": 1223,
+              "name": "Inherited prostate cancer",
+              "version": "1.4"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_RED",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "Unknown",
+            "phenotypes": ["Non-medullary thyroid cancer"],
+            "panel": {
+              "id": 171,
+              "name": "Inherited non-medullary thyroid cancer",
+              "version": "1.7"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_RED",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "",
+            "phenotypes": ["Gastrointestinal and Colorectal Cancer"],
+            "panel": {
+              "id": 254,
+              "name": "GI tract tumours",
+              "version": "1.22"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_RED",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": ["INTELLECTUAL DISABILITY"],
+            "panel": {
+              "id": 478,
+              "name": "Fetal anomalies",
+              "version": "3.124"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_RED",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "{Breast-ovarian cancer, familial, 1} 604370 autosomal dominant",
+              "{Pancreatic cancer, susceptibility to, 4} 614320 autosomal dominant",
+              "intellectual disability recessive"
+            ],
+            "panel": {
+              "id": 285,
+              "name": "Intellectual disability - microarray and sequencing",
+              "version": "5.405"
+            }
+          },
+          {
+            "hgncId": "HGNC:1100",
+            "confidenceLevel": "PANELAPP_CONFIDENCE_RED",
+            "entityType": "PANELAPP_ENTITY_TYPE_GENE",
+            "modeOfInheritance": "BIALLELIC, autosomal or pseudoautosomal",
+            "phenotypes": [
+              "Fanconi anemia, complementation group S, OMIM:617883",
+              "Normal to low NK, CNS, skeletal, skin, cardiac, GI, urogenital anomalies, increased chromosomal breakage",
+              "Bone marrow failure"
+            ],
+            "panel": {
+              "id": 398,
+              "name": "Primary immunodeficiency or monogenic inflammatory bowel disease",
+              "version": "4.162"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "release": "GRCh37",
+  "chromosome": "17",
+  "start": 41215920,
+  "stop": 41215920,
+  "reference": "G",
+  "alternative": "T",
+  "vcv": "VCV000055407",
+  "referenceAssertions": [
+    {
+      "rcv": "RCV000077599",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Breast-ovarian cancer, familial, susceptibility to, 1",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_REVIEWED_BY_EXPERT_PANEL"
+    },
+    {
+      "rcv": "RCV000048802",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND not provided",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_MULTIPLE_SUBMITTERS_NO_CONFLICTS"
+    },
+    {
+      "rcv": "RCV000131831",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Hereditary cancer-predisposing syndrome",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_MULTIPLE_SUBMITTERS_NO_CONFLICTS"
+    },
+    {
+      "rcv": "RCV000167826",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Hereditary breast ovarian cancer syndrome",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_MULTIPLE_SUBMITTERS_NO_CONFLICTS"
+    },
+    {
+      "rcv": "RCV000413608",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Breast neoplasm",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_SINGLE_SUBMITTER"
+    },
+    {
+      "rcv": "RCV000457403",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Familial cancer of breast",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_SINGLE_SUBMITTER"
+    },
+    {
+      "rcv": "RCV003149709",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Breast and/or ovarian cancer",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_CRITERIA_PROVIDED_SINGLE_SUBMITTER"
+    },
+    {
+      "rcv": "RCV001579293",
+      "title": "NM_007294.4(BRCA1):c.5123C>A (p.Ala1708Glu) AND Breast carcinoma",
+      "clinicalSignificance": "CLINICAL_SIGNIFICANCE_PATHOGENIC",
+      "reviewStatus": "REVIEW_STATUS_NO_ASSERTION_CRITERIA_PROVIDED"
+    }
+  ]
+}

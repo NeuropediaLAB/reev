@@ -1,0 +1,362 @@
+{
+  "transcripts": [
+    {
+      "id": "ENST00000309486.4",
+      "hgnc_id": "HGNC:1100",
+      "hgnc_symbol": "BRCA1",
+      "alignments": [
+        {
+          "assembly": "GRCh37",
+          "contig": "NC_000017.10",
+          "cds_start": 41197694,
+          "cds_end": 41246659,
+          "exons": [
+            {
+              "ref_start": 41196312,
+              "ref_end": 41197819,
+              "exon_no": 21,
+              "tx_start": 5608,
+              "tx_end": 7114,
+              "alignment": null
+            },
+            {
+              "ref_start": 41199659,
+              "ref_end": 41199720,
+              "exon_no": 20,
+              "tx_start": 5547,
+              "tx_end": 5607,
+              "alignment": null
+            },
+            {
+              "ref_start": 41201137,
+              "ref_end": 41201211,
+              "exon_no": 19,
+              "tx_start": 5473,
+              "tx_end": 5546,
+              "alignment": null
+            },
+            {
+              "ref_start": 41203079,
+              "ref_end": 41203134,
+              "exon_no": 18,
+              "tx_start": 5418,
+              "tx_end": 5472,
+              "alignment": null
+            },
+            {
+              "ref_start": 41209068,
+              "ref_end": 41209152,
+              "exon_no": 17,
+              "tx_start": 5334,
+              "tx_end": 5417,
+              "alignment": null
+            },
+            {
+              "ref_start": 41215349,
+              "ref_end": 41215390,
+              "exon_no": 16,
+              "tx_start": 5293,
+              "tx_end": 5333,
+              "alignment": null
+            },
+            {
+              "ref_start": 41215890,
+              "ref_end": 41215968,
+              "exon_no": 15,
+              "tx_start": 5215,
+              "tx_end": 5292,
+              "alignment": null
+            },
+            {
+              "ref_start": 41219624,
+              "ref_end": 41219712,
+              "exon_no": 14,
+              "tx_start": 5127,
+              "tx_end": 5214,
+              "alignment": null
+            },
+            {
+              "ref_start": 41222944,
+              "ref_end": 41223255,
+              "exon_no": 13,
+              "tx_start": 4816,
+              "tx_end": 5126,
+              "alignment": null
+            },
+            {
+              "ref_start": 41226347,
+              "ref_end": 41226538,
+              "exon_no": 12,
+              "tx_start": 4625,
+              "tx_end": 4815,
+              "alignment": null
+            },
+            {
+              "ref_start": 41228504,
+              "ref_end": 41228631,
+              "exon_no": 11,
+              "tx_start": 4498,
+              "tx_end": 4624,
+              "alignment": null
+            },
+            {
+              "ref_start": 41234420,
+              "ref_end": 41234592,
+              "exon_no": 10,
+              "tx_start": 4326,
+              "tx_end": 4497,
+              "alignment": null
+            },
+            {
+              "ref_start": 41242960,
+              "ref_end": 41243049,
+              "exon_no": 9,
+              "tx_start": 4237,
+              "tx_end": 4325,
+              "alignment": null
+            },
+            {
+              "ref_start": 41243451,
+              "ref_end": 41246877,
+              "exon_no": 8,
+              "tx_start": 811,
+              "tx_end": 4236,
+              "alignment": null
+            },
+            {
+              "ref_start": 41247862,
+              "ref_end": 41247939,
+              "exon_no": 7,
+              "tx_start": 734,
+              "tx_end": 810,
+              "alignment": null
+            },
+            {
+              "ref_start": 41249260,
+              "ref_end": 41249306,
+              "exon_no": 6,
+              "tx_start": 688,
+              "tx_end": 733,
+              "alignment": null
+            },
+            {
+              "ref_start": 41251791,
+              "ref_end": 41251897,
+              "exon_no": 5,
+              "tx_start": 582,
+              "tx_end": 687,
+              "alignment": null
+            },
+            {
+              "ref_start": 41256138,
+              "ref_end": 41256278,
+              "exon_no": 4,
+              "tx_start": 442,
+              "tx_end": 581,
+              "alignment": null
+            },
+            {
+              "ref_start": 41256884,
+              "ref_end": 41256973,
+              "exon_no": 3,
+              "tx_start": 353,
+              "tx_end": 441,
+              "alignment": null
+            },
+            {
+              "ref_start": 41258472,
+              "ref_end": 41258550,
+              "exon_no": 2,
+              "tx_start": 275,
+              "tx_end": 352,
+              "alignment": null
+            },
+            {
+              "ref_start": 41276033,
+              "ref_end": 41276132,
+              "exon_no": 1,
+              "tx_start": 176,
+              "tx_end": 274,
+              "alignment": null
+            },
+            {
+              "ref_start": 41277293,
+              "ref_end": 41277468,
+              "exon_no": 0,
+              "tx_start": 1,
+              "tx_end": 175,
+              "alignment": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ENST00000346315.3",
+      "hgnc_id": "HGNC:1100",
+      "hgnc_symbol": "BRCA1",
+      "alignments": [
+        {
+          "assembly": "GRCh37",
+          "contig": "NC_000017.10",
+          "cds_start": 41197694,
+          "cds_end": 41276113,
+          "exons": [
+            {
+              "ref_start": 41196312,
+              "ref_end": 41197819,
+              "exon_no": 18,
+              "tx_start": 4945,
+              "tx_end": 6451,
+              "alignment": null
+            },
+            {
+              "ref_start": 41199659,
+              "ref_end": 41199720,
+              "exon_no": 17,
+              "tx_start": 4884,
+              "tx_end": 4944,
+              "alignment": null
+            },
+            {
+              "ref_start": 41201137,
+              "ref_end": 41201211,
+              "exon_no": 16,
+              "tx_start": 4810,
+              "tx_end": 4883,
+              "alignment": null
+            },
+            {
+              "ref_start": 41203079,
+              "ref_end": 41203134,
+              "exon_no": 15,
+              "tx_start": 4755,
+              "tx_end": 4809,
+              "alignment": null
+            },
+            {
+              "ref_start": 41209068,
+              "ref_end": 41209152,
+              "exon_no": 14,
+              "tx_start": 4671,
+              "tx_end": 4754,
+              "alignment": null
+            },
+            {
+              "ref_start": 41215349,
+              "ref_end": 41215390,
+              "exon_no": 13,
+              "tx_start": 4630,
+              "tx_end": 4670,
+              "alignment": null
+            },
+            {
+              "ref_start": 41215890,
+              "ref_end": 41215968,
+              "exon_no": 12,
+              "tx_start": 4552,
+              "tx_end": 4629,
+              "alignment": null
+            },
+            {
+              "ref_start": 41234420,
+              "ref_end": 41234592,
+              "exon_no": 11,
+              "tx_start": 4380,
+              "tx_end": 4551,
+              "alignment": null
+            },
+            {
+              "ref_start": 41242960,
+              "ref_end": 41243049,
+              "exon_no": 10,
+              "tx_start": 4291,
+              "tx_end": 4379,
+              "alignment": null
+            },
+            {
+              "ref_start": 41243451,
+              "ref_end": 41246877,
+              "exon_no": 9,
+              "tx_start": 865,
+              "tx_end": 4290,
+              "alignment": null
+            },
+            {
+              "ref_start": 41247862,
+              "ref_end": 41247939,
+              "exon_no": 8,
+              "tx_start": 788,
+              "tx_end": 864,
+              "alignment": null
+            },
+            {
+              "ref_start": 41249260,
+              "ref_end": 41249306,
+              "exon_no": 7,
+              "tx_start": 742,
+              "tx_end": 787,
+              "alignment": null
+            },
+            {
+              "ref_start": 41251791,
+              "ref_end": 41251897,
+              "exon_no": 6,
+              "tx_start": 636,
+              "tx_end": 741,
+              "alignment": null
+            },
+            {
+              "ref_start": 41256138,
+              "ref_end": 41256278,
+              "exon_no": 5,
+              "tx_start": 496,
+              "tx_end": 635,
+              "alignment": null
+            },
+            {
+              "ref_start": 41256884,
+              "ref_end": 41256973,
+              "exon_no": 4,
+              "tx_start": 407,
+              "tx_end": 495,
+              "alignment": null
+            },
+            {
+              "ref_start": 41258472,
+              "ref_end": 41258550,
+              "exon_no": 3,
+              "tx_start": 329,
+              "tx_end": 406,
+              "alignment": null
+            },
+            {
+              "ref_start": 41267742,
+              "ref_end": 41267796,
+              "exon_no": 2,
+              "tx_start": 275,
+              "tx_end": 328,
+              "alignment": null
+            },
+            {
+              "ref_start": 41276033,
+              "ref_end": 41276132,
+              "exon_no": 1,
+              "tx_start": 176,
+              "tx_end": 274,
+              "alignment": null
+            },
+            {
+              "ref_start": 41277293,
+              "ref_end": 41277468,
+              "exon_no": 0,
+              "tx_start": 1,
+              "tx_end": 175,
+              "alignment": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

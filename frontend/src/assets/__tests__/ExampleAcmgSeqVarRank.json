@@ -1,0 +1,140 @@
+{
+  "user": "f50b49b1-1b1b-485a-a454-48e55b15ebaa",
+  "seqvar_name": "chr17:43044295:G:A",
+  "acmg_rank": {
+    "criterias": [
+      {
+        "criteria": "PVS1",
+        "presence": "Absent",
+        "evidence": "Pathogenic Very Strong"
+      },
+      {
+        "criteria": "PS1",
+        "presence": "Absent",
+        "evidence": "Pathogenic Strong"
+      },
+      {
+        "criteria": "PS2",
+        "presence": "Absent",
+        "evidence": "Pathogenic Strong"
+      },
+      {
+        "criteria": "PS3",
+        "presence": "Absent",
+        "evidence": "Pathogenic Strong"
+      },
+      {
+        "criteria": "PS4",
+        "presence": "Absent",
+        "evidence": "Pathogenic Strong"
+      },
+      {
+        "criteria": "PM1",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PM2",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PM3",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PM4",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PM5",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PM6",
+        "presence": "Absent",
+        "evidence": "Pathogenic Moderate"
+      },
+      {
+        "criteria": "PP1",
+        "presence": "Absent",
+        "evidence": "Pathogenic Supporting"
+      },
+      {
+        "criteria": "PP2",
+        "presence": "Absent",
+        "evidence": "Pathogenic Supporting"
+      },
+      {
+        "criteria": "PP3",
+        "presence": "Absent",
+        "evidence": "Pathogenic Supporting"
+      },
+      {
+        "criteria": "PP4",
+        "presence": "Absent",
+        "evidence": "Pathogenic Supporting"
+      },
+      {
+        "criteria": "BA1",
+        "presence": "Absent",
+        "evidence": "Benign Standalone"
+      },
+      {
+        "criteria": "BS1",
+        "presence": "Absent",
+        "evidence": "Benign Strong"
+      },
+      {
+        "criteria": "BS2",
+        "presence": "Absent",
+        "evidence": "Benign Strong"
+      },
+      {
+        "criteria": "BS3",
+        "presence": "Absent",
+        "evidence": "Benign Strong"
+      },
+      {
+        "criteria": "BS4",
+        "presence": "Absent",
+        "evidence": "Benign Strong"
+      },
+      {
+        "criteria": "BP1",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      },
+      {
+        "criteria": "BP2",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      },
+      {
+        "criteria": "BP3",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      },
+      {
+        "criteria": "BP4",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      },
+      {
+        "criteria": "BP5",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      },
+      {
+        "criteria": "BP7",
+        "presence": "Absent",
+        "evidence": "Benign Supporting"
+      }
+    ],
+    "comment": ""
+  },
+  "id": "5480ee08-64cd-4603-bbbe-cd677c1475f5"
+}
